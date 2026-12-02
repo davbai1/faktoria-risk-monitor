@@ -37,7 +37,8 @@ class Monitor(BaseHTTPRequestHandler):
             c = db.execute("SELECT * FROM cases WHERE id=?", (case_id,)).fetchone()
             if c is None:
                 return self.send(404, views.surface("Missing case", views.title("Case not found")))
-            sources = db.execute("SELECT * FROM mentions WHERE case_id=? ORDER BY source_at,mention_id", (case_id,)).fetchall()
+            source_order = "rowid DESC" if c["state"] == "reopened" else "source_at,mention_id"
+            sources = db.execute(f"SELECT * FROM mentions WHERE case_id=? ORDER BY {source_order}", (case_id,)).fetchall()
             flag = db.execute("SELECT * FROM credit_flags WHERE case_id=?", (case_id,)).fetchone()
             journal = db.execute("SELECT * FROM journal WHERE case_id=? ORDER BY seq DESC", (case_id,)).fetchall()
         source_ids = {row["mention_id"] for row in sources}

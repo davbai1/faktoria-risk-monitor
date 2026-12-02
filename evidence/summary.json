@@ -99,6 +99,17 @@
     "annual_capacity_net_usd": 7200.0,
     "year1_capacity_net_usd": -12800.0,
     "break_even_lookups_per_analyst_day": 8.0,
+    "one_lookup_per_observed_card": {
+      "distinct_actionable_cards": 514,
+      "working_analyst_days": 120,
+      "assumed_comparable_lookups_per_card": 1,
+      "lookups_per_analyst_workday": 4.28,
+      "annual_capacity_usd": 15420.0,
+      "annual_capacity_less_run_usd": -13380.0,
+      "year1_capacity_less_run_and_setup_usd": -33380.0,
+      "break_even_comparable_lookups_in_pilot_window": 960.0,
+      "break_even_comparable_lookups_per_card": 1.87
+    },
     "assumptions": {
       "currency": "USD",
       "analysts": 6,

@@ -11,10 +11,21 @@ All dollars are USD. The six simulated pilot analysts worked across the same Aug
 | Maintenance 200 h/year at $48/h | Planning estimate for updating connectors, maintaining rules and handling feed incidents.|
 | One-time build/integration 400 h at $50/h | Estimated design, implementation, registry/credit integration, testing and training. The individual HW2 matcher estimate was $25–45k in year one for a narrower scope. The previous Architecture submission was unavailable; these line items reconstruct a complete cost model for this design. |
 
-Annual capacity at steady use = 6 × 10 × 250 × (3/60) × $48 = **$36,000**. Annual operating cost = 12 × ($1,300 + $300) + 200 × $48 = **$28,800**. Setup = **$20,000**. Year-one outlay = **$48,800** of the case's **$120,000** approved annual envelope.
+## What the pilot volume supports
+
+The full four-week replay produced **514 distinct actionable cards**. One went from review to alert, yielding 515 notifications. Count the card once. Assume each card triggers one comparable lookup and the team clears all arrivals, including weekend arrivals, across 20 workdays. This gives 514 ÷ (6 × 20) = **4.28 lookups per analyst per workday**.
+
+At that volume the annual value of freed time is 514 ÷ 20 × 250 × (3/60) × $48 = **$15,420**. Annual operating cost is 12 × ($1,300 + $300) + 200 × $48 = **$28,800**. The resulting annual shortfall is **$13,380**, or **$33,380 in year one** including $20,000 for setup.
+
+Operating break-even requires **8 comparable lookups per analyst per workday**, or **960 lookups across a four-week period** for the six analysts. At the observed card volume that would require 1.87 comparable lookups per card. The feed preferentially thinned routine and repeated mentions, so workload at full scale must be measured directly. The shadow team can record comparable lookups, minutes per lookup and all zero-activity days over its next four weeks.
+
+## What a higher-use rollout would require
+
+At the planning assumption of ten lookups per person per working day, annual capacity = 6 × 10 × 250 × (3/60) × $48 = **$36,000**. Year-one outlay = **$48,800** of the case's **$120,000** approved annual envelope.
 
 | Comparable lookups per analyst per workday | Gross capacity/year | Less annual operating spend | Less operating spend and setup in year one |
 |---:|---:|---:|---:|
+| 4.28 (one lookup per observed card, calculated before rounding) | $15,420 | −$13,380 | −$33,380 |
 | 6 | $21,600 | −$7,200 | −$27,200 |
 | 8 | $28,800 | $0 | −$20,000 |
 | 10 | $36,000 | +$7,200 | −$12,800 |

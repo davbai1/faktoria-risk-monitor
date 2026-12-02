@@ -37,19 +37,28 @@ python3 app.py --check
 
 Count one correctly alerted card per distinct labelled material event. Time starts at its first sampled publication. A review or manual correction earns no credit. The pilot contained 37 borrowers across all six analyst portfolios. A separate replay of all 13,953 unique dated inputs in that period measures incoming workload. The historical analyst log supports a separate human-timing measure. [Exact definition and release protocol](evaluation/protocol.md) · [Results and reasons for misses](results/README.md)
 
-From the repository root:
+Of the ten August events missed by the automatic alert lane, **five reached only manual review and five remained only in the archive** within 48 hours. The committee therefore needs a named reviewer and an independent check of raw sources, including archived material. [Event IDs and comparison with historical assessments](results/README.md)
+
+To check the release end to end using a temporary directory, run:
+
+```sh
+python3 verify.py
+```
+
+This checks all demonstration paths, the signed-case follow-up tests and the eleven published output files. To inspect regenerated tables individually, run:
 
 ```sh
 python3 evaluation/score.py --out reproduced/quality
 python3 operations/replay.py --out reproduced/operations
+python3 evaluation/trace_outcomes.py --out reproduced/diagnostics
 python3 business/calculate.py --out reproduced/summary.json
 ```
 
-The first command checks the rule and data fingerprints, then regenerates the source and event tables in [results](results/). The second reproduces the [workload and historical timing tables](operations/README.md). The last command derives the [figures used in the presentation](evidence/summary.json) from the published quality tables, the simulated survey, lookup timings and cost assumptions. [Economics and sensitivity](business/model.md)
+The cost calculation uses the August queue to check a funding assumption. **514 distinct actionable cards** at one comparable lookup per card imply **$15,420/year** in released capacity at this feed volume. Recurring costs are **$28,800/year**. The shadow team needs **960 comparable lookups per four weeks** to cover these costs at three minutes saved apiece. [Economics and sensitivity](business/model.md) · [Workload and historical timing](operations/README.md) · [Numbers used in the presentation](evidence/summary.json)
 
 ## Release, data and stand-ins
 
-The routing model is a deterministic Python ruleset, **risk-rules/1.0.0**. Its SHA-256 starts with `7a6a9d1ad5ad`. The data version is **faktoria-evidence-2026-12-02-v1**. The pre-score commit is tagged `benchmark-lock-v1`; the submitted sources are tagged `demo-day-v1.0.0`. The model uses source text, tax ID, location, active dates, exposure and draft risk rules. It never reads answer keys. All evaluation inputs, labels, exclusions, source IDs and SHA-256 hashes are included. [Sampling and provenance](evidence/README.md) · [Data manifest](evidence/manifest.json)
+The routing model is a deterministic Python ruleset, **risk-rules/1.0.0**. Its SHA-256 starts with `7a6a9d1ad5ad`. The data version is **faktoria-evidence-2026-12-02-v1**. The pre-score commit is tagged `benchmark-lock-v1`. The original published score is in `demo-day-v1.0.0`. The submitted application is tagged `demo-day-v1.1.0`. Release 1.1 can reopen a signed case on new actionable evidence and keeps both decisions. The rules, frozen inputs, primary scorer and original quality tables are identical to the first evaluated release. The model uses source text, tax ID, location, active dates, exposure and draft risk rules. It never reads answer keys. All evaluation inputs, labels, exclusions, source IDs and SHA-256 hashes are included. [Sampling and provenance](evidence/README.md) · [Data manifest](evidence/manifest.json)
 
 | Production component or measurement | What this release uses |
 |---|---|
@@ -57,7 +66,7 @@ The routing model is a deterministic Python ruleset, **risk-rules/1.0.0**. Its S
 | Court, news and channel ingestion | Timestamped course-source CSVs. An exact demo packet can be replayed via the UI. A compatible, normalized CSV can be loaded via `python3 app.py --import-csv evidence/dev/mentions.csv`. No live paid feed, web scraping, full-article lookup or source-health service. |
 | Monitoring intelligence | Local rules and source grouping, without an external model or embeddings. A dismiss remains retrievable in the intake archive. No verifier automatically finds a document that never entered the feed. |
 | Authentication, signatures and audit | A typed analyst identifier and append-only application journal in local SQLite. Real UTC recording time is stored separately from source-local replay time. This is a local single-user demonstration, without SSO, cryptographic signatures or tamper-resistant retention. |
-| Credit-system event flag | SQLite credit-flag table. Watch and escalation require an analyst confirmation, with no external credit action. |
+| Credit-system event flag | SQLite credit-flag table. Watch and escalation require analyst confirmation. A prior flag stays in force while the analyst reassesses new evidence. Clearing it requires confirming the borrower and signing a new decision. |
 | Human operations | Inspector reply and anonymous payroll report in case three are authored. Other demo publications come from the supplied course data. The source log identifies the historical reviewer. Its timestamps, the demo operator’s decisions and automatic alert times are recorded separately. |
 | Pilot and economics | Retrospective August replay of synthetic course data, 48 adjudicated inputs and separately 13,953 operational arrivals. Six simulated ratings/comments and 48 simulated paired lookup timings. Feed pricing, workload and engineering costs are planning assumptions. No production deployment or booked savings. |
 

@@ -1,6 +1,7 @@
 """Transactional, repeatable replay and human decisions in local SQLite."""
 import csv
 import json
+import re
 import sqlite3
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
@@ -70,6 +71,28 @@ def timeless(ts):
     return datetime.fromisoformat(ts).isoformat(sep=" ", timespec="seconds")
 
 
+def needs_reassessment(db, case, item, route):
+    if case["state"] != "assessed" or route == "dismiss":
+        return False
+    if ROUTE_PRIORITY[route] > ROUTE_PRIORITY[case["route"]]:
+        return True
+
+    def normalized(text):
+        return " ".join(text.casefold().split())
+
+    headline, snippet = normalized(item["headline"]), normalized(item["snippet"])
+    # Aggregators label an excerpt with an ellipsis and sometimes the original outlet.
+    # A later full article may add evidence that was absent from the earlier excerpt.
+    excerpt = re.fullmatch(r"(.{60,}?)(?:…|\.\.\.)(?:\s*\(source:[^)]*\))?", snippet)
+    prior = db.execute("SELECT headline,snippet,route FROM mentions WHERE case_id=?", (case["id"],))
+    for source in prior:
+        if ROUTE_PRIORITY[source["route"]] >= ROUTE_PRIORITY[route] and normalized(source["headline"]) == headline:
+            previous = normalized(source["snippet"])
+            if previous == snippet or (excerpt and previous.startswith(excerpt[1].rstrip())):
+                return False
+    return True
+
+
 def ingest(db, item, borrower):
     existing = db.execute("SELECT case_id FROM mentions WHERE mention_id=?", (item["mention_id"],)).fetchone()
     if existing:
@@ -79,13 +102,16 @@ def ingest(db, item, borrower):
     event_key = prediction["event_key"]
     candidates = db.execute("SELECT * FROM cases WHERE event_key=? ORDER BY id DESC", (event_key,))
     case = next((c for c in candidates if same_event_window(event_key, c["opened_at"], ts)), None)
+    reopen = False
     if case:
         case_id = case["id"]
+        reopen = needs_reassessment(db, case, item, prediction["route"])
         first, last = min(case["opened_at"], ts), max(case["last_source_at"], ts)
         route = max((prediction["route"], case["route"]), key=ROUTE_PRIORITY.get)
         deadline = (datetime.fromisoformat(first) + timedelta(hours=48)).isoformat(sep=" ")
-        db.execute("""UPDATE cases SET route=?, opened_at=?,last_source_at=?,deadline=?,
-                      version=version+1 WHERE id=?""", (route, first, last, deadline, case_id))
+        db.execute("""UPDATE cases SET route=?,opened_at=?,last_source_at=?,deadline=?,state=?,
+                      version=version+1 WHERE id=?""",
+                   (route, first, last, deadline, "reopened" if reopen else case["state"], case_id))
     else:
         deadline = (datetime.fromisoformat(ts) + timedelta(hours=48)).isoformat(sep=" ")
         case_id = db.execute("""INSERT INTO cases(borrower_id,event_key,event_type,route,opened_at,
@@ -98,6 +124,10 @@ def ingest(db, item, borrower):
                 prediction["identity"], prediction["route"], prediction["reason"]))
     journal(db, case_id, ts, "Risk Monitor", "Source linked" if case else "Source routed",
             f"{item['mention_id']} · {item['source_name']} · {prediction['route']}. {prediction['reason']}")
+    if reopen:
+        journal(db, case_id, ts, "Risk Monitor", "Reassessment requested",
+                f"{item['mention_id']} from {item['source_name']} requires another assessment. "
+                f"Previous decision: {ACTIONS[case['action']]}.")
     return case_id
 
 
@@ -128,21 +158,29 @@ def record_decision(path, case_id, expected_version, actor, action, event_type, 
             raise ValueError("This case changed. Reload the case before saving.")
         if case["state"] == "assessed":
             raise ValueError("A signed decision is already on file.")
-        # Event time belongs to the historical playback clock. recorded_at is actual UTC.
-        last_source = datetime.fromisoformat(case["last_source_at"])
+        # A late-arriving report may predate a decision already made on the replay clock.
+        latest_event = db.execute("SELECT MAX(event_at) FROM journal WHERE case_id=?", (case_id,)).fetchone()[0]
+        earliest = datetime.fromisoformat(max(case["last_source_at"], latest_event or ""))
         try:
-            when = datetime.fromisoformat(replay_time) if replay_time else last_source + timedelta(minutes=15)
-            if when < last_source:
+            when = datetime.fromisoformat(replay_time) if replay_time else earliest + timedelta(minutes=15)
+            if when < earliest:
                 raise ValueError
         except (ValueError, TypeError):
-            raise ValueError("Choose a local replay time at or after the latest source.") from None
+            raise ValueError("Choose a local replay time at or after the latest source or signed decision.") from None
         event_at = when.isoformat(sep=" ", timespec="seconds")
+        had_credit_flag = case["state"] == "reopened" and case["action"] in ("watch", "escalate")
+        if action == "close" and had_credit_flag and not confirmed:
+            raise ValueError("Confirm the borrower's identity before clearing the existing credit flag.")
         db.execute("""UPDATE cases SET event_type=?,state='assessed',action=?,version=version+1
                       WHERE id=?""", (event_type, action, case_id))
         if action in ("watch", "escalate"):
-            db.execute("INSERT INTO credit_flags VALUES(?,?,?,?,?)",
+            db.execute("""INSERT INTO credit_flags VALUES(?,?,?,?,?) ON CONFLICT(case_id) DO UPDATE SET
+                          action=excluded.action,assessed_at=excluded.assessed_at,actor=excluded.actor""",
                        (case_id, case["borrower_id"], action, event_at, actor.strip()))
         correction = "Recovered from intake archive. " if case["route"] == "dismiss" and action != "close" else ""
+        if action == "close" and had_credit_flag:
+            db.execute("DELETE FROM credit_flags WHERE case_id=?", (case_id,))
+            correction = "Previous credit flag cleared. "
         who = "Borrower confirmed. " if confirmed else "Borrower not confirmed. "
         journal(db, case_id, event_at, actor.strip(), ACTIONS[action],
                 f"{correction}{who}{EVENT_LABELS[event_type]}. {note.strip()}")

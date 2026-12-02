@@ -1,0 +1,6 @@
+eligibility,automatic_alert_within_48h,historical_affirmative_assessment_within_48h,events,eligible_denominator,known_pilot_events,event_ids,exclusion_reason
+eligible,0,0,1,20,21,P010,
+eligible,0,1,9,20,21,P001 P002 P005 P007 P008 P013 P017 P018 P021,
+eligible,1,0,4,20,21,P004 P014 P015 P016,
+eligible,1,1,6,20,21,P006 P009 P011 P012 P019 P020,
+excluded,,,1,20,21,P003,conflicting historical materiality

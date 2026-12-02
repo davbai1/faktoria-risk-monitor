@@ -14,8 +14,10 @@ def date(value):
 
 
 def chip(code):
-    labels = {"alert": "Risk alert", "review": "Needs review", "dismiss": "Archived", "assessed": "Assessed"}
-    return f'<span class="chip {h(code)}">{labels.get(code, h(code))}</span>'
+    labels = {"alert": "Risk alert", "review": "Needs review", "dismiss": "Archived", "assessed": "Assessed",
+              "reopened": "Reassessment due"}
+    style = "review" if code == "reopened" else code
+    return f'<span class="chip {h(style)}">{labels.get(code, h(code))}</span>'
 
 
 def surface(title, body):
@@ -49,11 +51,12 @@ def home(cases, borrowers, scenarios, tab):
     for c in visible:
         b = borrowers.get(c["borrower_id"], {})
         type_name = EVENT_LABELS[c["event_type"]]
-        state = "assessed" if c["state"] == "assessed" else c["route"]
+        state = c["route"] if c["state"] == "open" else c["state"]
+        deadline_label = "Initial deadline" if state == "reopened" else "Due"
         cards.append(f'''<a class="case-row" href="/case/{c['id']}"><div>
           <div class="eyebrow">{h(b.get("analyst_id",""))} · {h(c["borrower_id"])}</div>
           <h3>{h(b.get('name', c['borrower_id']))}</h3><span>{h(type_name)} · {c['sources']} source{'s' if c['sources'] != 1 else ''}</span>
-          </div><div class="row-aside">{chip(state)}<small>Due {date(c["deadline"])}</small></div></a>''')
+          </div><div class="row-aside">{chip(state)}<small>{deadline_label} {date(c["deadline"])}</small></div></a>''')
     empty = {"queue": "Process a source packet to open the first case.",
              "archive": "Mentions screened out by the rules appear here for retrospective review.",
              "assessed": "Signed decisions appear here with the analyst’s note and audit history."}
@@ -108,16 +111,18 @@ def audit(rows):
 
 
 def case_detail(c, rows, logs, b, s, token, error="", flag=None):
-    step = "assessed" if c["state"] == "assessed" else c["route"]
+    step = c["route"] if c["state"] == "open" else c["state"]
     name = b.get("name", c["borrower_id"])
     body = '<a class="back" href="/">← Analyst queue</a>' + title(name, f'Case {c["id"]:04d} · {EVENT_LABELS[c["event_type"]]}')
     signed = c["state"] == "assessed"
     status = h(ACTIONS.get(c["action"], "")) if signed else {
         "alert": "Check the evidence and sign an assessment.", "review": "Verify this signal before taking credit action.",
-        "dismiss": "This mention was screened out. An analyst can recover it from the intake archive."
+        "dismiss": "This mention was screened out. An analyst can recover it from the intake archive.",
+        "reopened": "Review the new source and sign a follow-up assessment."
     }[step]
+    deadline_label = "Initial assessment due" if step == "reopened" else "Assessment due"
     body += f'''<div class="statusline">{chip(step)}<strong>{status}</strong><span>
-         Assessment due <time>{date(c["deadline"])}</time></span></div>'''
+         {deadline_label} <time>{date(c["deadline"])}</time></span></div>'''
     evidence = f'<section class="stack"><h2>Source evidence <small>{len(rows)}</small></h2>' + ''.join(card_source(r, True) for r in rows) + '</section>'
     handoff = ''
     if s and s["id"] == "failure":
@@ -127,8 +132,12 @@ def case_detail(c, rows, logs, b, s, token, error="", flag=None):
     if not signed:
         options = ''.join(f'<option value="{h(k)}" {"selected" if k == c["event_type"] else ""}>{h(v)}</option>' for k,v in EVENT_LABELS.items())
         acts = ''.join(f'<option value="{h(k)}">{h(v)}</option>' for k,v in ACTIONS.items())
-        replay = (datetime.fromisoformat(c["last_source_at"]) + timedelta(minutes=15)).isoformat(timespec="seconds")
+        latest_event = max((entry["event_at"] for entry in logs), default=c["last_source_at"])
+        replay = (datetime.fromisoformat(max(c["last_source_at"], latest_event)) + timedelta(minutes=15)).isoformat(timespec="seconds")
+        flag_notice = ("<p>The previous credit flag is still active. Signing <strong>Close, no action</strong> "
+                       "clears that flag after you verify the borrower.</p>") if flag else ""
         form = f'''<section class="decision" id="decision"><h2>Record assessment</h2>
+          {flag_notice}
           {('<p class="error" role="alert">'+h(error)+'</p>') if error else ''}
           <form method="post" action="/case/{c["id"]}/assess"><input type="hidden" name="token" value="{h(token)}">
           <input type="hidden" name="version" value="{c['version']}">
@@ -141,11 +150,22 @@ def case_detail(c, rows, logs, b, s, token, error="", flag=None):
           <label class="check"><input type="checkbox" name="confirmed" value="yes"> I verified the borrower's identity.</label>
           <button>Sign assessment</button></form></section>'''
     receipt = ""
+    has_followup = any(entry["action"] == "Reassessment requested" for entry in logs)
     if flag:
         lateness = "within 48 hours" if flag["assessed_at"] <= c["deadline"] else "after the 48-hour deadline"
-        receipt = (f'<section class="receipt"><h2>Credit flag recorded</h2><p>{h(ACTIONS[flag["action"]])} · '
+        if has_followup:
+            lateness = ("within the original 48-hour window" if flag["assessed_at"] <= c["deadline"]
+                        else "after the original 48-hour deadline")
+        receipt_title = "Previous credit flag in force" if step == "reopened" else "Credit flag recorded"
+        receipt = (f'<section class="receipt"><h2>{receipt_title}</h2><p>{h(ACTIONS[flag["action"]])} · '
                    f'{h(flag["borrower_id"])} · {h(flag["actor"])}. Signed {date(flag["assessed_at"])}, {lateness}.</p>'
                    '<small>Stored in the local credit-system simulator.</small></section>')
+    if has_followup:
+        initial = next(entry for entry in reversed(logs) if entry["action"] in ACTIONS.values())
+        timing = ("within 48 hours of the first publication" if initial["event_at"] <= c["deadline"]
+                  else "more than 48 hours after the first publication")
+        receipt += (f'<p>{h(initial["actor"])} signed the <strong>initial assessment</strong> '
+                    f'({h(initial["action"])}) on {date(initial["event_at"])}, {timing}.</p>')
     body += f'''<div class="workgrid"><div>{evidence}{handoff}{form}{receipt}{audit(logs)}</div>
        <aside class="panel"><h2>Borrower registry</h2>{registry_card(b)}
        <div class="clock"><span class="eyebrow">48-hour clock</span><strong>First public source</strong>

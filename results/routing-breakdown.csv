@@ -1,0 +1,7 @@
+cohort,best_route_within_48h,events,known_material_events,event_ids
+frozen,automatic_alert,17,26,F001 F002 F003 F006 F007 F008 F009 F010 F011 F016 F017 F018 F019 F022 F024 F025 F026
+frozen,review_only,6,26,F005 F013 F014 F015 F021 F023
+frozen,archive_only,3,26,F004 F012 F020
+pilot,automatic_alert,11,21,P003 P004 P006 P009 P011 P012 P014 P015 P016 P019 P020
+pilot,review_only,5,21,P005 P007 P010 P017 P021
+pilot,archive_only,5,21,P001 P002 P008 P013 P018

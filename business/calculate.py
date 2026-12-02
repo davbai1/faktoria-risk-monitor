@@ -19,6 +19,7 @@ def report():
     times = rows(HERE / "lookup-times.csv")
     feedback = rows(HERE / "feedback.csv")
     scores = json.loads((REPO / "results/scores.json").read_text())
+    operations = json.loads((REPO / "operations/results/summary.json").read_text())
     raw_pilot = rows(REPO / "evidence/pilot/mentions.csv")
     if len(times) != len(raw_pilot) or {t["mention_id"] for t in times} != {m["mention_id"] for m in raw_pilot}:
         raise ValueError("The timing scenario must reference every audited pilot input once.")
@@ -31,6 +32,24 @@ def report():
     run = 12 * (assumptions["licensed_feed_monthly_usd"] + assumptions["hosting_monitoring_backups_monthly_usd"])
     run += assumptions["maintenance_hours_year"] * assumptions["maintenance_hour_usd"]
     setup = assumptions["setup_hours"] * assumptions["setup_hour_usd"]
+    # Spread every case entering either queue, including weekend arrivals, across
+    # the desk's weekdays. A promotion is still the same case.
+    actionable = operations["daily"]["new_actionable"]["total"]
+    pilot_analyst_days = operations["working_analyst_days"]
+    lookups_per_day = actionable / pilot_analyst_days
+    pilot_capacity = round(lookups_per_day * analyst_days * value_per_lookup, 2)
+    break_even_per_day = run / (analyst_days * value_per_lookup)
+    packet_economics = {
+        "distinct_actionable_cards": actionable,
+        "working_analyst_days": pilot_analyst_days,
+        "assumed_comparable_lookups_per_card": 1,
+        "lookups_per_analyst_workday": round(lookups_per_day, 2),
+        "annual_capacity_usd": pilot_capacity,
+        "annual_capacity_less_run_usd": pilot_capacity - run,
+        "year1_capacity_less_run_and_setup_usd": pilot_capacity - run - setup,
+        "break_even_comparable_lookups_in_pilot_window": round(break_even_per_day * pilot_analyst_days, 2),
+        "break_even_comparable_lookups_per_card": round(break_even_per_day * pilot_analyst_days / actionable, 2),
+    }
     return {**scores, "pilot_design": {"simulated": True, "analysts": assumptions["analysts"],
              "borrowers": len({r["matched_borrower_id"] for r in raw_pilot}), "weeks": 4},
             "survey": {"simulated": True, "respondents": len(feedback), "scale": 5,
@@ -39,7 +58,8 @@ def report():
                           "assisted_mean_minutes": assisted, "minutes_saved": saved, "annual_capacity_usd": annual,
                           "annual_run_usd": run, "setup_usd": setup, "year1_cost_usd": setup+run,
                           "annual_capacity_net_usd": annual-run, "year1_capacity_net_usd": annual-run-setup,
-                          "break_even_lookups_per_analyst_day": round(run / (analyst_days * value_per_lookup), 2),
+                          "break_even_lookups_per_analyst_day": round(break_even_per_day, 2),
+                          "one_lookup_per_observed_card": packet_economics,
                           "assumptions": assumptions}}
 
 
