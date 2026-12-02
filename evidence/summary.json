@@ -1,0 +1,117 @@
+{
+  "model_version": "risk-rules/1.0.0",
+  "data_version": "faktoria-evidence-2026-12-02-v1",
+  "engine_sha256": "7a6a9d1ad5ad6079359da254fd308fd41a67b82219c3c1dea696b8b090d099fb",
+  "frozen": {
+    "period_start": "2026-06-01",
+    "period_end": "2026-07-26",
+    "mentions": 49,
+    "material_events": 26,
+    "detected": 17,
+    "missed": 9,
+    "recall": 0.6538461538461539,
+    "threshold": 1.0,
+    "target_met": false,
+    "alert_cases": 18,
+    "first_alerts_per_analyst_day_max_in_sample": 2,
+    "mentions_by_route": {
+      "alert": 18,
+      "dismiss": 22,
+      "review": 9
+    },
+    "nonmaterial_mentions": 20,
+    "alerts_on_nonmaterial_mentions": 0
+  },
+  "pilot": {
+    "period_start": "2026-08-03",
+    "period_end": "2026-08-30",
+    "mentions": 48,
+    "material_events": 21,
+    "detected": 11,
+    "missed": 10,
+    "recall": 0.5238095238095238,
+    "threshold": 1.0,
+    "target_met": false,
+    "alert_cases": 11,
+    "first_alerts_per_analyst_day_max_in_sample": 1,
+    "mentions_by_route": {
+      "dismiss": 25,
+      "review": 12,
+      "alert": 11
+    },
+    "nonmaterial_mentions": 22,
+    "alerts_on_nonmaterial_mentions": 0
+  },
+  "pilot_design": {
+    "simulated": true,
+    "analysts": 6,
+    "borrowers": 37,
+    "weeks": 4
+  },
+  "survey": {
+    "simulated": true,
+    "respondents": 6,
+    "scale": 5,
+    "mean": 4,
+    "responses": [
+      {
+        "analyst_id": "AN-01",
+        "rating_1_to_5": "4",
+        "comment": "The tax ID is right beside the claim."
+      },
+      {
+        "analyst_id": "AN-02",
+        "rating_1_to_5": "4",
+        "comment": "I can put a claim on watch without copying its source into a second file."
+      },
+      {
+        "analyst_id": "AN-03",
+        "rating_1_to_5": "3",
+        "comment": "I still have to chase the vague channel posts."
+      },
+      {
+        "analyst_id": "AN-04",
+        "rating_1_to_5": "5",
+        "comment": "I can see who signed the decision."
+      },
+      {
+        "analyst_id": "AN-05",
+        "rating_1_to_5": "4",
+        "comment": "The second article stayed with the original case."
+      },
+      {
+        "analyst_id": "AN-06",
+        "rating_1_to_5": "4",
+        "comment": "On a busy morning I need a named backup for the review queue."
+      }
+    ]
+  },
+  "economics": {
+    "timing_simulated": true,
+    "lookups_timed": 48,
+    "manual_mean_minutes": 8.25,
+    "assisted_mean_minutes": 5.25,
+    "minutes_saved": 3.0,
+    "annual_capacity_usd": 36000.0,
+    "annual_run_usd": 28800,
+    "setup_usd": 20000,
+    "year1_cost_usd": 48800,
+    "annual_capacity_net_usd": 7200.0,
+    "year1_capacity_net_usd": -12800.0,
+    "break_even_lookups_per_analyst_day": 8.0,
+    "assumptions": {
+      "currency": "USD",
+      "analysts": 6,
+      "workdays_per_year": 250,
+      "comparable_lookups_per_analyst_day": 10,
+      "analyst_hour_usd": 48,
+      "licensed_feed_monthly_usd": 1300,
+      "hosting_monitoring_backups_monthly_usd": 300,
+      "maintenance_hours_year": 200,
+      "maintenance_hour_usd": 48,
+      "setup_hours": 400,
+      "setup_hour_usd": 50,
+      "annual_budget_usd": 120000
+    }
+  }
+}

@@ -1,0 +1,64 @@
+# Faktoria Risk Monitor
+
+Case 03 · Team 3 · Product Development · Demo Day, 8 December 2026
+
+Faktoria's six credit analysts monitor public evidence about roughly 900 borrowers. This offline prototype turns a source mention into a borrower case, groups repeat publications, and keeps an audit trail through the analyst's decision. The pilot supports continued shadow use alongside manual monitoring.
+
+## Run the product
+
+Unzip the archive and open a terminal in the folder containing this README. Use Python 3.9 or later with its standard SQLite module. The app needs no account, internet connection, package installation or API key. Run:
+
+```sh
+python3 app.py
+```
+
+Open **http://127.0.0.1:8765** in your browser. The empty analyst queue is expected. On Windows use `py -3 app.py` if the Python launcher is installed. Stop the server with Ctrl+C. A local SQLite database under your home directory preserves decisions between sessions. For a fresh rehearsal without affecting previous decisions, run `python3 app.py --db rehearsal-02.sqlite3` with a **new filename**. If the port is occupied, add `--port 8766` and open that port.
+
+## The three cases, in presentation order
+
+Start with **Inspect input** under **Source replay**. Select **Analyst queue** to return after each case.
+
+1. **A bank sues a monitored borrower.** Process one publication for Quilkestpra Meat LLC. The defendant's tax ID matches. The bank claim creates an alert even though the amount is only $369. Open the decision form, choose **Place on watch**, enter a note, confirm the borrower's identity and sign. Show the credit flag and audit entry.
+2. **Two publications, one contract loss.** Process both sources about Mirprakor. Match the short name to the registered business and location, then show the report that a customer representing 48% of shipments will not renew. The trade article and its republication remain visible on one card.
+3. **Two bakeries share a name.** Process the anonymous post. The system archives a genuine wage event. Open the inspector follow-up. Select **Delayed wages** and **Escalate to committee**. Record that the inspector verified the Gribalenz site, TIN 5170233933 and five weeks of arrears. Verify identity and sign. The audit trail retains the original miss, who corrected it, the evidence and the timestamp. Credit decisions always require a person.
+
+The exact input IDs, order and notes are in [the demonstration packet](evidence/demo/scenarios.json). An automatic smoke check replays all three cases, including duplicate handling and the signed recovery, in a temporary database:
+
+```sh
+python3 app.py --check
+```
+
+## Reproduce the results
+
+| Cohort | Window in 2026 | Inputs / material events | Correct borrower alerted within 48h | Target | Model / evidence release |
+|---|---|---:|---:|---:|---|
+| Frozen test | 1 Jun – 26 Jul | 49 / 26 | 17/26 = **65.4%** | 100%, missed | risk-rules/1.0.0 · evidence v1 |
+| Simulated pilot | 3–30 Aug | 48 / 21 | 11/21 = **52.4%** | 100%, missed | risk-rules/1.0.0 · evidence v1 |
+
+Count one correctly alerted card per distinct labelled material event. Time starts at its first sampled publication. A review or manual correction earns no credit. The pilot contained 37 borrowers across all six analyst portfolios. A separate replay of all 13,953 unique dated inputs in that period measures incoming workload. The historical analyst log supports a separate human-timing measure. [Exact definition and release protocol](evaluation/protocol.md) · [Results and reasons for misses](results/README.md)
+
+From the repository root:
+
+```sh
+python3 evaluation/score.py --out reproduced/quality
+python3 operations/replay.py --out reproduced/operations
+python3 business/calculate.py --out reproduced/summary.json
+```
+
+The first command checks the rule and data fingerprints, then regenerates the source and event tables in [results](results/). The second reproduces the [workload and historical timing tables](operations/README.md). The last command derives the [figures used in the presentation](evidence/summary.json) from the published quality tables, the simulated survey, lookup timings and cost assumptions. [Economics and sensitivity](business/model.md)
+
+## Release, data and stand-ins
+
+The routing model is a deterministic Python ruleset, **risk-rules/1.0.0**. Its SHA-256 starts with `7a6a9d1ad5ad`. The data version is **faktoria-evidence-2026-12-02-v1**. The pre-score commit is tagged `benchmark-lock-v1`; the submitted sources are tagged `demo-day-v1.0.0`. The model uses source text, tax ID, location, active dates, exposure and draft risk rules. It never reads answer keys. All evaluation inputs, labels, exclusions, source IDs and SHA-256 hashes are included. [Sampling and provenance](evidence/README.md) · [Data manifest](evidence/manifest.json)
+
+| Production component or measurement | What this release uses |
+|---|---|
+| Registry API and automated weekly updates | Versioned CSV with 1,426 distinct borrower IDs across the course window, including historical active dates. Loading a new snapshot requires restarting the application. |
+| Court, news and channel ingestion | Timestamped course-source CSVs. An exact demo packet can be replayed via the UI. A compatible, normalized CSV can be loaded via `python3 app.py --import-csv evidence/dev/mentions.csv`. No live paid feed, web scraping, full-article lookup or source-health service. |
+| Monitoring intelligence | Local rules and source grouping, without an external model or embeddings. A dismiss remains retrievable in the intake archive. No verifier automatically finds a document that never entered the feed. |
+| Authentication, signatures and audit | A typed analyst identifier and append-only application journal in local SQLite. Real UTC recording time is stored separately from source-local replay time. This is a local single-user demonstration, without SSO, cryptographic signatures or tamper-resistant retention. |
+| Credit-system event flag | SQLite credit-flag table. Watch and escalation require an analyst confirmation, with no external credit action. |
+| Human operations | Inspector reply and anonymous payroll report in case three are authored. Other demo publications come from the supplied course data. The source log identifies the historical reviewer. Its timestamps, the demo operator’s decisions and automatic alert times are recorded separately. |
+| Pilot and economics | Retrospective August replay of synthetic course data, 48 adjudicated inputs and separately 13,953 operational arrivals. Six simulated ratings/comments and 48 simulated paired lookup timings. Feed pricing, workload and engineering costs are planning assumptions. No production deployment or booked savings. |
+
+The full release decision, component boundaries and monitoring plan are in [architecture and rollout](docs/architecture.md). A rerun from this archive checks reproducibility. An independent classroom team can use the same commands and compare its output with the included tables.

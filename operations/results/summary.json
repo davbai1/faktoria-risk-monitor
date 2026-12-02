@@ -1,0 +1,105 @@
+{
+  "window": [
+    "2026-08-03",
+    "2026-08-30"
+  ],
+  "analyst_days": 168,
+  "working_analyst_days": 120,
+  "model": "risk-rules/1.0.0",
+  "engine_sha256": "7a6a9d1ad5ad6079359da254fd308fd41a67b82219c3c1dea696b8b090d099fb",
+  "input_quality": {
+    "all_source_rows": 56116,
+    "outside_window_rows": 42034,
+    "undated_unassignable_rows": 83,
+    "window_raw_rows": 13999,
+    "identical_duplicate_rows": 46,
+    "day_first_dates": 36,
+    "missing_borrower": 14,
+    "unknown_borrower": 0,
+    "inactive_borrower": 0,
+    "empty_headline": 1984,
+    "empty_snippet": 16,
+    "empty_text": 2,
+    "percent_sign_confidence": 34,
+    "bare_percent_scale_confidence": 11,
+    "assignable_with_text": 13937,
+    "all_unique_replayed": 13953
+  },
+  "mention_routes": {
+    "alert": 51,
+    "dismiss": 13351,
+    "review": 551
+  },
+  "final_unique_cards_by_route": {
+    "alert": 45,
+    "dismiss": 11211,
+    "review": 469
+  },
+  "review_cards_promoted_to_alert": 1,
+  "daily": {
+    "first_alert": {
+      "total": 45,
+      "mean_calendar_analyst_day": 0.26785714285714285,
+      "mean_weekday_analyst_day": 0.30833333333333335,
+      "peak": 4,
+      "peak_days": [
+        [
+          "2026-08-25",
+          "AN-03"
+        ]
+      ],
+      "analyst_days_over_30": 0,
+      "analyst_days_over_6": 0
+    },
+    "new_review": {
+      "total": 470,
+      "mean_calendar_analyst_day": 2.7976190476190474,
+      "mean_weekday_analyst_day": 3.1,
+      "peak": 10,
+      "peak_days": [
+        [
+          "2026-08-24",
+          "AN-04"
+        ]
+      ],
+      "analyst_days_over_30": 0,
+      "analyst_days_over_6": 5
+    },
+    "new_actionable": {
+      "total": 514,
+      "mean_calendar_analyst_day": 3.0595238095238093,
+      "mean_weekday_analyst_day": 3.4,
+      "peak": 11,
+      "peak_days": [
+        [
+          "2026-08-24",
+          "AN-04"
+        ]
+      ],
+      "analyst_days_over_30": 0,
+      "analyst_days_over_6": 10
+    },
+    "notifications": {
+      "total": 515,
+      "mean_calendar_analyst_day": 3.0654761904761907,
+      "mean_weekday_analyst_day": 3.408333333333333,
+      "peak": 11,
+      "peak_days": [
+        [
+          "2026-08-24",
+          "AN-04"
+        ]
+      ],
+      "analyst_days_over_30": 0,
+      "analyst_days_over_6": 10
+    }
+  },
+  "historical_assessment": {
+    "adjudicated_material_events": 21,
+    "unambiguous_historically_logged_events": 20,
+    "timely_48h": 15,
+    "excluded": {
+      "conflicting historical materiality": 1
+    }
+  }
+}

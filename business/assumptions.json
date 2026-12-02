@@ -1,0 +1,14 @@
+{
+  "currency": "USD",
+  "analysts": 6,
+  "workdays_per_year": 250,
+  "comparable_lookups_per_analyst_day": 10,
+  "analyst_hour_usd": 48,
+  "licensed_feed_monthly_usd": 1300,
+  "hosting_monitoring_backups_monthly_usd": 300,
+  "maintenance_hours_year": 200,
+  "maintenance_hour_usd": 48,
+  "setup_hours": 400,
+  "setup_hour_usd": 50,
+  "annual_budget_usd": 120000
+}
