@@ -1,0 +1,118 @@
+{
+  "version": "faktoria-evidence-2026-12-02-v1",
+  "algorithm": "SHA-256",
+  "frozen_before_evaluation": true,
+  "cohorts": {
+    "dev": {
+      "start": "2026-05-04",
+      "end": "2026-05-10",
+      "mentions": 8,
+      "events": 4
+    },
+    "demo": {
+      "dates": [
+        "2026-05-23",
+        "2026-05-28",
+        "2026-07-30"
+      ],
+      "mentions": 4,
+      "events": 3
+    },
+    "frozen": {
+      "start": "2026-06-01",
+      "end": "2026-07-26",
+      "mentions": 49,
+      "events": 26
+    },
+    "pilot": {
+      "start": "2026-08-03",
+      "end": "2026-08-30",
+      "mentions": 48,
+      "events": 21
+    }
+  },
+  "files": {
+    "README.md": {
+      "bytes": 7110,
+      "sha256": "8abfd96cfe8832af77fabe5b9647bfa3ea9a5fba01d2f28f5be3d3bc20731565"
+    },
+    "borrowers.csv": {
+      "bytes": 146921,
+      "sha256": "31cb213e0061952aec4f2e773c3c9c097e2e3f9e118751d6c529216c44e6e5a9"
+    },
+    "demo/gold.csv": {
+      "bytes": 665,
+      "sha256": "81a8af079910a5d0709c8fd0f6a1b15ed297e42dd8cf6b35b730d0ebab27ebb8"
+    },
+    "demo/mentions.csv": {
+      "bytes": 1328,
+      "sha256": "8cd0fe36a36ba3906351b9706073a897eedc5db73a8bfae8992e122e0e2588ae"
+    },
+    "demo/scenarios.json": {
+      "bytes": 1588,
+      "sha256": "c8765f36c310d00a8a3badc75f62342012de4fe70538e23dfa7db9abe7704fef"
+    },
+    "dev/gold.csv": {
+      "bytes": 865,
+      "sha256": "5ae17b5ea6d9aab051700b7488fd7b691bc71a8ac2a033efab832a047986c67c"
+    },
+    "dev/mentions.csv": {
+      "bytes": 2475,
+      "sha256": "5821475c76df01f692e3e6159a0d68c77c9eeacbe32b79703ffdbcb0f2aaf182"
+    },
+    "dev/provenance.csv": {
+      "bytes": 806,
+      "sha256": "cb25d197b0c98ca09a1e6a09dda9eaa2d6a49bf1f331e99d45c3278af73d1cfd"
+    },
+    "frozen/gold.csv": {
+      "bytes": 5667,
+      "sha256": "9fa0343ae225ef0a3962105788aa605c02924e58bedea7933b4af52273e7dcbf"
+    },
+    "frozen/mentions.csv": {
+      "bytes": 15890,
+      "sha256": "1ccba8b283c5b2f6e21d42f594a5c41ca482bd787ef304f1c9dac52b8bcbaba6"
+    },
+    "frozen/provenance.csv": {
+      "bytes": 4461,
+      "sha256": "9b9e4be37ee3608def76843b498f82fbe2c54918bf41fd26bc54a0d895bb6a40"
+    },
+    "pilot/gold.csv": {
+      "bytes": 6137,
+      "sha256": "fe7d7b0bed28cd2b22395024a98fbe6dbde26d9778f5456730427bf15e08ea0c"
+    },
+    "pilot/mentions.csv": {
+      "bytes": 15266,
+      "sha256": "4e42fd8031ad8e8e8ac7b3712d849fdf9a53914a5253b58d93710e75b2ed3572"
+    },
+    "pilot/provenance.csv": {
+      "bytes": 4078,
+      "sha256": "910e235f2c057ee8d25761367224ee46f089ce4f4ff951a1c12edec4cc66d80a"
+    }
+  },
+  "upstream": {
+    "case-03-faktoria-data/README.md": {
+      "bytes": 4731,
+      "sha256": "81d1185707f6a9bb3f79eb8348925a2da638220a561c3f3f7e4a3dbb904fa5e2"
+    },
+    "case-03-faktoria-data/assessments.csv": {
+      "bytes": 302409,
+      "sha256": "9bf337db4a05d50f64a50978bc90dc731c905db7be2bf471a217786e92b76b86"
+    },
+    "case-03-faktoria-data/borrowers.csv": {
+      "bytes": 147471,
+      "sha256": "6ea33238c6f327440b64c89cf7677c06bb14737dce307d8b121131378dc2b54e"
+    },
+    "case-03-faktoria-data/mentions.csv.gz": {
+      "bytes": 3082760,
+      "sha256": "7f3c44ec95185c3cee9113a01f044ddff259a33a9545d86df3fb665a534bdef0"
+    },
+    "case-03-faktoria-data/taxonomy.md": {
+      "bytes": 4059,
+      "sha256": "44e703aab723890fd3924c0d50e8b64cb433d014e4acfe6cf66a979d770a2485"
+    },
+    "data-03-bairamkulov.csv": {
+      "bytes": 23505,
+      "sha256": "d6335cbcd32e0e702c63099927520c74a6f884da0a7519744c59bd8de59d0a1a"
+    }
+  }
+}

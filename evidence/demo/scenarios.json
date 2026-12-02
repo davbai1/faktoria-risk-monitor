@@ -1,0 +1,33 @@
+[
+  {
+    "id": "typical",
+    "label": "A bank sues a monitored borrower",
+    "mention_ids": [
+      "M3844402"
+    ],
+    "borrower_id": "B43266",
+    "walkthrough": "Open the registry card. Compare defendant TIN 8166299633 with the borrower registry. Assess the bank claim and inspect the actor, source and timestamp on the audit entry.",
+    "analyst_note": "Defendant TIN verified. The claimant is Quilpel Trade Bank. Monitor the claim even though $369 is below 5% of exposure."
+  },
+  {
+    "id": "hard",
+    "label": "Two publications, one contract loss",
+    "mention_ids": [
+      "M9521623",
+      "M7597322"
+    ],
+    "borrower_id": "B10263",
+    "walkthrough": "Read the trade article, compare the short name and Novbalico with the registry, then open the aggregator copy. Show the common event and preserve both source IDs.",
+    "analyst_note": "Oktava Market accounted for about 48% of shipments. Its nonrenewal is material. Same headline and counterparty in NewsHub repost."
+  },
+  {
+    "id": "failure",
+    "label": "Two bakeries share a name",
+    "mention_ids": [
+      "DEMO-ANON-01"
+    ],
+    "borrower_id": "B48430",
+    "walkthrough": "Inspect the initial automated decision. Read the supervisor response aloud, reopen the case if needed and explicitly confirm identity and materiality. Show the correction in the audit history.",
+    "analyst_note": "Simulated reply from the labour inspectorate: the Gribalenz bakery is Express LLC, TIN 5170233933. Its night shift is owed five weeks of wages. Record delayed wages, confirm this borrower and escalate."
+  }
+]

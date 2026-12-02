@@ -1,0 +1,9 @@
+mention_id,case_assessment_id,logged_borrower_id,logged_material,logged_type,logged_action,logged_note,logged_at,adjudicated_type
+M2321902,E01241,B47725,no,,none,fyi only,2026-05-06 17:51:12,
+M2371964,E01231,B16078,yes,Loss of a major contract,watch,,2026-05-05 12:29:38,contract
+M2675963,E01155,B58075,no,Court claim against the borrower,none,amount immaterial vs limit,2026-04-11 13:15:06,
+M4432302,E01240,B20599,no,Change of management,none,,2026-05-06 17:26:26,
+M4962552,E01228,B31839,yes,Delayed wages ,limit cut,,2026-05-04 17:53:39,wages
+M5452679,E01256,B62599,yes,Change of management,watch,limit under review,2026-05-11 15:49:28,management
+M7382249,E01258,B61207,no,,none,marketing news,2026-05-11 17:21:17,
+M8305197,E01239,B28531,yes,Asset arrest,watch,check suppliers,2026-05-06 17:07:44,arrest

@@ -1,0 +1,49 @@
+mention_id,event_id,borrower_id,material,expected_route,reason
+M1014506,P006,B14492,1,alert,"A bank pursues $171,818 of loan debt against a TIN-confirmed respondent."
+M1074475,,B90973,0,dismiss,Defendant Status-Stroy and its tax ID differ from Status-Logistic.
+M1227573,P010,B25475,1,alert,Regulator revokes a licence and customers start moving to other suppliers. City and plant match.
+M1238520,P007,B14492,1,alert,"A second, distinct creditor claim in the same week follows case A50-66103/2026; the two claims are separate risks under the repeat rule."
+M1525803,,B55650,0,dismiss,A technical banking error affects seasonal pay for one week.
+M1982694,P018,B61101,1,alert,"An auditor resigns because it cannot obtain information, alongside working capital deficit and unpaid suppliers, sufficient under the general test."
+M2176587,P017,B96481,1,alert,A rumour of sale to a shell is later corroborated by the regional paper: control passes to newly registered YarnorMarket. The aggregator repeats the story.
+M2397023,,B73822,0,dismiss,A supplier gains a private-label contract.
+M2922853,,B58821,0,dismiss,An unrelated frozen-food company sponsored a sports school.
+M3355880,P008,B11796,1,alert,The borrower's only plant faces a confirmed shutdown lasting at least three weeks; city matches.
+M3461069,P014,B99664,1,alert,"Interim measures are granted over assets, equal to 1.84% of exposure, with matching respondent TIN."
+M3927105,P009,B82583,1,review,Zelvel loses Helmar. A post reports the termination and the regional paper confirms the customer represented over 61% of sales.
+M4299839,,B87995,0,dismiss,Beauty salon Harvest is a different business from the registry company.
+M4537995,,B85699,0,dismiss,The lost tender represented a few percent of sales and shipments are redirected.
+M4569615,P019,B53649,1,alert,A named credit bank is the claimant. The article identifies the warehouse town.
+M4635742,,B88017,0,review,One anonymous report of detention lacks independent identity and factual confirmation; log marked not material.
+M4772724,P017,B96481,1,review,A rumour of sale to a shell is later corroborated by the regional paper: control passes to newly registered YarnorMarket. The aggregator repeats the story.
+M4806685,,B10001,0,dismiss,"The licence is renewed after a brief delay, without loss of operations."
+M4947796,P004,B31661,1,alert,A bank petition is accepted and a hearing scheduled; registry TIN matches the respondent.
+M5592896,P015,B43266,1,alert,"The largest customer confirms termination, deliveries stop, and the supplier is identified by its registered city."
+M5621366,,B54567,0,dismiss,A job at Atlas Tour concerns another firm.
+M6109004,,B31839,0,dismiss,A small regional tender is lost with no material sales impact.
+M6145738,,B91105,0,dismiss,A planned deputy succession is announced.
+M6296671,P003,B89345,1,alert,Weslumyar owes ArdlumTrade about $1.244m against $9.872m exposure. Overturn the court logger's immaterial flag: the amount exceeds 12%; the later news report agrees on amount and borrower.
+M6380796,P012,B80190,1,alert,Helmar represented over 75% of this borrower's sales. Its cancellation shortens the working week; the company's dairy plant and city match.
+M6626609,P016,B27308,1,alert,Prosecutor investigates wage arrears. Drivers stop work and the owner pledges to sell stock.
+M6828177,,B86100,0,dismiss,Known transport claim below 3% of exposure with no independently verified new material development.
+M7111424,,B42594,0,review,"A 25% holding changes hands, the founder remains CEO and the buyer gets one board seat; analyst judged no material control change."
+M7352864,P009,B82583,1,alert,Zelvel loses Helmar. A post reports the termination and the regional paper confirms the customer represented over 61% of sales.
+M7363589,P001,B61687,1,alert,"The director is detained, an interim head is appointed and the firm is under investigation. The location matches."
+M7461536,P021,B11011,1,alert,"The prosecutor opens a wage inquiry and drivers refuse to work. A bakery, not the dairy namesake, is specified in both copies."
+M7691112,,B76036,0,dismiss,"A range trim affects only a small fraction of sales, not loss of the chain's contract."
+M7906668,P003,B89345,1,alert,Weslumyar owes ArdlumTrade about $1.244m against $9.872m exposure. Overturn the court logger's immaterial flag: the amount exceeds 12%; the later news report agrees on amount and borrower.
+M8197053,P005,B31661,1,alert,"Named respondent faces a $144,898 claim, over 7.5% of exposure. Full legal name is present; TIN is unavailable."
+M8431536,P011,B62535,1,alert,Helmar terminates a contract representing over 55% of this borrower's sales.
+M8457974,P017,B96481,1,alert,A rumour of sale to a shell is later corroborated by the regional paper: control passes to newly registered YarnorMarket. The aggregator repeats the story.
+M8564214,P002,B86494,1,alert,The regional inspectorate quantifies arrears owed to 200 employees at the registry location.
+M8995706,,B12255,0,dismiss,The registry borrower is a JSC. The defendant is an LLC with a different TIN.
+M9136407,,B22820,0,dismiss,The planned commercial appointment has no adverse factor.
+M9169489,,B56204,0,dismiss,Centr Plus LLC and its printed TIN differ from the registry entry for Centr LLC.
+M9304745,,B89345,0,dismiss,An ordinary warehouse vacancy does not signal a credit event.
+M9468198,,B51171,0,dismiss,A same-name respondent has a different TIN. The bankruptcy notice belongs to another Express.
+M9469120,P020,B89345,1,alert,"A bank files for $403,516; the defendant's TIN agrees with the registry."
+M9519966,,B88017,0,dismiss,A new sales head is below the senior executive trigger; no sudden adverse event is reported.
+M9561957,P021,B11011,1,alert,"The prosecutor opens a wage inquiry and drivers refuse to work. A bakery, not the dairy namesake, is specified in both copies."
+M9631517,P013,B18971,1,alert,The borrower owes wages to 500 employees and drivers have stopped work.
+M9810852,,B76036,0,dismiss,The family transfer leaves the founder with more than 73% and no change of control.
+M9962833,,B37008,0,dismiss,The borrower won a routine school supply tender.

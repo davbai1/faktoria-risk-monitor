@@ -1,0 +1,9 @@
+mention_id,event_id,borrower_id,material,expected_route,reason
+M2321902,,B47725,0,dismiss,Capacity expansion carries no adverse fact in the article.
+M2371964,V002,B16078,1,alert,The named customer stops deliveries; the analyst records a material contract loss.
+M2675963,,B58075,0,dismiss,The defendant is a security agency with a different legal name.
+M4432302,,B20599,0,dismiss,The firm announces a planned commercial appointment below the chief executive level.
+M4962552,V001,B31839,1,alert,A prosecutor and labour inspectorate document salary arrears.
+M5452679,V004,B62599,1,alert,The finance director and chief accountant resign on the same day before the audit.
+M7382249,,B61207,0,dismiss,"A channel post advertises a vacancy, without an adverse development."
+M8305197,V003,B28531,1,alert,Bailiffs inventory property at the logistics hub in the registry town.

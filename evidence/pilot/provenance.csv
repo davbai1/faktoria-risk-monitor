@@ -1,0 +1,49 @@
+mention_id,case_assessment_id,logged_borrower_id,logged_material,logged_type,logged_action,logged_note,logged_at,adjudicated_type
+M1014506,E01576,B14492,yes,Court claim against the borrower,watch,second signal this month,2026-08-13 13:10:49,claim
+M1074475,E01549,B90973,no,Court claim against the borrower,none,"borrower explained, docs received",2026-08-06 16:31:06,
+M1227573,E01588,B25475,yes,Licence problems,none,,2026-08-13 17:23:10,licence
+M1238520,E01587,B14492,yes,Court claim against the borrower,none,to discuss at committee,2026-08-13 16:54:28,claim
+M1525803,E01575,B55650,no,Delayed wages,none,,2026-08-13 12:19:12,
+M1982694,E01620,B61101,yes,Negative audit opinion,none,,2026-08-25 15:24:06,audit
+M2176587,,,,,,,,owner
+M2397023,E01610,B73822,no,,none,not our borrower,2026-08-25 09:39:40,
+M2922853,E01539,B58821,no,,none,namesake,2026-08-05 10:40:14,
+M3355880,E01574,B11796,yes,Regulatory restriction,none,requested explanation from borrower,2026-08-13 11:57:56,restriction
+M3461069,E01608,B99664,yes,Asset arrest,escalation,limit under review,2026-08-21 18:02:24,arrest
+M3927105,E01577,B82583,yes,Loss of a major contract,watch,,2026-08-13 13:39:10,contract
+M4299839,E01604,B87995,no,,none,checked: not ours,2026-08-21 15:31:34,
+M4537995,E01545,B85699,no,Loss of a major contract,none,,2026-08-05 17:02:33,
+M4569615,E01621,B53649,yes,Court claim against the borrower,watch,,2026-08-25 16:27:25,claim
+M4635742,E01538,B88017,no,Change of management,none,,2026-08-04 11:37:02,
+M4772724,E01615,B96481,yes,Change of owner,escalation,to discuss at committee,2026-08-25 11:35:56,owner
+M4806685,E01596,B10001,no,Licence problems,none,,2026-08-17 16:51:29,
+M4947796,E01558,B31661,yes,Bankruptcy filing,limit cut,requested explanation from borrower,2026-08-10 12:04:25,bankruptcy
+M5592896,E01609,B43266,yes,Loss of a major contract,watch,,2026-08-25 09:36:28,contract
+M5621366,E01622,B54567,no,,watch,,2026-08-25 16:35:36,
+M6109004,E01559,B31839,no,Loss of a major contract,none,small amount,2026-08-10 12:47:09,
+M6145738,E01595,B91105,no,Change of management,none,,2026-08-14 18:18:09,
+M6296671,E01552,B89345,no,Court claim against the borrower,watch,amount immaterial vs limit,2026-08-06 18:01:53,claim
+M6380796,E01593,B80190,yes,Negative media coverage,watch,to discuss at committee,2026-08-14 14:24:27,contract
+M6626609,E01614,B27308,yes,Delayed wages,escalation,,2026-08-25 10:58:22,wages
+M6828177,E01639,B86100,no,Court claim against the borrower,watch,already known,2026-08-27 15:50:59,
+M7111424,E01550,B42594,no,Change of owner,none,,2026-08-06 16:41:40,
+M7352864,,,,,,,,contract
+M7363589,E01535,B61687,yes,Change of owner,watch,,2026-08-03 16:34:36,management
+M7461536,E01640,B11011,yes,Delayed wages,limit cut,,2026-08-27 17:14:33,wages
+M7691112,E01612,B76036,no,Loss of a major contract,none,,2026-08-25 10:06:38,
+M7906668,E01571,B89345,yes,Court claim against the borrower,watch,check suppliers,2026-08-13 11:04:34,claim
+M8197053,E01562,B31661,yes,Court claim against the borrower,watch,,2026-08-10 15:08:37,claim
+M8431536,E01592,B62535,yes,Loss of a major contract,escalation,,2026-08-14 13:12:16,contract
+M8457974,,,,,,,,owner
+M8564214,E01540,B86494,yes,Delayed wages,watch,called the client,2026-08-05 10:47:27,wages
+M8995706,E01555,B12255,no,Court claim against the borrower,none,one-off,2026-08-07 17:39:06,
+M9136407,E01579,B22820,no,Change of management,none,,2026-08-13 15:00:28,
+M9169489,E01557,B56204,no,Court claim against the borrower,none,,2026-08-10 09:36:17,
+M9304745,E01597,B89345,no,,none,routine,2026-08-17 17:33:37,
+M9468198,E01605,B51171,no,Bankruptcy filing,none,small amount,2026-08-21 15:43:45,
+M9469120,E01633,B89345,yes,Court claim against the borrower,watch,to discuss at committee,2026-08-26 15:41:54,claim
+M9519966,E01590,B88017,no,Change of management,none,,2026-08-13 18:15:21,
+M9561957,,,,,,,,wages
+M9631517,E01607,B18971,yes,Delayed wages,escalation,second signal this month,2026-08-21 17:45:26,wages
+M9810852,E01546,B76036,no,Change of owner,none,,2026-08-06 11:20:01,
+M9962833,E01589,B37008,no,,none,routine,2026-08-13 17:47:22,

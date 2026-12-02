@@ -1,0 +1,1427 @@
+borrower_id,name,tax_id,industry,region,city,exposure_usd,analyst_id,active_from,active_to,status
+B10001,Wespelard Fresh LLC,5760323889,Fresh produce,Quillon,Lumpelmont,2511000,AN-01,2025-12-08,,active
+B10028,Novantard LLC,2036774633,Meat and poultry,Volanta,Wesara,108000,AN-03,2026-03-23,,active
+B10035,Brengritor Harvest LLC,9470152772,Fresh produce,Ardenmoor,Wesbrenara,40000,AN-03,2026-04-13,,active
+B10113,Verulv Meat LLC,4718548031,Meat and poultry,Marrowby,Veltirstad,465000,AN-06,2025-10-20,,active
+B10131,Fenmondun Upak LLC,2878242972,Packaging,Sarnova,Yartorenz,164000,AN-04,2026-06-15,,active
+B10133,Zelnor Household LLC,1346620190,Household goods,Corvane,Hesstad,687000,AN-02,2019-03-30,,active
+B10180,Corkesthal Moloko LLC,1738150812,Dairy,Eskerfield,Prastad,227000,AN-05,2026-06-22,2026-08-16,closed
+B10263,Mirprakor Harvest JSC,9515602860,Fresh produce,Peldora,Novbalico,739000,AN-05,2025-12-22,,active
+B10329,Velren Moloko LLC,9747692510,Dairy,Ulvast,Oststad,1065000,AN-04,2026-05-18,2026-06-07,closed
+B10374,Sarjoresk Pack LLC,1731123102,Packaging,Corvane,Soluna,40000,AN-02,2025-06-30,,active
+B10437,Pelmirzel Upak JSC,3535905434,Packaging,Halvern,Torholm,307000,AN-03,2026-06-22,2026-07-12,closed
+B10493,Prasol Aqua JSC,6430369350,Beverages,Veskara,Velstad,126000,AN-01,2026-06-08,2026-08-16,closed
+B10525,Gritalesk Trans LLC,8051549876,Logistics,Eskerfield,Prastad,57000,AN-05,2025-05-12,,active
+B10552,Kristall Frozen LLC,4791487172,Frozen foods,Veskara,Ardsarholm,40000,AN-01,2025-10-20,,active
+B10668,Pelcorsol JSC,7530968683,Dairy,Zelmira,Torulvwick,382000,AN-02,2026-05-25,,active
+B10712,Monostard Pack JSC,3704769314,Packaging,Solmere,Nordorwick,313000,AN-01,2026-03-30,2026-05-10,closed
+B10826,Lotos Dairy LLC,3230249166,Dairy,Veskara,Ardsarholm,740000,AN-01,2026-03-30,2026-05-24,closed
+B10835,Monvermar LLC,2805314276,Frozen foods,Marrowby,Vikara,704000,AN-06,2018-01-15,,active
+B11011,Perspectiva-Trade JSC,4416650426,Bakery and confectionery,Tiresk,Norby,971000,AN-06,2025-07-21,,active
+B11085,Quildorhes LLC,8662099861,Packaging,Volanta,Zormonuna,87000,AN-03,2026-08-31,,active
+B11198,Quiltalwes LLC,2104479975,Dairy,Tiresk,Norby,177000,AN-06,2026-07-20,2026-08-09,closed
+B11219,Tordungri LLC,4230238057,Beverages,Sarnova,Mirtorenz,810000,AN-04,2023-11-17,,active
+B11274,Korlingri Trans LLC,7638406899,Logistics,Brennholt,Zorenz,377000,AN-03,2026-06-15,2026-07-05,closed
+B11462,Novprakest Drinks LLC,5199124924,Beverages,Sarnova,Yartorenz,437000,AN-04,2026-06-22,,active
+B11480,Status-Market LLC,6172915580,Grocery distribution,Ravik,Lumdunium,118000,AN-04,2026-05-04,2026-05-31,closed
+B11530,Harvest LLC,8073290673,Bakery and confectionery,Quillon,Tammonuna,6318000,AN-01,2021-07-02,,active
+B11641,Brentirbren LLC,9030468008,Dairy,Eskerfield,Ardhalara,216000,AN-05,2025-10-20,2026-06-21,closed
+B11796,Cormirhal Poultry LLC,8189860745,Meat and poultry,Solmere,Ulvvolmont,1306000,AN-01,2026-06-15,,active
+B11841,Eskostdor Ice LLC,8823406357,Frozen foods,Quillon,Lumpelmont,364000,AN-01,2026-06-22,,active
+B11858,Alliance-Plus LLC,1271225138,Grocery distribution,Sarnova,Mirtorenz,76000,AN-04,2026-04-20,2026-05-10,closed
+B11906,Zorrensar Household LLC,5365017380,Household goods,Ardenmoor,Quilara,109000,AN-03,2026-06-01,2026-07-12,closed
+B11938,Solard LLC,7052575508,Logistics,Tiresk,Monzorby,1190000,AN-06,2025-11-10,,active
+B11975,Perspectiva-Trade JSC,9087704912,Dairy,Quillon,Lumpelmont,124000,AN-01,2019-10-27,,active
+B12106,Dunverwes Home LLC,1406167482,Household goods,Dornfeld,Sarbrenenz,261000,AN-03,2019-08-25,,active
+B12107,Pralum Fresh LLC,8032355960,Fresh produce,Quillon,Rennorico,328000,AN-01,2023-12-06,2026-06-28,closed
+B12185,Sarzordor Poultry LLC,9404988690,Meat and poultry,Volanta,Zormonuna,1315000,AN-03,2022-04-06,,active
+B12255,Antquilvik JSC,9171514496,Fresh produce,Norhaven,Pelvelmont,3079000,AN-02,2024-10-28,,active
+B12296,Lumnormir Meat LLC,1762161428,Meat and poultry,Solmere,Torulvara,517000,AN-01,2026-08-31,,active
+B12467,Peldortal LLC,1943551916,Logistics,Ostrel,Norholm,74000,AN-05,2026-04-13,2026-05-31,closed
+B12475,Verzelren Dairy JSC,9786949318,Dairy,Marrowby,Veltirstad,344000,AN-06,2026-06-01,2026-08-16,closed
+B12516,Garmonia-Market LLC,9978623529,Household goods,Halvern,Torholm,1300000,AN-03,2019-01-01,,active
+B12554,Fortuna LLC,9281123017,Dairy,Tiresk,Norby,201000,AN-06,2026-03-16,2026-06-07,closed
+B12629,Prarenmir JSC,3956974072,Dairy,Eskerfield,Prastad,438000,AN-05,2017-09-02,,active
+B12713,Esktorgri Harvest JSC,3331728672,Fresh produce,Tiresk,Norby,921000,AN-06,2026-08-24,,active
+B12715,Vikantulv JSC,6623389554,Frozen foods,Solmere,Torulvara,9954000,AN-01,2018-11-21,,active
+B12911,Meridian JSC,1009533445,Grocery distribution,Norhaven,Maruna,253000,AN-02,2026-04-13,,active
+B12975,Kortalsol LLC,5874959577,Bakery and confectionery,Kestria,Linlinholm,40000,AN-06,2026-07-06,,active
+B12982,Ostfen Upak JSC,4628433219,Packaging,Marrowby,Vikara,627000,AN-06,2017-08-26,,active
+B13055,Zorvikdor Trade LLC,6421248399,Grocery distribution,Quillon,Rennorico,1851000,AN-01,2026-05-25,2026-08-02,closed
+B13066,Ostzel LLC,3665827032,Logistics,Quillon,Lumpelmont,376000,AN-01,2026-03-02,2026-08-02,closed
+B13110,Ulvlumkest Moloko LLC,8996126502,Dairy,Quillon,Rennorico,234000,AN-01,2025-12-08,2026-08-23,closed
+B13124,Weskor LLC,7859437672,Fresh produce,Grishaw,Ardfenby,40000,AN-05,2017-10-12,,active
+B13129,Alliance LLC,9777041016,Packaging,Quillon,Rennorico,414000,AN-01,2021-04-12,,active
+B13352,Tamver Carton LLC,1398986015,Packaging,Ardenmoor,Eskkestara,2100000,AN-03,2021-09-19,2026-07-26,closed
+B13356,Optima JSC,4686933376,Meat and poultry,Halvern,Torholm,720000,AN-03,2026-06-01,2026-07-26,closed
+B13403,Favorit LLC,8875285965,Beverages,Sarnova,Mirtorenz,44000,AN-04,2026-02-16,2026-06-07,closed
+B13420,Monbalcor LLC,3206838184,Beverages,Volanta,Zormonuna,90000,AN-03,2026-06-01,,active
+B13491,Vikren Logistic LLC,4532904499,Logistics,Ulvast,Verara,1166000,AN-04,2025-04-21,,active
+B13530,Zorvel LLC,9010390238,Packaging,Corvane,Gribalenz,289000,AN-02,2026-06-08,2026-06-28,closed
+B13554,Bastion-Market LLC,8690954396,Grocery distribution,Halvern,Kestwick,374000,AN-03,2026-03-02,2026-06-14,closed
+B13751,Osthalkest LLC,2132353059,Bakery and confectionery,Dornfeld,Vervikuna,117000,AN-03,2026-07-06,,active
+B13853,Norver Myaso LLC,1421427934,Meat and poultry,Dornfeld,Verium,3774000,AN-03,2025-10-13,,active
+B13859,Ostantquil Milk LLC,1358422859,Dairy,Ardenmoor,Eskkestara,371000,AN-03,2026-08-24,,active
+B13875,Talyartam Harvest LLC,6041835612,Fresh produce,Marrowby,Vikara,85000,AN-06,2026-01-05,,active
+B13942,Maranttam Poultry LLC,7568983932,Meat and poultry,Quillon,Rennorico,3579000,AN-01,2025-07-28,,active
+B14053,Kristall Trade LLC,6368843584,Grocery distribution,Sarnova,Yartorenz,40000,AN-04,2026-05-18,2026-06-28,closed
+B14242,Fencorsol Poultry LLC,9815015904,Meat and poultry,Veskara,Wesmirara,213000,AN-01,2026-03-23,2026-05-24,closed
+B14403,Kestgricor LLC,9750475601,Packaging,Dornfeld,Vervikuna,1431000,AN-03,2018-06-22,,active
+B14492,Balnorgri Dairy LLC,7711646588,Dairy,Quillon,Lumpelmont,2042000,AN-01,2026-07-20,,active
+B14497,Grand-Opt LLC,3572612134,Grocery distribution,Volanta,Kestium,170000,AN-03,2025-08-04,,active
+B14543,Haldortor Pack JSC,5839020487,Packaging,Corvane,Gribalenz,379000,AN-02,2025-10-27,,active
+B14546,Magnat Distribution JSC,6985143845,Grocery distribution,Peldora,Tirrenstad,200000,AN-05,2026-02-09,2026-05-24,closed
+B14596,Vikvol LLC,9145948886,Packaging,Volanta,Zormonuna,921000,AN-03,2026-06-01,,active
+B14638,Rennovtam Dairy JSC,6018237980,Dairy,Corvane,Hesstad,3137000,AN-02,2026-06-29,,active
+B14680,Brenhessol Milk LLC,2254694349,Dairy,Norhaven,Maruna,102000,AN-02,2026-06-01,,active
+B14719,Prakest LLC,3097053596,Grocery distribution,Veskara,Ardsarholm,76000,AN-01,2026-06-15,,active
+B14914,Verpelvel Opt LLC,9992761401,Grocery distribution,Sarnova,Mirtorenz,1770000,AN-04,2026-05-04,2026-05-24,closed
+B14923,Aurora JSC,3123589917,Logistics,Dornfeld,Verium,658000,AN-03,2026-06-29,2026-08-30,closed
+B14938,Status-Opt JSC,3805537003,Grocery distribution,Marrowby,Veltirstad,1315000,AN-06,2026-02-23,2026-05-31,closed
+B15125,Kristall-Plus LLC,6370309405,Grocery distribution,Veskara,Velstad,680000,AN-01,2026-06-01,,active
+B15146,Volbren Moloko JSC,7498400275,Dairy,Eskerfield,Prastad,1129000,AN-05,2020-06-05,,active
+B15343,Zorvikulv Meat JSC,3273582133,Meat and poultry,Ravik,Lumdunium,302000,AN-04,2026-08-10,,active
+B15361,Halvelhal LLC,2897251402,Logistics,Corvane,Gribalenz,793000,AN-02,2026-03-16,,active
+B15382,Korkestmon Ice LLC,8904686394,Frozen foods,Brennholt,Zorenz,483000,AN-03,2022-03-04,,active
+B15387,Solmonmon Poultry JSC,2730385555,Meat and poultry,Quillon,Rennorico,2352000,AN-01,2020-07-18,,active
+B15451,Monvolsten Poultry LLC,6078111146,Meat and poultry,Volanta,Wesara,456000,AN-03,2026-06-08,2026-06-28,closed
+B15491,Yarprahal Drinks LLC,6293450963,Beverages,Halvern,Torholm,1412000,AN-03,2023-07-15,,active
+B15499,Coreskesk Beverage LLC,9435531684,Beverages,Quillon,Rennorico,84000,AN-01,2026-05-25,2026-07-05,closed
+B15509,Zornorvel Poultry JSC,9183067419,Meat and poultry,Sarnova,Yartorenz,161000,AN-04,2026-07-20,2026-08-09,closed
+B15566,Veldunbren Moloko LLC,3419854624,Dairy,Sarnova,Mirtorenz,82000,AN-04,2026-06-22,2026-08-23,closed
+B15602,Coryar Beverage JSC,5792730630,Beverages,Zelmira,Torulvwick,182000,AN-02,2025-12-29,2026-07-05,closed
+B15608,Stenkest Opt LLC,8876112681,Grocery distribution,Corvane,Soluna,3761000,AN-02,2025-02-24,,active
+B15611,Verlinhes Opt LLC,5736684524,Grocery distribution,Ostrel,Sarmonico,7423000,AN-05,2023-01-22,,active
+B15818,Jortaljor LLC,9275349048,Bakery and confectionery,Grishaw,Nortamby,3006000,AN-05,2022-06-12,,active
+B15950,Yarveltir LLC,4309859841,Meat and poultry,Ostrel,Norholm,103000,AN-05,2026-07-27,,active
+B15973,Continent-Plus LLC,5070217983,Packaging,Eskerfield,Prastad,1233000,AN-05,2026-04-20,2026-05-10,closed
+B16065,Vertal Moloko LLC,3030282370,Dairy,Corvane,Hesstad,5193000,AN-02,2026-03-02,,active
+B16073,Cormarsol LLC,7537409254,Beverages,Ostrel,Sarmonico,1035000,AN-05,2026-04-06,,active
+B16078,Norlin Upak LLC,5738453286,Packaging,Ostrel,Sarmonico,421000,AN-05,2020-02-24,,active
+B16096,Fenzeltir Moloko LLC,6846873049,Dairy,Tamsin Coast,Brenlumby,354000,AN-04,2025-01-06,,active
+B16203,Soltorpra Aqua LLC,9527947125,Beverages,Tiresk,Monzorby,725000,AN-06,2026-06-01,2026-08-16,closed
+B16244,Kestfennov Drinks JSC,9028678119,Beverages,Kestria,Quilium,520000,AN-06,2026-05-25,,active
+B16259,Volhesdor LLC,6029678489,Grocery distribution,Marrowby,Veltirstad,309000,AN-06,2026-07-06,2026-07-26,closed
+B16299,Magnat Myaso LLC,5896547577,Meat and poultry,Dornfeld,Sarbrenenz,234000,AN-03,2026-03-09,2026-08-09,closed
+B16347,Renwes Frozen JSC,6028555693,Frozen foods,Dornfeld,Vervikuna,99000,AN-03,2026-02-16,2026-05-17,closed
+B16374,Quilbalyar Meat LLC,4730501055,Meat and poultry,Corvane,Soluna,193000,AN-02,2026-03-02,,active
+B16477,Corfenjor Harvest JSC,3530034555,Fresh produce,Volanta,Kestium,219000,AN-03,2026-08-24,,active
+B16490,Titan LLC,1086040179,Meat and poultry,Tiresk,Ravholm,100000,AN-06,2026-08-24,,active
+B16579,Partner-Opt LLC,8692837294,Bakery and confectionery,Veskara,Ardsarholm,54000,AN-01,2026-08-17,,active
+B16630,Haltal Logistic LLC,7680251681,Logistics,Kestria,Linlinholm,425000,AN-06,2024-12-23,,active
+B16839,Kesttal Beverage LLC,8367012056,Beverages,Corvane,Soluna,1907000,AN-02,2020-09-21,,active
+B16963,Optima-Food LLC,1681832960,Dairy,Eskerfield,Ardhalara,216000,AN-05,2026-04-27,2026-07-12,closed
+B17080,Zelbal Sweets JSC,3830778681,Bakery and confectionery,Corvane,Gribalenz,188000,AN-02,2018-01-06,,active
+B17083,Vikkestlin LLC,7290319188,Packaging,Zelmira,Korwick,71000,AN-02,2024-11-04,,active
+B17171,Brenpelard Khleb LLC,1721122970,Bakery and confectionery,Marrowby,Brenico,105000,AN-06,2026-05-04,2026-06-07,closed
+B17216,Zorrenkor JSC,5221503972,Beverages,Solmere,Ulvvolmont,176000,AN-01,2026-06-01,2026-06-28,closed
+B17287,Corvolkest Upak LLC,2354209309,Packaging,Marrowby,Vikara,222000,AN-06,2026-05-04,2026-06-07,closed
+B17461,Novesk Opt JSC,7748581553,Grocery distribution,Sarnova,Renwick,40000,AN-04,2026-06-15,2026-07-05,closed
+B17763,Volmiresk Opt LLC,7021695896,Grocery distribution,Marrowby,Brenico,496000,AN-06,2026-02-09,2026-08-23,closed
+B17798,Novyarver Agro LLC,4293857133,Fresh produce,Volanta,Kestium,565000,AN-03,2018-05-08,,active
+B17843,Ulvzelvol LLC,2065611633,Frozen foods,Tiresk,Norby,180000,AN-06,2026-05-11,2026-05-31,closed
+B17869,Sever LLC,,Bakery and confectionery,Zelmira,Weswesby,267000,AN-02,2026-08-17,,active
+B17941,Stentamard LLC,9636912142,Grocery distribution,Zelmira,Torulvwick,690000,AN-02,2022-10-06,,active
+B18115,Korvel LLC,,Fresh produce,Ostrel,Norholm,2048000,AN-05,2026-03-16,2026-07-12,closed
+B18159,Antcorcor Drinks LLC,8811119867,Beverages,Marrowby,Brenico,1120000,AN-06,2026-03-23,2026-05-31,closed
+B18180,Ostbrenvel JSC,2554465221,Packaging,Quillon,Rennorico,276000,AN-01,2026-05-18,2026-07-05,closed
+B18271,Status Ice LLC,7529603445,Frozen foods,Lumeria,Fenmarium,719000,AN-04,2026-04-06,2026-05-17,closed
+B18295,Delta-Opt LLC,4467556347,Fresh produce,Halvern,Zorstad,1263000,AN-03,2026-06-08,2026-06-28,closed
+B18322,Resource JSC,8881434142,Grocery distribution,Quillon,Tammonuna,461000,AN-01,2026-02-16,2026-05-31,closed
+B18523,Eskulvnov Poultry LLC,8651994445,Meat and poultry,Tiresk,Monzorby,453000,AN-06,2026-06-15,2026-07-05,closed
+B18640,Dunpel LLC,3969811692,Meat and poultry,Volanta,Wesara,148000,AN-03,2026-07-27,,active
+B18644,Ardard Myaso LLC,9218579559,Meat and poultry,Solmere,Torulvara,198000,AN-01,2026-05-04,,active
+B18714,Meridian-Trade LLC,8212144753,Grocery distribution,Peldora,Ulvkorenz,93000,AN-05,2026-08-10,2026-08-30,closed
+B18743,Heszelhes Aqua LLC,4046557869,Beverages,Eskerfield,Ardhalara,823000,AN-05,2024-11-18,,active
+B18780,Solwes Meat LLC,2896028048,Meat and poultry,Volanta,Wesara,159000,AN-03,2026-07-27,,active
+B18819,Alliance-Group LLC,4745256137,Meat and poultry,Dornfeld,Sarbrenenz,871000,AN-03,2026-04-20,2026-05-10,closed
+B18879,Versarsten Trade JSC,8381496351,Grocery distribution,Kestria,Linlinholm,245000,AN-06,2026-08-17,,active
+B18901,Yarveltor JSC,6287319937,Grocery distribution,Tiresk,Norby,,AN-06,2026-05-25,,active
+B18906,Haldor Cargo JSC,7904328500,Logistics,Dornfeld,Verium,793000,AN-03,2026-04-27,2026-06-14,closed
+B18926,Quilfen Pack LLC,2175123918,Packaging,Fenmark,Hesmiruna,520000,AN-06,2019-11-20,,active
+B18971,Solzorsol JSC,1481541598,Grocery distribution,Marrowby,Veltirstad,4359000,AN-06,2018-04-13,,active
+B18987,Trading House Leader LLC,5027111242,Grocery distribution,Peldora,Ulvkorenz,45000,AN-05,2025-08-18,,active
+B18999,Ostvol Byt LLC,8021788148,Household goods,Marrowby,Vikara,5373000,AN-06,2025-01-27,,active
+B19146,Lumulvant LLC,9843696597,Beverages,Volanta,Kestium,136000,AN-03,2026-05-25,2026-06-14,closed
+B19187,Vector LLC,4165284683,Dairy,Corvane,Hesstad,59000,AN-02,2023-07-24,,active
+B19199,Correnvol Beverage LLC,2287298137,Beverages,Ostrel,Yartammont,2249000,AN-05,2025-04-07,2026-08-02,closed
+B19228,Verpravel Milk JSC,9900478862,Dairy,Sarnova,Renwick,221000,AN-04,2026-08-10,,active
+B19259,Quillinhes LLC,2418599132,Meat and poultry,Marrowby,Vikara,214000,AN-06,2026-03-30,,active
+B19283,Hesnov JSC,5514057507,Beverages,Halvern,Kestwick,1224000,AN-03,2026-02-09,2026-06-28,closed
+B19332,Solwessol Cargo LLC,2856245108,Logistics,Volanta,Kestium,2595000,AN-03,2026-04-13,2026-07-12,closed
+B19342,Antprator LLC,9301279905,Meat and poultry,Tiresk,Ravholm,1719000,AN-06,2026-02-09,2026-08-02,closed
+B19493,Norzel Milk LLC,4495455555,Dairy,Veskara,Velstad,128000,AN-01,2026-05-18,2026-08-09,closed
+B19548,Pragri Dairy LLC,9594224072,Dairy,Lumeria,Fenmarium,80000,AN-04,2026-01-26,2026-05-17,closed
+B19616,Vikbalpel Trans JSC,7526278634,Logistics,Tiresk,Norby,363000,AN-06,2026-03-23,,active
+B19699,Velsolcor Beverage JSC,6885002396,Beverages,Fenmark,Hesmiruna,1022000,AN-06,2025-03-24,,active
+B19750,Mirmonzor Agro JSC,4561012600,Fresh produce,Zelmira,Korwick,192000,AN-02,2026-04-27,,active
+B19914,Quilwes Poultry LLC,2605691744,Meat and poultry,Ravik,Velquilenz,309000,AN-04,2021-05-10,2026-07-26,closed
+B20059,Nornorsol LLC,4303671013,Beverages,Brennholt,Griquilium,99000,AN-03,2026-06-29,,active
+B20069,Norravrav LLC,4093898649,Meat and poultry,Ravik,Lumdunium,900000,AN-04,2026-08-03,2026-08-23,closed
+B20080,Praost Sweets LLC,4482459619,Bakery and confectionery,Volanta,Zormonuna,250000,AN-03,2026-08-10,,active
+B20163,Prime-Market LLC,5100253737,Grocery distribution,Corvane,Soluna,3609000,AN-02,2025-08-25,,active
+B20277,Flagman-Plus LLC,5139449772,Beverages,Peldora,Novbalico,4366000,AN-05,2026-08-24,,active
+B20290,Stensten Household LLC,2626735786,Household goods,Lumeria,Fenmarium,158000,AN-04,2026-05-11,2026-05-31,closed
+B20338,Ostzeltal Carton LLC,2868486301,Packaging,Quillon,Lumpelmont,123000,AN-01,2025-12-01,2026-06-07,closed
+B20391,Balardsten Aqua LLC,6418776079,Beverages,Quillon,Lumpelmont,64000,AN-01,2024-02-02,,active
+B20424,Grimirtor Carton LLC,1864452762,Packaging,Halvern,Kestwick,31411000,AN-03,2026-07-27,,active
+B20453,Stenviknor JSC,8320909731,Bakery and confectionery,Volanta,Wesara,1995000,AN-03,2025-09-22,,active
+B20456,Yarsarcor LLC,5828715828,Beverages,Ulvast,Talenz,400000,AN-04,2025-10-27,,active
+B20469,Sartamulv JSC,,Meat and poultry,Ostrel,Yartammont,40000,AN-05,2026-06-29,2026-08-30,closed
+B20512,Velrenulv LLC,8126445000,Grocery distribution,Sarnova,Yartorenz,371000,AN-04,2025-09-29,2026-06-07,closed
+B20578,Verdorzor LLC,1118657447,Grocery distribution,Fenmark,Quilenz,188000,AN-06,2026-08-03,,active
+B20588,Ravtircor Carton LLC,3844854866,Packaging,Corvane,Gribalenz,644000,AN-02,2020-06-03,,active
+B20599,Volardard Harvest LLC,4774844085,Fresh produce,Quillon,Tammonuna,536000,AN-01,2025-09-08,,active
+B20791,Wesnorulv Ice JSC,9017594086,Frozen foods,Solmere,Nordorwick,8746000,AN-01,2026-08-24,,active
+B20836,Tirzormar Drinks LLC,6008780479,Beverages,Veskara,Wesmirara,352000,AN-01,2026-03-23,2026-06-28,closed
+B20891,Ravvik Sweets LLC,8923140693,Bakery and confectionery,Dornfeld,Vervikuna,514000,AN-03,2026-03-09,2026-06-28,closed
+B20912,Progress LLC,1183656745,Meat and poultry,Ostrel,Norholm,124000,AN-05,2026-02-09,,active
+B20997,Corantver LLC,4216854502,Grocery distribution,Ravik,Lumdunium,553000,AN-04,2026-04-20,2026-05-10,closed
+B21116,Mirostbal Meat JSC,6173422510,Meat and poultry,Quillon,Lumpelmont,1261000,AN-01,2026-06-15,2026-07-05,closed
+B21126,Corulv Meat LLC,9491969828,Meat and poultry,Volanta,Kestium,536000,AN-03,2025-09-22,2026-06-14,closed
+B21220,Kestmon LLC,1635875921,Dairy,Eskerfield,Jorverara,4494000,AN-05,2026-07-13,,active
+B21230,Torzellum Beverage LLC,3324684756,Beverages,Ostrel,Norholm,86000,AN-05,2026-02-23,2026-06-28,closed
+B21234,Talhalmar Frozen LLC,4527300888,Frozen foods,Corvane,Soluna,1478000,AN-02,2026-04-20,,active
+B21306,Dunkor Distribution LLC,1674839377,Grocery distribution,Fenmark,Hesmiruna,478000,AN-06,2025-11-10,2026-06-21,closed
+B21350,Volulvdun LLC,2049269883,Logistics,Volanta,Wesara,1547000,AN-03,2024-11-04,,active
+B21357,Balgrinor LLC,7327139704,Grocery distribution,Brennholt,Zorenz,962000,AN-03,2026-08-03,2026-08-23,closed
+B21413,Linbalnor Pack LLC,9639314011,Packaging,Kestria,Talverby,7797000,AN-06,2023-10-06,,active
+B21461,Prime LLC,1138067706,Meat and poultry,Sarnova,Yartorenz,91000,AN-04,2026-07-20,,active
+B21469,Velvikhal Trade LLC,4796975586,Grocery distribution,Eskerfield,Prastad,474000,AN-05,2026-04-13,2026-07-12,closed
+B21521,Tircor Ice LLC,8436202641,Frozen foods,Quillon,Rennorico,4825000,AN-01,2025-12-15,,active
+B21610,Alliance Myaso JSC,3775597357,Meat and poultry,Quillon,Rennorico,1140000,AN-01,2026-08-24,,active
+B21779,Solsar LLC,7888877519,Packaging,Volanta,Zormonuna,40000,AN-03,2019-05-22,,active
+B22081,Grimarren LLC,4774398495,Meat and poultry,Corvane,Hesstad,497000,AN-02,2026-01-26,,active
+B22097,Renvel Opt LLC,,Grocery distribution,Ulvast,Oststad,3120000,AN-04,2023-06-08,,active
+B22103,Velravmon Meat JSC,5666880932,Meat and poultry,Ostrel,Sarmonico,6447000,AN-05,2024-12-02,,active
+B22247,Dornovtor Drinks LLC,2121190670,Beverages,Zelmira,Weswesby,86000,AN-02,2025-09-29,2026-07-12,closed
+B22318,Ostravnor Milk LLC,5449188004,Dairy,Peldora,Novbalico,1409000,AN-05,2025-10-27,,active
+B22341,Vikfenbren Poultry LLC,6300825269,Meat and poultry,Ulvast,Oststad,566000,AN-04,2020-06-10,,active
+B22435,Zelnov Pack LLC,4581410701,Packaging,Norhaven,Maruna,3591000,AN-02,2018-04-05,,active
+B22651,Velantesk JSC,3743428423,Dairy,Tiresk,Monzorby,4459000,AN-06,2023-07-23,,active
+B22722,Soldun Sweets LLC,8583582274,Bakery and confectionery,Volanta,Zormonuna,320000,AN-03,2026-07-27,,active
+B22734,Hesbrenesk JSC,9075101042,Fresh produce,Corvane,Hesstad,367000,AN-02,2026-02-02,2026-05-31,closed
+B22820,Soldorpra LLC,6365240537,Bakery and confectionery,Ostrel,Yartammont,1160000,AN-05,2026-02-23,,active
+B22922,Vikyarmar Pack LLC,9039327385,Packaging,Peldora,Ulvkorenz,6211000,AN-05,2026-08-24,,active
+B22963,Halhal Byt LLC,5867277256,Household goods,Sarnova,Yartorenz,60000,AN-04,2026-08-17,,active
+B23183,Marfenhal Trade LLC,2546591214,Grocery distribution,Ravik,Lumdunium,253000,AN-04,2026-03-16,,active
+B23273,Talquilpra Distribution LLC,6863347431,Grocery distribution,Ostrel,Norholm,1844000,AN-05,2026-06-15,2026-08-09,closed
+B23299,Novren JSC,1609316554,Packaging,Corvane,Gribalenz,40000,AN-02,2026-08-24,,active
+B23334,Balmon Poultry JSC,9586640654,Meat and poultry,Quillon,Lumpelmont,892000,AN-01,2025-06-16,,active
+B23352,Volzormon Cargo LLC,4496441977,Logistics,Quillon,Tammonuna,977000,AN-01,2019-01-27,,active
+B23383,Mirvikulv Harvest LLC,3881025384,Fresh produce,Peldora,Novbalico,244000,AN-05,2026-08-10,2026-08-30,closed
+B23466,Brenprator Trade LLC,3355558798,Grocery distribution,Veskara,Velstad,2537000,AN-01,2023-10-27,2026-08-10,workout
+B23497,Vertornor JSC,5917181086,Packaging,Marrowby,Brenico,45000,AN-06,2018-08-20,,active
+B23769,Tirviktal Dairy LLC,1487005368,Dairy,Eskerfield,Prastad,145000,AN-05,2026-05-25,2026-06-14,closed
+B24068,Alliance-Market JSC,3316703979,Dairy,Zelmira,Torulvwick,169000,AN-02,2026-07-20,,active
+B24103,Ulvkorren Carton LLC,2134584355,Packaging,Solmere,Torulvara,1035000,AN-01,2026-08-31,,active
+B24110,Monolit LLC,7419440304,Beverages,Corvane,Hesstad,144000,AN-02,2026-03-30,2026-07-19,closed
+B24151,Yarlum Khleb LLC,6109457425,Bakery and confectionery,Corvane,Hesstad,40000,AN-02,2026-07-13,2026-08-09,closed
+B24163,Halvikcor LLC,9925817463,Frozen foods,Volanta,Kestium,87000,AN-03,2026-02-02,2026-07-05,closed
+B24269,Ostfennor Logistic LLC,7650165431,Logistics,Sarnova,Yartorenz,462000,AN-04,2026-06-29,,active
+B24270,Velrengri LLC,4225457454,Bakery and confectionery,Quillon,Lumpelmont,245000,AN-01,2025-03-17,2026-05-17,closed
+B24374,Brenanthal Milk LLC,8322176776,Dairy,Eskerfield,Prastad,101000,AN-05,2026-07-20,,active
+B24455,Fensolzor Agro LLC,7768503931,Fresh produce,Ostrel,Sarmonico,386000,AN-05,2025-06-30,,active
+B24543,Balren LLC,7217861332,Fresh produce,Sarnova,Mirtorenz,1326000,AN-04,2024-02-13,,active
+B24625,Marrendor Dairy LLC,9871828683,Dairy,Quillon,Rennorico,546000,AN-01,2026-05-04,,active
+B24665,Kestvolard LLC,7010602509,Meat and poultry,Grishaw,Ardsarmont,63000,AN-05,2025-09-15,,active
+B24762,Tirmirdun JSC,4112359068,Grocery distribution,Ostrel,Sarmonico,174000,AN-05,2026-05-04,2026-05-24,closed
+B24852,Atlas-Invest LLC,8272560003,Beverages,Quillon,Lumpelmont,416000,AN-01,2026-08-17,,active
+B24875,Alliance-Opt LLC,5666112497,Grocery distribution,Sarnova,Mirtorenz,40000,AN-04,2026-07-13,,active
+B24883,Perspectiva JSC,6144018959,Dairy,Ulvast,Talenz,884000,AN-04,2024-12-30,,active
+B24917,Novardgri Sweets LLC,3290513898,Bakery and confectionery,Volanta,Wesara,219000,AN-03,2026-04-27,2026-08-23,closed
+B24931,Trading House Element LLC,9911733224,Dairy,Corvane,Gribalenz,202000,AN-02,2026-05-04,,active
+B25037,Balmonant Trade LLC,9829787785,Grocery distribution,Eskerfield,Prastad,322000,AN-05,2020-12-26,,active
+B25107,Marfenjor LLC,2529960380,Packaging,Eskerfield,Prastad,179000,AN-05,2018-05-27,,active
+B25165,Fensten LLC,7919001784,Frozen foods,Grishaw,Ardsarmont,155000,AN-05,2026-05-04,2026-05-24,closed
+B25195,Kristall-Invest JSC,4924614209,Meat and poultry,Marrowby,Vikara,127000,AN-06,2025-11-17,2026-05-10,closed
+B25318,Mirwes Poultry LLC,2724357200,Meat and poultry,Tiresk,Norby,483000,AN-06,2026-06-01,,active
+B25475,Quilvolkest Myaso JSC,5011252572,Meat and poultry,Quillon,Rennorico,805000,AN-01,2026-06-01,,active
+B25514,Sarverant Poultry LLC,3510935502,Meat and poultry,Peldora,Ulvkorenz,40000,AN-05,2026-06-08,2026-06-28,closed
+B25638,Antcor LLC,2139508744,Fresh produce,Solmere,Torulvara,137000,AN-01,2026-06-22,2026-08-02,closed
+B25676,Impulse LLC,8821891867,Logistics,Corvane,Hesstad,518000,AN-02,2026-02-02,,active
+B25714,Renlinnor JSC,1727928126,Meat and poultry,Brennholt,Ulvravby,13747000,AN-03,2025-03-03,,active
+B25751,Fenbren Pack LLC,3587601139,Packaging,Ulvast,Oststad,296000,AN-04,2019-02-18,,active
+B25819,Flagman Sweets LLC,8441573285,Bakery and confectionery,Dornfeld,Sarbrenenz,126000,AN-03,2026-06-15,2026-07-26,closed
+B25918,Velvikmon LLC,1192680401,Dairy,Peldora,Novbalico,620000,AN-05,2026-07-27,,active
+B25941,Yarlumgri Beverage JSC,6495191653,Beverages,Quillon,Lumpelmont,12764000,AN-01,2017-11-22,,active
+B25997,Quilkesttir Home LLC,8589374602,Household goods,Corvane,Hesstad,223000,AN-02,2026-05-25,2026-06-21,closed
+B26165,Verwesdor LLC,7270188459,Packaging,Peldora,Ulvkorenz,614000,AN-05,2022-07-20,2026-07-12,closed
+B26388,Eskhalmon Opt JSC,6495410435,Grocery distribution,Dornfeld,Verium,2939000,AN-03,2020-06-06,,active
+B26401,Pratam Moloko LLC,9556077236,Dairy,Corvane,Soluna,1127000,AN-02,2025-12-29,2026-06-21,closed
+B26434,Sokol LLC,1736886552,Grocery distribution,Dornfeld,Verium,300000,AN-03,2026-07-06,,active
+B26451,Favorit-Agro LLC,3637573477,Bakery and confectionery,Quillon,Tammonuna,577000,AN-01,2026-04-27,2026-06-28,closed
+B26464,Korvelzor Home LLC,1025605252,Household goods,Tiresk,Ravholm,54000,AN-06,2026-08-24,,active
+B26471,Corhes Logistic LLC,3383875782,Logistics,Corvane,Gribalenz,666000,AN-02,2026-02-02,2026-05-10,closed
+B26532,Garmonia JSC,9514881585,Logistics,Kestria,Linlinholm,231000,AN-06,2026-05-25,2026-06-14,closed
+B26685,Baldun LLC,4213354031,Dairy,Corvane,Soluna,887000,AN-02,2025-11-17,,active
+B26696,Zelkest Beverage LLC,1276954609,Beverages,Peldora,Ulvkorenz,123000,AN-05,2025-04-28,2026-06-07,closed
+B26722,Velverbren Pack LLC,3509200055,Packaging,Kestria,Linlinholm,273000,AN-06,2026-05-11,2026-05-31,closed
+B26785,Kestantsar Agro LLC,5038580750,Fresh produce,Norhaven,Antfenium,1680000,AN-02,2025-05-05,,active
+B26922,Solwesdor JSC,9412439198,Meat and poultry,Corvane,Gribalenz,471000,AN-02,2026-08-24,,active
+B27036,Anthalpra Opt LLC,1779371591,Grocery distribution,Ostrel,Sarmonico,731000,AN-05,2020-05-02,,active
+B27039,Velyar Trade JSC,9025264188,Grocery distribution,Halvern,Torholm,267000,AN-03,2026-05-04,2026-07-19,closed
+B27159,Vergriulv JSC,3120013456,Logistics,Corvane,Hesstad,2371000,AN-02,2026-08-03,,active
+B27183,Ulvveryar Beverage LLC,7789333255,Beverages,Corvane,Hesstad,531000,AN-02,2026-07-13,,active
+B27308,Halnov Frost LLC,8145639903,Frozen foods,Veskara,Velstad,1058000,AN-01,2026-05-04,,active
+B27388,Leader-Plus JSC,9644111333,Beverages,Marrowby,Vikara,176000,AN-06,2025-12-29,2026-08-02,closed
+B27398,Dornovpra Drinks JSC,4817953419,Beverages,Sarnova,Mirtorenz,52000,AN-04,2026-03-09,2026-06-14,closed
+B27413,Capital LLC,6424243614,Grocery distribution,Corvane,Hesstad,2400000,AN-02,2026-06-29,2026-07-19,closed
+B27534,Hesmontam Logistic JSC,6185120216,Logistics,Kestria,Linlinholm,531000,AN-06,2026-06-29,2026-07-19,closed
+B27553,Viksten Ice LLC,8727416776,Frozen foods,Tiresk,Ravholm,823000,AN-06,2025-12-08,,active
+B27591,Premier-Plus JSC,7346556782,Household goods,Marrowby,Veltirstad,130000,AN-06,2026-07-06,2026-08-09,closed
+B27646,Marantvel JSC,7472877793,Packaging,Norhaven,Maruna,551000,AN-02,2017-11-05,2026-06-28,closed
+B27668,Standard LLC,1579294962,Dairy,Ulvast,Oststad,104000,AN-04,2026-03-16,2026-06-28,closed
+B27761,Fortuna JSC,9976629243,Packaging,Corvane,Gribalenz,319000,AN-02,2026-02-02,2026-08-30,closed
+B27871,Ulvdormir Beverage LLC,4083302657,Beverages,Solmere,Ulvvolmont,56000,AN-01,2026-07-13,2026-08-02,closed
+B27876,Eskhalbal Drinks LLC,8514250766,Beverages,Veskara,Wesmirara,2826000,AN-01,2025-06-16,,active
+B27877,Hesravhal Bakery JSC,9745939076,Bakery and confectionery,Lumeria,Zorulvenz,64000,AN-04,2019-08-09,,active
+B27924,Balfendun Poultry JSC,9532123132,Meat and poultry,Tiresk,Norby,438000,AN-06,2025-12-29,2026-05-24,closed
+B28077,Volzel Logistic LLC,9191873055,Logistics,Tiresk,Norby,205000,AN-06,2021-05-31,,active
+B28213,Aurora LLC,9045728876,Logistics,Corvane,Gribalenz,1106000,AN-02,2019-10-05,,active
+B28295,Express LLC,1633179974,Grocery distribution,Marrowby,Veltirstad,909000,AN-06,2026-06-15,2026-08-16,closed
+B28531,Jorhalmon Trade LLC,1778707005,Grocery distribution,Corvane,Gribalenz,4654000,AN-02,2025-11-17,,active
+B28540,Yaryartir LLC,7931562461,Grocery distribution,Grishaw,Ardfenby,3338000,AN-05,2024-11-18,,active
+B28622,Linkor Home JSC,1470244028,Household goods,Ostrel,Sarmonico,4937000,AN-05,2018-09-19,2026-08-16,closed
+B28787,Olymp-Food LLC,4142422879,Meat and poultry,Volanta,Kestium,151000,AN-03,2026-06-08,2026-07-12,closed
+B29040,Novcormir Opt LLC,5480490375,Grocery distribution,Norhaven,Maruna,495000,AN-02,2026-05-18,,active
+B29063,Volquilvol LLC,2504755888,Grocery distribution,Volanta,Wesara,190000,AN-03,2026-02-23,2026-05-24,closed
+B29121,Jorquilvol Opt LLC,1834645420,Grocery distribution,Volanta,Zormonuna,568000,AN-03,2025-08-25,2026-08-16,closed
+B29164,Sarvik JSC,4721383694,Dairy,Zelmira,Korwick,5928000,AN-02,2019-08-05,2026-05-24,closed
+B29329,Pelgritam Cargo LLC,4235206166,Logistics,Corvane,Gribalenz,341000,AN-02,2026-06-22,2026-08-02,closed
+B29361,Zelverant Trans LLC,1434090313,Logistics,Veskara,Velstad,719000,AN-01,2026-04-20,2026-05-10,closed
+B29384,Kestbalyar LLC,1711447470,Beverages,Quillon,Lumpelmont,55000,AN-01,2026-07-06,,active
+B29563,Ravnovpel JSC,7658321581,Frozen foods,Marrowby,Brenico,512000,AN-06,2026-06-29,2026-08-02,closed
+B29577,Yarren LLC,1793415960,Frozen foods,Corvane,Gribalenz,354000,AN-02,2026-02-23,2026-08-16,closed
+B29607,Griquilfen Poultry LLC,2643256605,Meat and poultry,Quillon,Tammonuna,228000,AN-01,2026-03-23,,active
+B29695,Pelkestsol JSC,2186642850,Frozen foods,Ulvast,Oststad,255000,AN-04,2025-03-31,,active
+B29915,Ravsarver Aqua JSC,8712098541,Beverages,Peldora,Novbalico,179000,AN-05,2026-04-27,2026-08-23,closed
+B30272,Korantmir Meat LLC,8204054917,Meat and poultry,Tiresk,Norby,1094000,AN-06,2018-08-22,,active
+B30283,Renhes Opt LLC,9261434267,Grocery distribution,Fenmark,Quilenz,75000,AN-06,2026-05-11,,active
+B30331,Dunverdun JSC,6138801997,Grocery distribution,Ostrel,Norholm,935000,AN-05,2025-10-06,2026-08-16,closed
+B30348,Grieskdun Myaso LLC,2361810345,Meat and poultry,Solmere,Nordorwick,357000,AN-01,2025-12-01,2026-07-05,closed
+B30350,Vikkorkest Frozen LLC,5363905733,Frozen foods,Fenmark,Hesmiruna,618000,AN-06,2026-05-04,2026-05-31,closed
+B30447,Ravweshes Moloko LLC,4196848590,Dairy,Eskerfield,Jorverara,953000,AN-05,2025-09-15,,active
+B30450,Norvikmon LLC,8784038200,Bakery and confectionery,Sarnova,Yartorenz,352000,AN-04,2026-08-17,,active
+B30494,Grand JSC,8518930908,Bakery and confectionery,Ulvast,Verara,883000,AN-04,2026-06-22,2026-07-19,closed
+B30550,Vervolvik LLC,3220598570,Grocery distribution,Solmere,Torulvara,40000,AN-01,2026-07-13,,active
+B30743,Ravlindor Beverage JSC,5859691071,Beverages,Eskerfield,Prastad,552000,AN-05,2024-12-16,2026-08-09,closed
+B30904,Norard Home LLC,5441641493,Household goods,Volanta,Zormonuna,2000000,AN-03,2021-03-23,,active
+B30988,Ostdorlum LLC,2121448402,Dairy,Halvern,Torholm,,AN-03,2026-04-06,,active
+B31046,Renbal Moloko JSC,1600228282,Dairy,Sarnova,Yartorenz,787000,AN-04,2025-03-24,2026-06-21,closed
+B31120,Voldunhal LLC,9480619442,Packaging,Ostrel,Norholm,231000,AN-05,2026-07-27,2026-08-16,closed
+B31196,Korlum Home JSC,6198730758,Household goods,Zelmira,Korwick,115000,AN-02,2022-01-29,,active
+B31204,Trading House Formula LLC,6023411790,Fresh produce,Tiresk,Monzorby,208000,AN-06,2026-08-03,,active
+B31210,Zorjorlin JSC,5868463291,Dairy,Tiresk,Norby,263000,AN-06,2026-03-23,,active
+B31216,Atlas LLC,3076320986,Dairy,Grishaw,Nortamby,217000,AN-05,2025-01-20,,active
+B31347,Dunbalfen Fresh LLC,6664989238,Fresh produce,Quillon,Tammonuna,144000,AN-01,2026-02-23,,active
+B31441,Tamvelnor Moloko JSC,3897882259,Dairy,Lumeria,Zorulvenz,1894000,AN-04,2026-05-18,2026-06-21,closed
+B31455,Sarsten Logistic JSC,4489422424,Logistics,Eskerfield,Jorverara,108000,AN-05,2026-04-27,2026-05-31,closed
+B31482,Jorfen LLC,5003726500,Packaging,Grishaw,Ardsarmont,512000,AN-05,2026-06-29,2026-07-19,closed
+B31502,Stenkorsol Carton JSC,5564156074,Packaging,Quillon,Rennorico,1467000,AN-01,2018-08-24,,active
+B31594,Dunsarsar JSC,3961723700,Bakery and confectionery,Solmere,Nordorwick,44000,AN-01,2026-07-27,2026-08-30,closed
+B31636,Heszoryar Poultry LLC,9646412424,Meat and poultry,Sarnova,Renwick,593000,AN-04,2026-05-11,2026-07-12,closed
+B31661,Ravravdun Opt LLC,4965651292,Grocery distribution,Eskerfield,Ardhalara,1919000,AN-05,2026-06-29,,active
+B31702,Quilravtal Drinks LLC,9637272254,Beverages,Quillon,Rennorico,114000,AN-01,2025-09-01,,active
+B31717,Tornorrav Agro LLC,2011268723,Fresh produce,Quillon,Tammonuna,982000,AN-01,2019-11-11,,active
+B31839,Talzelpel LLC,7058814712,Logistics,Veskara,Wesmirara,110000,AN-01,2026-03-30,,active
+B31877,Region Opt LLC,3272395481,Grocery distribution,Eskerfield,Ardhalara,330000,AN-05,2026-07-06,2026-08-09,closed
+B32033,Trading House Sever LLC,3477091641,Packaging,Ostrel,Yartammont,3125000,AN-05,2026-01-26,,active
+B32086,Trading House Optima LLC,5690804863,Meat and poultry,Ostrel,Norholm,298000,AN-05,2026-01-05,2026-05-17,closed
+B32138,Mirkestnor Home LLC,8355967909,Household goods,Tiresk,Monzorby,433000,AN-06,2026-07-06,2026-07-26,closed
+B32247,Linjornor Cargo JSC,2716143017,Logistics,Corvane,Gribalenz,80000,AN-02,2026-07-06,,active
+B32255,Trading House Kristall LLC,1799060624,Packaging,Marrowby,Veltirstad,4087000,AN-06,2026-06-29,,active
+B32276,Grirav LLC,5262937830,Meat and poultry,Brennholt,Zorenz,1442000,AN-03,2025-09-29,,active
+B32278,Kestnorrav Myaso LLC,7618353350,Meat and poultry,Tiresk,Ravholm,64000,AN-06,2026-05-25,,active
+B32562,Grand LLC,1014910470,Dairy,Quillon,Lumpelmont,40000,AN-01,2026-07-06,,active
+B32608,Fengrisol Milk LLC,8787824076,Dairy,Norhaven,Pelvelmont,798000,AN-02,2026-07-27,2026-08-16,closed
+B32643,Ulvlinard JSC,4560494798,Frozen foods,Sarnova,Mirtorenz,5518000,AN-04,2025-03-10,,active
+B32644,Korquil Dairy LLC,8235243051,Dairy,Tiresk,Ravholm,338000,AN-06,2026-07-27,,active
+B32661,Tirmartam LLC,5859126430,Household goods,Sarnova,Mirtorenz,1018000,AN-04,2025-09-01,,active
+B32684,Norstenant Dairy LLC,1449735974,Dairy,Marrowby,Vikara,40000,AN-06,2026-08-10,,active
+B32838,Ostmartir Beverage LLC,7757384727,Beverages,Quillon,Lumpelmont,13541000,AN-01,2018-03-09,,active
+B32855,Corjortir Trade LLC,3860726904,Grocery distribution,Quillon,Lumpelmont,183000,AN-01,2025-01-27,,active
+B32879,Dunpelyar Meat LLC,4114883224,Meat and poultry,Volanta,Wesara,279000,AN-03,2026-01-05,2026-08-23,closed
+B32898,Grikestpel Fresh LLC,8193278370,Fresh produce,Eskerfield,Ardhalara,3435000,AN-05,2017-11-05,,active
+B32906,Korverdun JSC,3990452743,Bakery and confectionery,Quillon,Tammonuna,65000,AN-01,2026-03-23,2026-06-07,closed
+B32977,Flagman JSC,6324977868,Dairy,Norhaven,Antfenium,439000,AN-02,2025-12-22,,active
+B33130,Status JSC,6483461679,Beverages,Quillon,Lumpelmont,377000,AN-01,2025-09-15,2026-05-24,closed
+B33220,Griquil Khleb LLC,4169596293,Bakery and confectionery,Corvane,Hesstad,70000,AN-02,2026-06-22,,active
+B33269,Torantyar Agro LLC,7324173977,Fresh produce,Halvern,Torholm,1417000,AN-03,2025-11-24,,active
+B33359,Monlum LLC,3786355685,Frozen foods,Marrowby,Veltirstad,296000,AN-06,2026-07-06,,active
+B33366,Trading House Garmonia LLC,1307698693,Packaging,Corvane,Gribalenz,451000,AN-02,2026-03-30,2026-06-07,closed
+B33379,Ulvprator JSC,6515923242,Logistics,Dornfeld,Sarbrenenz,1620000,AN-03,2025-08-04,,active
+B33570,Eskduntal LLC,9651451884,Beverages,Corvane,Soluna,971000,AN-02,2026-04-06,,active
+B33670,Sarpelsten Logistic LLC,7803655445,Logistics,Sarnova,Renwick,1571000,AN-04,2026-03-16,,active
+B33761,Pratorpel Household LLC,7815347995,Household goods,Quillon,Lumpelmont,2586000,AN-01,2026-07-13,,active
+B33921,Sarhesquil Logistic LLC,6005979754,Logistics,Dornfeld,Verium,338000,AN-03,2023-01-16,,active
+B33926,Bastion Agro JSC,5620284499,Fresh produce,Volanta,Zormonuna,1331000,AN-03,2026-08-10,,active
+B33984,Balhesbal LLC,7681491932,Beverages,Norhaven,Pelvelmont,176000,AN-02,2025-10-20,,active
+B34027,Dunstenhal Sweets LLC,6292502868,Bakery and confectionery,Solmere,Nordorwick,1955000,AN-01,2026-07-13,2026-08-09,closed
+B34084,Prahessten Trade LLC,7840626728,Grocery distribution,Volanta,Kestium,439000,AN-03,2026-05-25,2026-06-21,closed
+B34120,Zelost Trade LLC,2875154697,Grocery distribution,Tiresk,Ravholm,3165000,AN-06,2022-08-14,,active
+B34130,Perspectiva LLC,,Logistics,Ulvast,Talenz,40000,AN-04,2026-08-17,,active
+B34144,Halbalfen Beverage LLC,3063353895,Beverages,Peldora,Ulvkorenz,291000,AN-05,2025-01-27,,active
+B34208,Formula JSC,5598708968,Dairy,Corvane,Hesstad,44000,AN-02,2026-04-13,2026-05-17,closed
+B34393,Solesk Agro LLC,6487209038,Fresh produce,Dornfeld,Vervikuna,957000,AN-03,2026-06-15,,active
+B34485,Novmirost Moloko JSC,9213528668,Dairy,Kestria,Quilium,3181000,AN-06,2026-06-29,,active
+B34550,Zelostlum LLC,3803375510,Logistics,Solmere,Ulvvolmont,48000,AN-01,2026-08-17,,active
+B34658,Trading House Garmonia LLC,9937529610,Beverages,Volanta,Wesara,40000,AN-03,2026-07-20,2026-08-23,closed
+B34677,Tiresknov Agro LLC,3234760042,Fresh produce,Halvern,Kestwick,1593000,AN-03,2025-08-18,,active
+B34720,Corgridor Fresh LLC,1326887413,Fresh produce,Sarnova,Yartorenz,236000,AN-04,2026-03-30,2026-05-31,closed
+B34747,Magnat Home JSC,4865230633,Household goods,Lumeria,Doruna,469000,AN-04,2026-08-31,,active
+B34859,Halhalgri Trade LLC,8757354450,Grocery distribution,Solmere,Torulvara,661000,AN-01,2026-06-01,,active
+B34946,Volsartor Khleb JSC,7673207317,Bakery and confectionery,Ravik,Velquilenz,110000,AN-04,2026-04-20,2026-06-14,closed
+B34951,Viklumrav Trans LLC,4869816201,Logistics,Lumeria,Zorulvenz,221000,AN-04,2026-05-18,,active
+B34990,Lumsolhes Byt LLC,7008127759,Household goods,Sarnova,Mirtorenz,261000,AN-04,2025-09-22,2026-06-21,closed
+B35017,Velantmon Poultry LLC,2014019928,Meat and poultry,Kestria,Linlinholm,367000,AN-06,2026-08-17,,active
+B35049,Capital LLC,9944046598,Grocery distribution,Halvern,Kestwick,441000,AN-03,2026-06-22,2026-08-02,closed
+B35087,Balsar Logistic LLC,7600179698,Logistics,Corvane,Soluna,87000,AN-02,2026-07-27,2026-08-16,closed
+B35110,Dunbrenver LLC,7145162362,Grocery distribution,Corvane,Gribalenz,357000,AN-02,2025-12-29,,active
+B35120,Corprafen Myaso LLC,,Meat and poultry,Volanta,Wesara,847000,AN-03,2025-09-29,,active
+B35130,Tirravant LLC,3807656668,Fresh produce,Ulvast,Talenz,1214000,AN-04,2023-11-01,,active
+B35173,Continent-Opt LLC,4023667040,Dairy,Solmere,Torulvara,926000,AN-01,2026-06-22,,active
+B35355,Ostweshes LLC,4981099490,Meat and poultry,Quillon,Lumpelmont,645000,AN-01,2026-04-06,2026-06-14,closed
+B35380,Verduntir Fresh LLC,5671287182,Fresh produce,Tiresk,Norby,47000,AN-06,2026-08-31,,active
+B35399,Quilrenmon LLC,8761367480,Grocery distribution,Corvane,Hesstad,100000,AN-02,2026-04-20,2026-07-05,closed
+B35480,Success JSC,1478824822,Bakery and confectionery,Quillon,Rennorico,170000,AN-01,2018-10-14,2026-05-17,closed
+B35550,Volquil LLC,6030365744,Dairy,Brennholt,Griquilium,228000,AN-03,2026-05-25,2026-06-14,closed
+B35700,Kortirkest Milk LLC,9591779538,Dairy,Dornfeld,Vervikuna,404000,AN-03,2025-11-10,,active
+B35794,Ulvfenquil Upak LLC,4927852329,Packaging,Brennholt,Zorenz,118000,AN-03,2025-01-27,,active
+B35805,Ulveskkest LLC,1026894262,Meat and poultry,Sarnova,Mirtorenz,752000,AN-04,2025-06-30,,active
+B35899,Jorbalmon Khleb LLC,3193287391,Bakery and confectionery,Peldora,Ulvkorenz,444000,AN-05,2026-08-10,,active
+B35902,Novbren Myaso LLC,3295328203,Meat and poultry,Corvane,Hesstad,301000,AN-02,2026-08-24,,active
+B35954,Vikmontam Trade JSC,9076051161,Grocery distribution,Brennholt,Ulvravby,128000,AN-03,2024-12-23,,active
+B36157,Halkestnov Milk LLC,1088819572,Dairy,Sarnova,Yartorenz,108000,AN-04,2026-05-18,,active
+B36240,Jormirost Home LLC,1701402395,Household goods,Dornfeld,Vervikuna,451000,AN-03,2026-08-31,,active
+B36280,Tortalvol LLC,6151765649,Grocery distribution,Volanta,Wesara,112000,AN-03,2026-06-29,2026-08-23,closed
+B36289,Ravrenost Home LLC,,Household goods,Halvern,Torholm,116000,AN-03,2026-03-23,2026-06-28,closed
+B36351,Quilmirbren Dairy LLC,1296405568,Dairy,Brennholt,Ulvravby,812000,AN-03,2026-08-24,,active
+B36355,Quilulvfen Meat LLC,6684681734,Meat and poultry,Eskerfield,Ardhalara,990000,AN-05,2025-06-09,,active
+B36388,Torvikver Moloko LLC,5193906078,Dairy,Sarnova,Renwick,439000,AN-04,2025-09-22,,active
+B36465,Centr Distribution LLC,9501100044,Grocery distribution,Veskara,Velstad,473000,AN-01,2026-01-19,,active
+B36631,Hesduntir Distribution LLC,9421415109,Grocery distribution,Sarnova,Yartorenz,873000,AN-04,2026-03-16,,active
+B36643,Lumkortal Aqua LLC,9967113572,Beverages,Dornfeld,Verium,610000,AN-03,2024-11-04,,active
+B36660,Velrav Dairy LLC,1150573671,Dairy,Halvern,Zorstad,74000,AN-03,2026-08-17,,active
+B36721,Hespeltir Khleb JSC,5813465036,Bakery and confectionery,Tiresk,Monzorby,1401000,AN-06,2024-12-09,,active
+B36755,Trading House Vector LLC,1464672198,Fresh produce,Kestria,Linlinholm,235000,AN-06,2026-04-27,,active
+B36794,Soyuz-Opt JSC,2869782263,Meat and poultry,Lumeria,Doruna,1502000,AN-04,2026-04-13,2026-07-05,closed
+B36813,Taleskhal Cargo JSC,3058941413,Logistics,Veskara,Ardsarholm,450000,AN-01,2026-05-04,2026-08-30,closed
+B36823,Victoria-Opt JSC,3470824637,Meat and poultry,Sarnova,Yartorenz,345000,AN-04,2025-10-13,2026-05-24,closed
+B36874,Linulv Milk LLC,2179803121,Dairy,Peldora,Tirrenstad,108000,AN-05,2026-04-20,,active
+B36896,Compass-Logistic JSC,5945567917,Logistics,Ulvast,Oststad,46000,AN-04,2026-07-06,2026-08-23,closed
+B36916,Kestulv Beverage LLC,3509679252,Beverages,Ostrel,Yartammont,479000,AN-05,2026-04-13,2026-07-26,closed
+B36921,Titan Khleb LLC,9704377010,Bakery and confectionery,Tiresk,Norby,259000,AN-06,2026-03-23,2026-06-07,closed
+B36955,Rentorrav Moloko LLC,4044334886,Dairy,Volanta,Wesara,335000,AN-03,2026-08-03,,active
+B36963,Fentor Frost JSC,4510325304,Frozen foods,Tiresk,Monzorby,907000,AN-06,2020-02-26,,active
+B36981,Brenhesren Frost JSC,2625901153,Frozen foods,Eskerfield,Ardhalara,3350000,AN-05,2026-03-30,2026-05-10,closed
+B37008,Jornovnor Dairy LLC,5716165853,Dairy,Lumeria,Doruna,2790000,AN-04,2026-04-20,,active
+B37022,Velzel LLC,8016039646,Frozen foods,Ostrel,Sarmonico,130000,AN-05,2026-03-30,,active
+B37146,Hespelmar JSC,4974731403,Meat and poultry,Norhaven,Antfenium,121000,AN-02,2026-08-24,,active
+B37191,Halkor Ice LLC,6057449115,Frozen foods,Peldora,Novbalico,227000,AN-05,2026-03-16,2026-05-17,closed
+B37198,Maryardun Poultry JSC,5120039813,Meat and poultry,Ardenmoor,Wesbrenara,1224000,AN-03,2026-08-31,,active
+B37250,Tiryarvik Opt LLC,4736736851,Grocery distribution,Tiresk,Ravholm,198000,AN-06,2026-02-16,2026-05-17,closed
+B37345,Linmarren Pack JSC,2079681018,Packaging,Ulvast,Talenz,90000,AN-04,2026-07-20,,active
+B37477,Torhesnor LLC,6360462552,Frozen foods,Ulvast,Oststad,496000,AN-04,2022-12-23,2026-06-28,closed
+B37504,Fensar Distribution JSC,9030915143,Grocery distribution,Kestria,Linlinholm,113000,AN-06,2026-08-10,,active
+B37562,Soyuz-Opt LLC,7339534233,Meat and poultry,Corvane,Hesstad,378000,AN-02,2020-07-27,,active
+B37564,Tamhal Moloko LLC,5097567466,Dairy,Peldora,Ulvkorenz,1176000,AN-05,2024-12-02,,active
+B37571,Olymp-Cargo LLC,3718559484,Logistics,Norhaven,Maruna,127000,AN-02,2026-07-13,,active
+B37577,Zelyar JSC,6588533009,Grocery distribution,Corvane,Soluna,1150000,AN-02,2022-09-26,,active
+B37611,Rentir Myaso JSC,8805722548,Meat and poultry,Quillon,Tammonuna,243000,AN-01,2025-11-03,2026-05-17,closed
+B37729,Esktor LLC,8477001824,Frozen foods,Veskara,Wesmirara,40000,AN-01,2025-03-31,2026-08-02,closed
+B37759,Quilzel Household LLC,1357042779,Household goods,Corvane,Soluna,322000,AN-02,2024-02-13,,active
+B37987,Bastion JSC,4928709322,Grocery distribution,Halvern,Kestwick,544000,AN-03,2026-06-22,,active
+B37997,Compass-Market LLC,7496301570,Fresh produce,Sarnova,Yartorenz,323000,AN-04,2024-01-30,2026-06-21,closed
+B38264,Torstenquil Milk LLC,3446948838,Dairy,Brennholt,Ulvravby,40000,AN-03,2026-01-12,,active
+B38285,Velzor Agro JSC,6734558889,Fresh produce,Volanta,Kestium,308000,AN-03,2020-11-12,,active
+B38345,Jorsar Trade LLC,3689857829,Grocery distribution,Volanta,Kestium,144000,AN-03,2026-06-22,,active
+B38389,Velsol Ice LLC,1117544327,Frozen foods,Sarnova,Yartorenz,400000,AN-04,2019-06-06,,active
+B38437,Novmir LLC,9222146857,Fresh produce,Ravik,Velquilenz,580000,AN-04,2022-04-16,,active
+B38463,Wesost LLC,4239735545,Beverages,Quillon,Tammonuna,1976000,AN-01,2020-08-03,,active
+B38505,Vollintir LLC,2610132458,Meat and poultry,Brennholt,Griquilium,287000,AN-03,2026-05-04,,active
+B38519,Brenlum JSC,4134889997,Beverages,Kestria,Linlinholm,171000,AN-06,2026-08-24,,active
+B38562,Praverhal Carton JSC,8544739787,Packaging,Quillon,Tammonuna,298000,AN-01,2025-12-08,2026-06-14,closed
+B38592,Trading House Yug JSC,2748904113,Fresh produce,Solmere,Nordorwick,2004000,AN-01,2022-01-20,,active
+B38630,Quildunmon LLC,5928631750,Fresh produce,Grishaw,Ardsarmont,212000,AN-05,2021-10-13,2026-06-21,closed
+B38758,Torravnor Meat LLC,6086560757,Meat and poultry,Corvane,Hesstad,4052000,AN-02,2023-06-10,,active
+B38841,Ulvnortal Byt LLC,4308633151,Household goods,Grishaw,Nortamby,260000,AN-05,2026-04-06,2026-05-31,closed
+B38865,Hessar LLC,8384611833,Meat and poultry,Kestria,Quilium,3079000,AN-06,2022-09-09,,active
+B38942,Dunbaldor LLC,6748724227,Fresh produce,Sarnova,Renwick,68000,AN-04,2026-04-06,,active
+B39020,Eskbalard Harvest JSC,9692125400,Fresh produce,Sarnova,Yartorenz,896000,AN-04,2020-04-27,,active
+B39053,Wesesk Trade JSC,6880464610,Grocery distribution,Eskerfield,Ardhalara,14971000,AN-05,2025-12-01,,active
+B39056,Grivolbren LLC,4115753607,Bakery and confectionery,Marrowby,Veltirstad,40000,AN-06,2026-08-10,,active
+B39065,Talmar Fresh JSC,,Fresh produce,Quillon,Tammonuna,422000,AN-01,2026-03-16,2026-06-28,closed
+B39113,Ostdorhal Drinks LLC,3995439101,Beverages,Ostrel,Yartammont,834000,AN-05,2026-04-27,2026-07-05,closed
+B39114,Ostulvmir Meat JSC,9815659940,Meat and poultry,Quillon,Lumpelmont,142000,AN-01,2026-07-13,,active
+B39148,Dorwes LLC,1428254902,Meat and poultry,Norhaven,Antfenium,267000,AN-02,2022-04-16,,active
+B39322,Vikrenhes Opt LLC,1560542266,Grocery distribution,Norhaven,Pelvelmont,104000,AN-02,2026-08-31,,active
+B39323,Olymp-Opt LLC,8734539724,Frozen foods,Volanta,Wesara,444000,AN-03,2025-10-06,2026-06-07,closed
+B39336,Linzelren Agro JSC,5268760620,Fresh produce,Ostrel,Yartammont,153000,AN-05,2026-04-13,,active
+B39342,Lumulvkest Sweets LLC,4332809864,Bakery and confectionery,Ostrel,Yartammont,399000,AN-05,2026-03-30,,active
+B39404,Centr-Invest JSC,4154581418,Fresh produce,Tamsin Coast,Tirpraium,787000,AN-04,2021-08-19,,active
+B39433,Eskulvtam Poultry JSC,9783226879,Meat and poultry,Corvane,Soluna,6055000,AN-02,2025-08-04,,active
+B39472,Pranorlin LLC,,Meat and poultry,Norhaven,Pelvelmont,4887000,AN-02,2026-05-18,,active
+B39537,Stenzeljor LLC,7965783409,Meat and poultry,Dornfeld,Sarbrenenz,1009000,AN-03,2026-06-15,2026-07-05,closed
+B39609,Volmonzor Meat LLC,1896520600,Meat and poultry,Ostrel,Norholm,170000,AN-05,2025-07-28,,active
+B39647,Ardvervik Milk LLC,7040294419,Dairy,Ostrel,Norholm,142000,AN-05,2026-02-16,2026-06-21,closed
+B39740,Talnovver LLC,,Frozen foods,Sarnova,Yartorenz,84000,AN-04,2026-05-25,2026-08-16,closed
+B39765,Torbaldor Opt JSC,1340862290,Grocery distribution,Eskerfield,Jorverara,190000,AN-05,2025-12-01,,active
+B39801,Soyuz-Opt LLC,,Frozen foods,Ostrel,Norholm,107000,AN-05,2026-03-30,,active
+B39819,Brenlindun JSC,1005229421,Bakery and confectionery,Quillon,Tammonuna,1696000,AN-01,2025-04-07,2026-08-09,closed
+B39821,Jorkorquil Dairy JSC,9927110323,Dairy,Tiresk,Norby,165000,AN-06,2026-04-06,2026-06-21,closed
+B39839,Eskdorwes Moloko LLC,7248983221,Dairy,Norhaven,Maruna,273000,AN-02,2025-11-03,,active
+B39847,Dordortir Khleb JSC,4568387734,Bakery and confectionery,Fenmark,Hesmiruna,77000,AN-06,2025-12-22,2026-07-05,closed
+B39865,Sarvikrav Ice JSC,9960380265,Frozen foods,Zelmira,Korwick,984000,AN-02,2025-10-20,,active
+B39866,Progress Opt JSC,1064162562,Grocery distribution,Sarnova,Renwick,697000,AN-04,2026-05-04,2026-08-16,closed
+B39966,Ostduntal Myaso LLC,6363216574,Meat and poultry,Quillon,Tammonuna,522000,AN-01,2026-06-01,2026-06-21,closed
+B40191,Alliance LLC,2217148311,Bakery and confectionery,Fenmark,Griholm,182000,AN-06,2026-03-16,,active
+B40194,Rennor Sweets LLC,9497266356,Bakery and confectionery,Tiresk,Monzorby,202000,AN-06,2020-06-09,2026-05-17,closed
+B40240,Renmonpra LLC,5487633078,Logistics,Quillon,Lumpelmont,289000,AN-01,2026-05-18,2026-06-07,closed
+B40333,Sarkestvel LLC,1770922388,Grocery distribution,Volanta,Kestium,588000,AN-03,2026-08-10,,active
+B40390,Brenvikkest LLC,5141646898,Household goods,Sarnova,Renwick,1113000,AN-04,2026-06-08,,active
+B40437,Zenit Myaso LLC,3758962298,Meat and poultry,Sarnova,Mirtorenz,276000,AN-04,2026-03-30,,active
+B40445,Tamdun Agro LLC,4041688132,Fresh produce,Quillon,Lumpelmont,208000,AN-01,2026-05-04,2026-05-24,closed
+B40511,Stenjorlin Beverage LLC,,Beverages,Zelmira,Weswesby,263000,AN-02,2026-05-25,2026-06-14,closed
+B40545,Veltalpel Milk LLC,8417830673,Dairy,Solmere,Nordorwick,867000,AN-01,2025-11-10,2026-07-19,closed
+B40622,Ravnor Home LLC,9957966135,Household goods,Ulvast,Talenz,1073000,AN-04,2026-08-17,,active
+B40635,Zelpelkest LLC,3151763396,Bakery and confectionery,Kestria,Quilium,2991000,AN-06,2025-08-04,,active
+B40779,Montorlum Distribution JSC,3140912254,Grocery distribution,Sarnova,Renwick,24483000,AN-04,2025-03-03,,active
+B40909,Jorostbal LLC,9047495174,Meat and poultry,Solmere,Ulvvolmont,557000,AN-01,2026-08-31,,active
+B40944,Sphere LLC,5373826658,Frozen foods,Ostrel,Yartammont,3072000,AN-05,2020-11-13,,active
+B40952,Vervolyar Myaso LLC,2020075161,Meat and poultry,Corvane,Soluna,864000,AN-02,2026-08-17,,active
+B40964,Ostmonren Aqua LLC,7573655090,Beverages,Tiresk,Norby,622000,AN-06,2026-03-23,2026-05-10,closed
+B40972,Norballin Sweets LLC,4099950879,Bakery and confectionery,Volanta,Zormonuna,182000,AN-03,2026-07-27,,active
+B41087,Hestalmar Carton LLC,3375546339,Packaging,Lumeria,Fenmarium,55000,AN-04,2026-08-10,,active
+B41092,Dunhes LLC,7971246097,Grocery distribution,Peldora,Ulvkorenz,78000,AN-05,2026-01-05,,active
+B41156,Success-Trade LLC,3661024214,Grocery distribution,Corvane,Hesstad,208000,AN-02,2026-08-03,,active
+B41174,Trading House Impulse LLC,1752204583,Grocery distribution,Ravik,Lumdunium,16503000,AN-04,2025-06-16,,active
+B41206,Solwesvik LLC,5236008905,Bakery and confectionery,Veskara,Ardsarholm,58000,AN-01,2026-04-20,,active
+B41217,Reneskkest LLC,7738142508,Bakery and confectionery,Corvane,Soluna,40000,AN-02,2022-09-10,,active
+B41457,Solhal Upak LLC,2815124179,Packaging,Quillon,Lumpelmont,398000,AN-01,2026-08-03,2026-08-30,closed
+B41533,Tirbrennov Moloko LLC,5849187520,Dairy,Solmere,Torulvara,693000,AN-01,2025-08-18,2026-07-12,closed
+B41604,Element-Cargo JSC,9910960185,Logistics,Kestria,Talverby,2481000,AN-06,2026-02-23,,active
+B41845,Rentalquil JSC,4253841349,Logistics,Ostrel,Sarmonico,587000,AN-05,2024-12-30,,active
+B41901,Monolit-Trade LLC,6464236801,Frozen foods,Quillon,Lumpelmont,174000,AN-01,2025-11-03,2026-06-14,closed
+B41903,Eskanttir JSC,6624062460,Household goods,Ulvast,Talenz,2980000,AN-04,2026-02-09,2026-06-21,closed
+B41949,Velmonrav JSC,3343115538,Grocery distribution,Marrowby,Vikara,305000,AN-06,2026-06-22,2026-07-12,closed
+B42108,Zorpel Home JSC,9467718863,Household goods,Tiresk,Norby,1184000,AN-06,2021-05-01,2026-05-10,closed
+B42235,Feneskyar JSC,9717170222,Dairy,Marrowby,Brenico,2483000,AN-06,2026-06-29,,active
+B42377,Ardbal LLC,3517102031,Beverages,Ulvast,Verara,56000,AN-04,2026-01-19,2026-05-10,closed
+B42408,Solost Household LLC,2388284505,Household goods,Zelmira,Torulvwick,296000,AN-02,2025-07-07,2026-05-24,closed
+B42513,Renkorwes Upak LLC,9040462383,Packaging,Solmere,Torulvara,57000,AN-01,2026-01-05,2026-07-05,closed
+B42594,Zelbren Logistic LLC,5392251993,Logistics,Norhaven,Antfenium,2184000,AN-02,2025-02-24,,active
+B42602,Solren Dairy LLC,4334938827,Dairy,Halvern,Kestwick,946000,AN-03,2017-09-06,,active
+B42616,Korhes Frozen LLC,9462680768,Frozen foods,Lumeria,Fenmarium,554000,AN-04,2025-08-04,,active
+B42631,Solrav LLC,3016604648,Packaging,Norhaven,Antfenium,95000,AN-02,2018-11-12,,active
+B42795,Pramontir LLC,4670154482,Grocery distribution,Halvern,Kestwick,79000,AN-03,2026-05-11,,active
+B42928,Yarvoljor Aqua JSC,8213582311,Beverages,Quillon,Tammonuna,1018000,AN-01,2026-06-01,2026-06-21,closed
+B42995,Region LLC,7145067974,Bakery and confectionery,Halvern,Zorstad,225000,AN-03,2026-07-06,2026-08-09,closed
+B43010,Favorit JSC,,Meat and poultry,Ostrel,Norholm,4494000,AN-05,2026-03-02,2026-08-23,closed
+B43191,Verstenzor Sweets LLC,7682305750,Bakery and confectionery,Eskerfield,Prastad,922000,AN-05,2026-04-13,,active
+B43219,Soljor Cargo LLC,7245451770,Logistics,Sarnova,Yartorenz,777000,AN-04,2026-02-23,,active
+B43266,Quilkestpra Meat LLC,8166299633,Meat and poultry,Corvane,Gribalenz,78000,AN-02,2025-02-10,,active
+B43286,Kestkestdor JSC,6682958151,Packaging,Lumeria,Doruna,3237000,AN-04,2025-02-24,,active
+B43649,Ostvikmon Trade LLC,1036103489,Grocery distribution,Volanta,Zormonuna,185000,AN-03,2026-03-16,2026-06-14,closed
+B43724,Monstendor Frozen JSC,4216153902,Frozen foods,Marrowby,Veltirstad,172000,AN-06,2025-10-20,,active
+B43762,TIROST JSC,3970292503,Grocery distribution,Quillon,Rennorico,3194000,AN-01,2026-02-23,,active
+B43763,Ravvolzor Cargo LLC,6188240533,Logistics,Norhaven,Antfenium,195000,AN-02,2024-10-07,,active
+B43764,Mirlumulv Bakery LLC,3429094061,Bakery and confectionery,Ardenmoor,Eskkestara,1570000,AN-03,2026-07-27,,active
+B43803,Sarkest Moloko LLC,8098921652,Dairy,Sarnova,Renwick,356000,AN-04,2026-01-19,2026-07-19,closed
+B43835,Hesosttam LLC,6524567741,Meat and poultry,Ostrel,Sarmonico,350000,AN-05,2026-06-22,2026-07-19,closed
+B43872,Ardlintam Opt LLC,2144009104,Grocery distribution,Quillon,Lumpelmont,191000,AN-01,2026-05-25,,active
+B43896,Trading House Success LLC,2158752852,Meat and poultry,Marrowby,Veltirstad,1246000,AN-06,2022-09-30,,active
+B44052,Tamtirpel Harvest LLC,2229526973,Fresh produce,Sarnova,Mirtorenz,88000,AN-04,2026-05-04,,active
+B44118,Duntorost JSC,,Fresh produce,Quillon,Lumpelmont,117000,AN-01,2026-05-25,2026-06-28,closed
+B44242,Verzelfen LLC,9220268268,Frozen foods,Solmere,Ulvvolmont,317000,AN-01,2026-05-25,,active
+B44267,Status LLC,1296592999,Meat and poultry,Volanta,Kestium,205000,AN-03,2019-07-23,,active
+B44323,Torsten JSC,8714155108,Bakery and confectionery,Marrowby,Brenico,17773000,AN-06,2022-05-21,,active
+B44352,Pelsar Trade LLC,9713155540,Grocery distribution,Tamsin Coast,Torweswick,46000,AN-04,2026-07-20,,active
+B44457,Soyuz-Opt LLC,5733309690,Bakery and confectionery,Kestria,Quilium,13076000,AN-06,2023-02-04,,active
+B44488,Monweskor Home JSC,7981224440,Household goods,Quillon,Rennorico,114000,AN-01,2026-03-23,2026-07-26,closed
+B44515,Magnat LLC,6656395433,Dairy,Lumeria,Zorulvenz,1366000,AN-04,2026-07-06,,active
+B44519,Yarbren Sweets JSC,,Bakery and confectionery,Ostrel,Sarmonico,50000,AN-05,2026-05-25,,active
+B44544,Renvolhes Moloko LLC,7130081888,Dairy,Veskara,Ardsarholm,92000,AN-01,2026-06-29,2026-08-16,closed
+B44582,Mirtorbal LLC,3726598860,Logistics,Marrowby,Vikara,433000,AN-06,2026-02-09,,active
+B44652,Alliance-Logistic LLC,9657188769,Logistics,Eskerfield,Prastad,3986000,AN-05,2026-08-24,,active
+B44878,Zelravtir Logistic JSC,3803848077,Logistics,Kestria,Linlinholm,1772000,AN-06,2025-12-22,,active
+B45180,Tamtamlin LLC,9661138633,Meat and poultry,Norhaven,Maruna,265000,AN-02,2026-03-30,2026-07-19,closed
+B45310,Torhesbal Poultry LLC,2649927647,Meat and poultry,Sarnova,Mirtorenz,57000,AN-04,2026-03-09,2026-07-19,closed
+B45340,Grizoresk Frost JSC,1271791885,Frozen foods,Grishaw,Ardsarmont,176000,AN-05,2025-12-22,2026-07-19,closed
+B45389,Renantjor Moloko JSC,3972371446,Dairy,Volanta,Zormonuna,1353000,AN-03,2019-07-05,,active
+B45402,Korzorren JSC,6443484579,Dairy,Peldora,Ulvkorenz,135000,AN-05,2025-05-26,,active
+B45422,Grikorver Distribution LLC,2222501631,Grocery distribution,Quillon,Rennorico,129000,AN-01,2026-08-10,,active
+B45493,Standard JSC,2302820172,Bakery and confectionery,Halvern,Zorstad,504000,AN-03,2026-02-23,2026-08-23,closed
+B45572,Wesbren JSC,5068656106,Dairy,Veskara,Ardsarholm,1352000,AN-01,2020-10-03,,active
+B45593,Kestfen Myaso LLC,4743812364,Meat and poultry,Marrowby,Veltirstad,1191000,AN-06,2024-12-09,,active
+B45638,Kestzel JSC,9933392060,Frozen foods,Lumeria,Doruna,631000,AN-04,2019-06-13,,active
+B45697,Brendunzel Carton LLC,3811549406,Packaging,Quillon,Rennorico,121000,AN-01,2025-04-28,,active
+B45718,Dunnovjor LLC,5352014192,Bakery and confectionery,Kestria,Linlinholm,64000,AN-06,2026-07-27,2026-08-16,closed
+B45768,Success LLC,4767423528,Beverages,Ostrel,Yartammont,256000,AN-05,2026-06-01,,active
+B45924,Korlin Beverage LLC,5290886618,Beverages,Solmere,Torulvara,671000,AN-01,2018-05-10,,active
+B45994,Yarzelhes JSC,2582004207,Packaging,Volanta,Kestium,2699000,AN-03,2025-08-18,2026-07-05,closed
+B46152,Monmirkor Bakery LLC,3697232672,Bakery and confectionery,Sarnova,Mirtorenz,119000,AN-04,2026-04-06,,active
+B46294,Weslin Upak LLC,5304860104,Packaging,Dornfeld,Verium,119000,AN-03,2025-12-22,2026-07-19,closed
+B46309,Dorzor Distribution LLC,4869068606,Grocery distribution,Norhaven,Antfenium,3515000,AN-02,2019-08-29,,active
+B46392,Heskor Milk JSC,4952649685,Dairy,Ostrel,Sarmonico,2069000,AN-05,2022-08-19,,active
+B46417,Vikquildor LLC,2856577514,Beverages,Veskara,Velstad,521000,AN-01,2025-10-20,2026-05-24,closed
+B46434,Jorvikzel LLC,1001923280,Grocery distribution,Corvane,Gribalenz,498000,AN-02,2026-07-06,,active
+B46498,Kristall-Invest JSC,9703965541,Fresh produce,Ostrel,Sarmonico,386000,AN-05,2026-03-23,2026-05-31,closed
+B46513,Torosttor LLC,8109356727,Bakery and confectionery,Lumeria,Zorulvenz,429000,AN-04,2026-08-10,,active
+B46517,Antzorhes Distribution LLC,7983734379,Grocery distribution,Ardenmoor,Wesbrenara,133000,AN-03,2026-06-15,2026-07-12,closed
+B46660,Solmir Dairy JSC,1634280646,Dairy,Tiresk,Norby,353000,AN-06,2019-07-22,,active
+B46683,Energia-Agro LLC,4023763566,Frozen foods,Ulvast,Verara,592000,AN-04,2026-02-23,2026-08-09,closed
+B46710,Grigrijor Myaso LLC,9935474196,Meat and poultry,Quillon,Tammonuna,180000,AN-01,2018-12-23,,active
+B46796,Balprapra Trade LLC,5508136518,Grocery distribution,Tiresk,Norby,79000,AN-06,2025-05-05,2026-06-28,closed
+B46802,Antkorlin Drinks LLC,1859393582,Beverages,Lumeria,Doruna,307000,AN-04,2019-04-11,,active
+B46872,Mirhal Frost LLC,2021812970,Frozen foods,Quillon,Lumpelmont,231000,AN-01,2026-03-23,2026-06-21,closed
+B46947,Leader Opt JSC,5235628102,Grocery distribution,Sarnova,Mirtorenz,164000,AN-04,2026-02-23,2026-07-26,closed
+B46995,Phoenix LLC,8583563382,Grocery distribution,Sarnova,Renwick,217000,AN-04,2026-08-31,,active
+B47054,Novlum Drinks LLC,3133385213,Beverages,Corvane,Gribalenz,4630000,AN-02,2020-12-07,,active
+B47158,Verfensar Household LLC,3336054703,Household goods,Volanta,Wesara,150000,AN-03,2026-05-11,2026-06-21,closed
+B47212,Centr LLC,1558982625,Logistics,Veskara,Velstad,263000,AN-01,2026-07-27,2026-08-16,closed
+B47257,Capital-Market LLC,7101116953,Frozen foods,Volanta,Wesara,64000,AN-03,2026-05-11,2026-05-31,closed
+B47265,Garmonia-Invest JSC,4910468776,Dairy,Volanta,Kestium,1011000,AN-03,2026-01-26,2026-07-12,closed
+B47564,Lumstenmon LLC,1256091366,Packaging,Veskara,Ardsarholm,976000,AN-01,2025-12-22,,active
+B47566,Zorard Opt LLC,9754679109,Grocery distribution,Quillon,Lumpelmont,139000,AN-01,2026-05-11,2026-06-07,closed
+B47725,Ballin Carton JSC,9256675165,Packaging,Eskerfield,Ardhalara,14036000,AN-05,2025-02-10,,active
+B47839,Yartor LLC,8854906690,Fresh produce,Corvane,Gribalenz,80000,AN-02,2026-08-10,,active
+B47964,Alliance LLC,5552685611,Dairy,Tiresk,Norby,228000,AN-06,2026-08-10,,active
+B48096,Ostpraard Beverage JSC,,Beverages,Quillon,Lumpelmont,,AN-01,2025-11-03,,active
+B48178,Alliance-Home JSC,9401072945,Household goods,Corvane,Hesstad,866000,AN-02,2017-10-17,,active
+B48301,Wesmir Distribution LLC,9583623279,Grocery distribution,Peldora,Tirrenstad,269000,AN-05,2021-04-17,,active
+B48392,Renfen Distribution JSC,2053404450,Grocery distribution,Quillon,Lumpelmont,2228000,AN-01,2026-06-08,2026-07-05,closed
+B48430,Express LLC,5170233933,Bakery and confectionery,Corvane,Gribalenz,249000,AN-02,2026-04-13,,active
+B48475,"Vikmir Drinks, LLC",9485336298,Beverages,Zelmira,Korwick,40000,AN-02,2026-08-31,,active
+B48504,Torravren Fresh JSC,1129346823,Fresh produce,Corvane,Soluna,146000,AN-02,2026-07-06,2026-07-26,closed
+B48714,Vollinwes Moloko JSC,,Dairy,Ulvast,Talenz,151000,AN-04,2026-05-18,,active
+B48727,Formula-Market LLC,8696765102,Grocery distribution,Tiresk,Monzorby,79000,AN-06,2026-07-13,,active
+B48811,Ravquil LLC,9227251887,Packaging,Volanta,Kestium,1378000,AN-03,2026-06-22,2026-07-12,closed
+B48844,Torpraant Byt LLC,5847806884,Household goods,Volanta,Wesara,146000,AN-03,2026-03-02,2026-05-31,closed
+B48957,Rencor Opt LLC,7550688968,Grocery distribution,Ravik,Velquilenz,323000,AN-04,2025-07-21,2026-05-24,closed
+B48970,Talmon  JSC,1167189975,Dairy,Ravik,Mirstad,445000,AN-04,2021-12-21,,active
+B49066,Orbita-Trade LLC,2785773017,Grocery distribution,Volanta,Wesara,15457000,AN-03,2026-05-04,,active
+B49123,Stenpel LLC,1311113785,Frozen foods,Volanta,Wesara,495000,AN-03,2025-01-20,2026-06-29,workout
+B49228,Sphere JSC,8951617147,Household goods,Quillon,Rennorico,85000,AN-01,2026-08-24,,active
+B49239,Zelcor Agro LLC,9601144006,Fresh produce,Dornfeld,Verium,429000,AN-03,2025-05-26,,active
+B49264,Ulvnov JSC,4936199657,Logistics,Corvane,Soluna,969000,AN-02,2018-03-28,,active
+B49357,Lumlinmir Fresh LLC,4446255429,Fresh produce,Norhaven,Antfenium,1370000,AN-02,2025-11-17,2026-05-17,closed
+B49380,Balzelant JSC,5848083169,Meat and poultry,Quillon,Rennorico,2683000,AN-01,2020-11-28,,active
+B49475,Solardnor Beverage LLC,2965177555,Beverages,Norhaven,Maruna,1027000,AN-02,2021-08-04,,active
+B49499,Volvik Dairy LLC,1915811208,Dairy,Kestria,Linlinholm,764000,AN-06,2026-06-22,,active
+B49536,Granit-Food LLC,5948802657,Frozen foods,Quillon,Rennorico,326000,AN-01,2025-07-21,2026-06-28,closed
+B49539,Halbrenquil JSC,7317388766,Bakery and confectionery,Tiresk,Ravholm,111000,AN-06,2026-07-13,,active
+B49597,Torard LLC,1619408140,Fresh produce,Fenmark,Hesmiruna,85000,AN-06,2020-05-20,,active
+B49684,Monantwes Dairy JSC,4371098698,Dairy,Norhaven,Antfenium,577000,AN-02,2026-03-30,,active
+B49710,Quilcorkor Distribution LLC,1489500085,Grocery distribution,Zelmira,Korwick,333000,AN-02,2026-04-13,,active
+B49840,Halsolgri LLC,3396093437,Meat and poultry,Sarnova,Yartorenz,906000,AN-04,2026-05-11,2026-06-28,closed
+B49848,Solquilwes LLC,3622409233,Beverages,Ulvast,Verara,316000,AN-04,2026-02-02,2026-08-16,closed
+B49876,Volmon JSC,5988004221,Dairy,Ravik,Mirstad,1309000,AN-04,2025-08-04,,active
+B49991,Hestorvol LLC,5918087090,Packaging,Corvane,Gribalenz,213000,AN-02,2026-03-16,,active
+B50082,Balbalren Fresh LLC,9399574874,Fresh produce,Ostrel,Norholm,8560000,AN-05,2023-09-19,,active
+B50201,Peldorren Trade LLC,3871881715,Grocery distribution,Brennholt,Ulvravby,117000,AN-03,2026-03-16,,active
+B50286,Wesmar JSC,2551455243,Beverages,Marrowby,Brenico,40000,AN-06,2026-08-31,,active
+B50548,Titan LLC,7678307881,Meat and poultry,Volanta,Kestium,165000,AN-03,2026-05-25,2026-07-05,closed
+B50587,Progress Dairy LLC,2563216247,Dairy,Ulvast,Verara,2769000,AN-04,2025-01-06,,active
+B50639,Vector JSC,9011437785,Household goods,Ardenmoor,Eskkestara,150000,AN-03,2019-08-18,,active
+B50650,Velbrentam JSC,5669373031,Packaging,Quillon,Lumpelmont,175000,AN-01,2018-08-08,,active
+B50700,Sollum JSC,4614976095,Logistics,Eskerfield,Ardhalara,260000,AN-05,2025-11-03,2026-06-28,closed
+B50734,Marquilquil Carton LLC,1699013239,Packaging,Corvane,Hesstad,350000,AN-02,2026-01-12,2026-08-16,closed
+B51058,Talren JSC,5761364568,Beverages,Marrowby,Vikara,55000,AN-06,2017-10-29,,active
+B51129,Resource-Agro JSC,5045137039,Bakery and confectionery,Quillon,Rennorico,68000,AN-01,2026-04-06,2026-05-10,closed
+B51143,Stenquil Milk LLC,1757450779,Dairy,Corvane,Gribalenz,593000,AN-02,2026-06-01,2026-06-28,closed
+B51171,Express LLC,4528421657,Bakery and confectionery,Eskerfield,Jorverara,962000,AN-05,2024-01-05,,active
+B51245,Pratal Milk LLC,6509057757,Dairy,Quillon,Rennorico,175000,AN-01,2026-03-02,,active
+B51314,Forward-Group LLC,9326842182,Dairy,Tiresk,Ravholm,862000,AN-06,2022-06-07,,active
+B51397,Ravquilant LLC,4709895300,Packaging,Corvane,Soluna,104000,AN-02,2026-08-24,,active
+B51456,Brencorvik Distribution LLC,2360869490,Grocery distribution,Marrowby,Veltirstad,1825000,AN-06,2025-09-15,,active
+B51863,Korvik Khleb LLC,5491904751,Bakery and confectionery,Ravik,Velquilenz,12052000,AN-04,2020-12-28,,active
+B51929,Hesnovnor LLC,3249604980,Logistics,Ravik,Lumdunium,277000,AN-04,2026-05-04,2026-06-07,closed
+B51941,Westor LLC,3009799519,Dairy,Halvern,Torholm,220000,AN-03,2026-02-16,2026-08-02,closed
+B51960,Arddormon LLC,1517606190,Beverages,Sarnova,Yartorenz,814000,AN-04,2026-07-13,,active
+B51996,Brenquilmir Trade LLC,9609014553,Grocery distribution,Eskerfield,Jorverara,615000,AN-05,2017-10-01,,active
+B52075,Corstenhal Myaso LLC,,Meat and poultry,Ulvast,Verara,1030000,AN-04,2025-11-24,,active
+B52082,Norfen Myaso LLC,8907854076,Meat and poultry,Tiresk,Monzorby,356000,AN-06,2026-04-20,2026-07-26,closed
+B52104,Novsarrav Drinks LLC,8308320771,Beverages,Corvane,Soluna,89000,AN-02,2026-04-20,,active
+B52106,Bastion  JSC,1712292678,Frozen foods,Marrowby,Veltirstad,291000,AN-06,2025-11-24,2026-08-23,closed
+B52144,Grihestir Harvest JSC,7705577631,Fresh produce,Corvane,Soluna,41000,AN-02,2026-07-13,,active
+B52156,Sarver Pack LLC,8855994468,Packaging,Dornfeld,Verium,206000,AN-03,2026-08-03,,active
+B52160,Pratalver Fresh LLC,4036160568,Fresh produce,Volanta,Kestium,4494000,AN-03,2026-05-18,2026-08-09,closed
+B52178,Korvolbal Beverage JSC,3282520441,Beverages,Quillon,Lumpelmont,767000,AN-01,2021-09-08,,active
+B52211,Status-Group JSC,6532131322,Logistics,Corvane,Gribalenz,72000,AN-02,2026-02-02,2026-08-23,closed
+B52292,Ardverquil Aqua LLC,6734631843,Beverages,Tiresk,Norby,520000,AN-06,2022-03-17,,active
+B52297,Alliance-Group JSC,5230762988,Packaging,Tiresk,Norby,814000,AN-06,2020-06-09,,active
+B52325,Brentalmir Drinks JSC,7174275760,Beverages,Veskara,Ardsarholm,1751000,AN-01,2026-03-02,,active
+B52357,Ardmar Frost LLC,9305152882,Frozen foods,Volanta,Kestium,467000,AN-03,2019-12-13,,active
+B52364,Torardbal Household LLC,5913633627,Household goods,Grishaw,Nortamby,331000,AN-05,2023-04-26,,active
+B52383,Grizel Logistic JSC,6798761487,Logistics,Norhaven,Maruna,851000,AN-02,2026-08-03,,active
+B52387,Lumtorhes Logistic LLC,2436765675,Logistics,Marrowby,Veltirstad,75000,AN-06,2026-02-02,2026-05-17,closed
+B52421,Heslinvel LLC,3303588449,Fresh produce,Zelmira,Weswesby,1635000,AN-02,2023-08-11,,active
+B52471,Express JSC,2740064087,Bakery and confectionery,Quillon,Tammonuna,314000,AN-01,2026-08-31,,active
+B52512,Corantnov Carton LLC,6555496119,Packaging,Quillon,Lumpelmont,122000,AN-01,2026-02-16,2026-05-17,closed
+B52614,Ulvnovbal Agro LLC,2846645335,Fresh produce,Sarnova,Renwick,359000,AN-04,2026-02-16,,active
+B52677,Trading House Fortuna LLC,7989297987,Meat and poultry,Ulvast,Oststad,278000,AN-04,2026-01-05,2026-06-14,closed
+B52706,Nortal Logistic LLC,9022215803,Logistics,Peldora,Novbalico,910000,AN-05,2025-04-21,,active
+B52774,Tamyarwes LLC,9349332303,Packaging,Corvane,Gribalenz,163000,AN-02,2026-05-18,2026-07-05,closed
+B52786,Vellinvol Sweets LLC,1809468050,Bakery and confectionery,Sarnova,Yartorenz,231000,AN-04,2026-07-27,2026-08-30,closed
+B52897,Ravnov Milk LLC,4238570722,Dairy,Sarnova,Yartorenz,360000,AN-04,2026-03-30,,active
+B52907,Hesmirquil Opt LLC,6242805473,Grocery distribution,Kestria,Talverby,424000,AN-06,2026-08-03,,active
+B53143,Balkor Khleb LLC,2538690928,Bakery and confectionery,Peldora,Novbalico,40000,AN-05,2026-06-22,,active
+B53242,Yarpelsten LLC,8927952531,Packaging,Ardenmoor,Wesbrenara,467000,AN-03,2022-03-18,,active
+B53408,Fenhescor Logistic LLC,1965763316,Logistics,Solmere,Ulvvolmont,1053000,AN-01,2026-04-06,,active
+B53423,Anttalnor Moloko LLC,2532188703,Dairy,Volanta,Kestium,5606000,AN-03,2024-11-04,,active
+B53461,Continent JSC,9768796239,Grocery distribution,Norhaven,Maruna,181000,AN-02,2026-06-15,2026-08-30,closed
+B53544,Vector LLC,7944954004,Fresh produce,Fenmark,Hesmiruna,109000,AN-06,2022-05-07,,active
+B53545,Sarmonfen Distribution LLC,7881730761,Grocery distribution,Quillon,Rennorico,159000,AN-01,2026-02-16,2026-06-07,closed
+B53563,Ardyarzor Beverage LLC,9083931738,Beverages,Marrowby,Vikara,1781000,AN-06,2026-05-04,2026-05-24,closed
+B53575,Fenpel JSC,2605749375,Fresh produce,Tiresk,Ravholm,103000,AN-06,2026-03-02,2026-05-10,closed
+B53649,Favorit-Invest LLC,4436895110,Fresh produce,Volanta,Wesara,4149000,AN-03,2025-09-08,,active
+B53696,Praostulv Drinks JSC,5351075939,Beverages,Sarnova,Renwick,8928000,AN-04,2018-05-01,,active
+B53759,Solantnov Trade LLC,4571901000,Grocery distribution,Ulvast,Talenz,2160000,AN-04,2025-08-18,,active
+B53777,Ardgriost Myaso JSC,2062886248,Meat and poultry,Volanta,Wesara,396000,AN-03,2026-06-29,,active
+B53790,ZENIT LLC,6051551117,Frozen foods,Sarnova,Yartorenz,133000,AN-04,2026-05-18,,active
+B54062,Tirjorfen Bakery LLC,5270510148,Bakery and confectionery,Volanta,Zormonuna,946000,AN-03,2026-01-26,,active
+B54091,Harvest LLC,4781023246,Meat and poultry,Volanta,Zormonuna,234000,AN-03,2026-05-25,,active
+B54171,Viktir LLC,4694867660,Grocery distribution,Zelmira,Korwick,673000,AN-02,2026-02-09,2026-06-14,closed
+B54246,Horizon-Food LLC,7252868894,Meat and poultry,Volanta,Wesara,174000,AN-03,2026-07-13,,active
+B54507,Tirren LLC,5179003142,Dairy,Eskerfield,Ardhalara,297000,AN-05,2025-09-15,2026-06-28,closed
+B54520,Peljorsol JSC,3806839389,Household goods,Quillon,Rennorico,1918000,AN-01,2018-03-20,,active
+B54549,Hestirulv Aqua LLC,9964823889,Beverages,Lumeria,Fenmarium,40000,AN-04,2025-06-09,,active
+B54567,Atlas Ice LLC,1739564628,Frozen foods,Volanta,Wesara,40000,AN-03,2026-04-13,,active
+B54628,Trading House Avangard LLC,5450169552,Grocery distribution,Dornfeld,Sarbrenenz,53000,AN-03,2026-06-29,,active
+B54640,Halviknov Home LLC,5367998541,Household goods,Volanta,Wesara,1435000,AN-03,2026-06-29,2026-07-19,closed
+B54760,Gridun Moloko LLC,2870235521,Dairy,Tiresk,Norby,89000,AN-06,2018-08-20,,active
+B54772,Tamlin Logistic LLC,5237566184,Logistics,Marrowby,Veltirstad,1026000,AN-06,2023-07-02,,active
+B54796,Norbalsten Carton LLC,1444915394,Packaging,Quillon,Lumpelmont,109000,AN-01,2026-05-25,,active
+B54869,Westamtir Trade LLC,5953437434,Grocery distribution,Kestria,Talverby,912000,AN-06,2025-10-20,2026-05-17,closed
+B54895,Linardvol LLC,9590491640,Grocery distribution,Marrowby,Veltirstad,374000,AN-06,2026-02-09,2026-06-28,closed
+B54913,Avangard LLC,8354225603,Packaging,Kestria,Quilium,333000,AN-06,2026-06-15,2026-07-05,closed
+B55006,Ravrenbren JSC,4702244991,Dairy,Volanta,Zormonuna,298000,AN-03,2026-07-06,,active
+B55023,Jordunmar Frozen LLC,9114249640,Frozen foods,Sarnova,Yartorenz,89000,AN-04,2026-06-29,,active
+B55035,Dorbal Poultry LLC,4375638217,Meat and poultry,Quillon,Tammonuna,158000,AN-01,2017-11-21,,active
+B55230,Verulvfen LLC,1311010121,Packaging,Dornfeld,Vervikuna,2867000,AN-03,2019-01-17,,active
+B55272,Grimar LLC,5944062449,Beverages,Eskerfield,Jorverara,2784000,AN-05,2025-11-17,,active
+B55390,Monsol LLC,3844013699,Packaging,Eskerfield,Jorverara,261000,AN-05,2026-06-01,2026-08-09,closed
+B55449,Korgrimar Sweets JSC,4033570432,Bakery and confectionery,Quillon,Lumpelmont,169000,AN-01,2026-04-13,2026-08-09,closed
+B55532,Novmar Meat JSC,3605827835,Meat and poultry,Sarnova,Renwick,1713000,AN-04,2023-10-17,,active
+B55571,Vikcorkor Household LLC,7205018554,Household goods,Quillon,Rennorico,461000,AN-01,2022-12-23,,active
+B55650,Compass LLC,2132423651,Beverages,Veskara,Wesmirara,86000,AN-01,2026-07-06,,active
+B55670,Ravfenren Fresh JSC,8202857674,Fresh produce,Corvane,Gribalenz,4797000,AN-02,2026-08-24,,active
+B55681,Saryarmon LLC,2726368527,Grocery distribution,Marrowby,Veltirstad,283000,AN-06,2021-07-25,2026-08-30,closed
+B55688,Novzelmar Cargo LLC,1324284620,Logistics,Norhaven,Pelvelmont,321000,AN-02,2018-05-09,,active
+B55741,Solmartor Carton LLC,2567874471,Packaging,Sarnova,Yartorenz,147000,AN-04,2026-05-18,,active
+B55980,Tamhalvik JSC,7204024433,Grocery distribution,Quillon,Tammonuna,10162000,AN-01,2018-11-14,,active
+B56068,Standard-Upak LLC,6722234622,Packaging,Volanta,Wesara,777000,AN-03,2025-09-08,2026-06-21,closed
+B56073,Antnoresk Harvest LLC,4925365257,Fresh produce,Quillon,Tammonuna,31411000,AN-01,2024-11-11,,active
+B56109,Talostnor Pack LLC,7518267758,Packaging,Ulvast,Talenz,133000,AN-04,2026-05-25,,active
+B56137,Garant-Trade LLC,2099646895,Grocery distribution,Quillon,Rennorico,423000,AN-01,2020-11-01,,active
+B56141,Mirjorard Khleb LLC,2349753518,Bakery and confectionery,Grishaw,Nortamby,525000,AN-05,2026-08-10,,active
+B56204,Centr LLC,6437229221,Beverages,Solmere,Torulvara,330000,AN-01,2019-03-18,,active
+B56238,Wesrenlum Bakery LLC,9648085875,Bakery and confectionery,Ulvast,Verara,153000,AN-04,2026-06-01,2026-06-28,closed
+B56272,Solzorcor Ice LLC,7277265651,Frozen foods,Eskerfield,Jorverara,161000,AN-05,2026-04-20,2026-06-21,closed
+B56447,Martamulv Meat JSC,8760136654,Meat and poultry,Eskerfield,Jorverara,354000,AN-05,2026-03-09,,active
+B56465,Marmarsten Agro LLC,6658607628,Fresh produce,Grishaw,Ardsarmont,1242000,AN-05,2026-03-16,2026-05-10,closed
+B56466,Zoresknor Distribution LLC,8764869851,Grocery distribution,Lumeria,Zorulvenz,148000,AN-04,2026-06-08,2026-06-28,closed
+B56503,Zorbren Trade LLC,7163628125,Grocery distribution,Kestria,Linlinholm,103000,AN-06,2019-11-01,,active
+B56571,Status-Plus LLC,8043757905,Grocery distribution,Marrowby,Veltirstad,1108000,AN-06,2019-10-02,,active
+B56660,Ulvvikren Trans LLC,6125906935,Logistics,Norhaven,Maruna,80000,AN-02,2026-04-27,2026-08-09,closed
+B56691,Alliance LLC,4176417649,Bakery and confectionery,Marrowby,Veltirstad,900000,AN-06,2023-12-05,,active
+B56717,Martirmon Ice LLC,9511517767,Frozen foods,Marrowby,Veltirstad,1673000,AN-06,2025-08-04,,active
+B56790,Grinorsten Harvest LLC,1498686928,Fresh produce,Sarnova,Yartorenz,140000,AN-04,2025-01-06,,active
+B57060,Griardhes Household LLC,3176384174,Household goods,Volanta,Kestium,128000,AN-03,2023-06-20,,active
+B57085,Velverwes Pack JSC,7949409945,Packaging,Quillon,Tammonuna,1063000,AN-01,2025-06-09,,active
+B57164,"Kesthessten Sweets, LLC",2094949987,Bakery and confectionery,Volanta,Wesara,75000,AN-03,2026-01-19,,active
+B57182,Mirhalnor Drinks LLC,4031009422,Beverages,Grishaw,Ardsarmont,2949000,AN-05,2017-10-07,,active
+B57538,Verdunhes Dairy LLC,1252821987,Dairy,Veskara,Velstad,880000,AN-01,2026-06-08,2026-08-23,closed
+B57564,Novmonjor Byt LLC,8265487887,Household goods,Sarnova,Renwick,144000,AN-04,2026-05-11,2026-06-21,closed
+B57570,Verhalmar Aqua JSC,2807891033,Beverages,Ulvast,Oststad,7026000,AN-04,2018-10-23,,active
+B57618,Quilantvol Opt LLC,2807178726,Grocery distribution,Solmere,Nordorwick,84000,AN-01,2026-04-13,2026-06-14,closed
+B57695,Fentirsar Agro LLC,2244284843,Fresh produce,Corvane,Gribalenz,4732000,AN-02,2026-08-24,,active
+B57866,Renant Distribution JSC,4284912513,Grocery distribution,Tiresk,Norby,1422000,AN-06,2025-04-28,2026-07-12,closed
+B58000,Sokol LLC,4118854797,Meat and poultry,Sarnova,Mirtorenz,174000,AN-04,2025-09-29,,active
+B58071,Marostfen Poultry LLC,7552495929,Meat and poultry,Ulvast,Talenz,1917000,AN-04,2026-06-15,,active
+B58075,Granit LLC,6030004244,Fresh produce,Zelmira,Torulvwick,19761000,AN-02,2025-04-21,,active
+B58111,Brenant LLC,,Meat and poultry,Lumeria,Fenmarium,40000,AN-04,2026-06-01,2026-06-21,closed
+B58133,Ardrenpra LLC,2432560940,Logistics,Tiresk,Norby,1079000,AN-06,2022-03-15,,active
+B58226,Norbalost Opt JSC,1106328022,Grocery distribution,Eskerfield,Jorverara,1092000,AN-05,2026-03-30,2026-07-12,closed
+B58304,Voltamwes Beverage JSC,9765952619,Beverages,Fenmark,Quilenz,158000,AN-06,2026-03-02,,active
+B58354,Antzelwes Khleb LLC,5532285689,Bakery and confectionery,Norhaven,Maruna,69000,AN-02,2026-08-24,,active
+B58440,Express LLC,3078088511,Packaging,Volanta,Kestium,383000,AN-03,2026-07-27,2026-08-16,closed
+B58520,Brengrizor Dairy LLC,5828773148,Dairy,Ravik,Velquilenz,472000,AN-04,2026-08-03,,active
+B58563,Renantdor Fresh JSC,2263316374,Fresh produce,Lumeria,Fenmarium,91000,AN-04,2026-07-27,2026-08-16,closed
+B58599,Quilzoresk Moloko JSC,2492317028,Dairy,Zelmira,Korwick,59000,AN-02,2026-07-27,2026-08-23,closed
+B58685,Trading House Yug JSC,1332714879,Fresh produce,Norhaven,Maruna,6250000,AN-02,2025-10-27,,active
+B58695,Ververhal LLC,9515740133,Fresh produce,Sarnova,Yartorenz,1065000,AN-04,2018-01-21,,active
+B58772,Pelyarmir Frost LLC,7627677750,Frozen foods,Marrowby,Vikara,74000,AN-06,2026-03-30,2026-08-30,closed
+B58807,Correnkor LLC,1638786953,Bakery and confectionery,Corvane,Gribalenz,698000,AN-02,2026-02-02,,active
+B58821,Continent LLC,2310992265,Beverages,Sarnova,Yartorenz,97000,AN-04,2026-04-27,,active
+B58854,Progress-Trade JSC,5378521646,Frozen foods,Halvern,Zorstad,72000,AN-03,2026-04-13,,active
+B59005,Eskwesard Byt LLC,9017596006,Household goods,Ostrel,Norholm,1194000,AN-05,2020-10-23,,active
+B59120,Stenpeltal Bakery LLC,1201136547,Bakery and confectionery,Corvane,Hesstad,720000,AN-02,2026-04-27,2026-06-21,closed
+B59276,Corhessar LLC,5059971134,Packaging,Ostrel,Yartammont,690000,AN-05,2026-07-20,2026-08-16,closed
+B59389,Energia-Group LLC,8136351359,Logistics,Quillon,Rennorico,279000,AN-01,2026-08-17,,active
+B59399,Sargrihes LLC,3711948920,Logistics,Volanta,Kestium,243000,AN-03,2025-12-08,2026-08-23,closed
+B59555,Kesthalkor Moloko LLC,7686485982,Dairy,Volanta,Zormonuna,63000,AN-03,2026-07-06,,active
+B59573,Stenrav Trade LLC,5163165264,Grocery distribution,Peldora,Ulvkorenz,1250000,AN-05,2018-09-05,,active
+B59630,Norvik Harvest LLC,3006901854,Fresh produce,Volanta,Zormonuna,470000,AN-03,2018-04-24,2026-08-16,closed
+B59780,Zorlummar Logistic LLC,5861840109,Logistics,Ulvast,Talenz,10559000,AN-04,2026-08-24,,active
+B59874,Viksar JSC,1747906930,Dairy,Ardenmoor,Quilara,1500000,AN-03,2025-03-24,2026-08-23,closed
+B59884,Fenulv Agro JSC,5306296354,Fresh produce,Quillon,Rennorico,279000,AN-01,2020-06-06,,active
+B59896,Ostvikgri Frost LLC,6449732692,Frozen foods,Kestria,Linlinholm,10014000,AN-06,2019-05-19,,active
+B60062,Harvest Cargo LLC,8357241226,Logistics,Ulvast,Talenz,400000,AN-04,2025-11-24,2026-05-10,closed
+B60237,Kortor Milk LLC,3311398599,Dairy,Zelmira,Torulvwick,374000,AN-02,2025-12-29,,active
+B60273,Monbalnor LLC,9760205256,Beverages,Peldora,Ulvkorenz,2155000,AN-05,2021-08-04,,active
+B60355,Antbalpel Bakery LLC,8534543492,Bakery and confectionery,Volanta,Kestium,40000,AN-03,2026-04-20,2026-05-31,closed
+B60442,Linnorbal Harvest LLC,9553880978,Fresh produce,Volanta,Kestium,154000,AN-03,2026-07-13,,active
+B60532,Fenvolbal LLC,5620121173,Bakery and confectionery,Lumeria,Doruna,724000,AN-04,2026-02-23,2026-06-14,closed
+B60617,Ardantvol Household LLC,,Household goods,Fenmark,Hesmiruna,267000,AN-06,2026-08-10,,active
+B60648,Talulvbren Byt LLC,3062561100,Household goods,Dornfeld,Sarbrenenz,126000,AN-03,2026-06-15,,active
+B60692,Success LLC,5668708729,Bakery and confectionery,Dornfeld,Sarbrenenz,463000,AN-03,2026-05-18,2026-07-12,closed
+B60713,Olymp LLC,6399818726,Logistics,Ulvast,Talenz,438000,AN-04,2026-03-16,2026-06-07,closed
+B60730,Ulvsar Trade LLC,8953700096,Grocery distribution,Veskara,Velstad,89000,AN-01,2026-01-19,,active
+B60883,Brendun Meat JSC,8150702334,Meat and poultry,Quillon,Tammonuna,711000,AN-01,2018-04-03,,active
+B60955,Korgri Trans LLC,6126294963,Logistics,Ardenmoor,Quilara,275000,AN-03,2025-04-07,,active
+B61045,Vikhespel Sweets LLC,7350461500,Bakery and confectionery,Tiresk,Monzorby,2010000,AN-06,2024-10-07,,active
+B61101,Ardost JSC,7779957887,Grocery distribution,Halvern,Zorstad,40000,AN-03,2019-05-16,,active
+B61207,Ulvost Household LLC,2707220553,Household goods,Corvane,Gribalenz,8778000,AN-02,2019-10-20,,active
+B61214,Corvolant Distribution LLC,3395870717,Grocery distribution,Tiresk,Ravholm,1433000,AN-06,2023-06-21,,active
+B61268,Stenvik Household LLC,3754918953,Household goods,Lumeria,Zorulvenz,400000,AN-04,2025-04-07,2026-07-12,closed
+B61355,Norcordor LLC,7331122235,Logistics,Zelmira,Korwick,221000,AN-02,2026-05-18,2026-06-07,closed
+B61478,Stennordor LLC,4980932072,Household goods,Kestria,Talverby,116000,AN-06,2026-08-17,,active
+B61510,Ardostnor JSC,3618805420,Logistics,Volanta,Wesara,145000,AN-03,2026-06-29,2026-07-19,closed
+B61554,Westam Harvest LLC,2653352063,Fresh produce,Lumeria,Doruna,2356000,AN-04,2020-01-31,,active
+B61626,Veltor Dairy LLC,7227198331,Dairy,Halvern,Zorstad,772000,AN-03,2026-06-08,,active
+B61670,Praravquil Trans JSC,6162943223,Logistics,Halvern,Torholm,151000,AN-03,2026-05-04,,active
+B61687,Kordun Frost LLC,6995501748,Frozen foods,Zelmira,Weswesby,48000,AN-02,2026-07-27,,active
+B61849,Vellumsol Trans JSC,7056469873,Logistics,Corvane,Hesstad,4643000,AN-02,2020-11-29,,active
+B61908,Solvel Trans LLC,5377261754,Logistics,Halvern,Zorstad,160000,AN-03,2026-08-03,,active
+B62020,Dorvelfen Ice LLC,4772540228,Frozen foods,Lumeria,Zorulvenz,1402000,AN-04,2026-06-29,,active
+B62114,Favorit Moloko LLC,2619907987,Dairy,Marrowby,Veltirstad,1790000,AN-06,2022-09-06,,active
+B62147,Norrenzor Moloko LLC,6746589353,Dairy,Sarnova,Renwick,2122000,AN-04,2021-09-13,,active
+B62224,Heszelzor Myaso JSC,5209052077,Meat and poultry,Ulvast,Oststad,74000,AN-04,2026-04-20,2026-05-10,closed
+B62239,Fortuna Distribution LLC,3401794382,Grocery distribution,Sarnova,Yartorenz,106000,AN-04,2026-08-17,,active
+B62241,Markestlum Fresh LLC,9742100618,Fresh produce,Sarnova,Yartorenz,225000,AN-04,2017-12-26,,active
+B62262,Fenstendor LLC,9178015598,Beverages,Quillon,Lumpelmont,77000,AN-01,2026-05-25,,active
+B62332,Talyarwes LLC,2109204381,Beverages,Corvane,Hesstad,475000,AN-02,2026-04-20,2026-08-23,closed
+B62345,Viktorbal Milk LLC,7625169636,Dairy,Lumeria,Doruna,725000,AN-04,2026-08-31,,active
+B62392,Eskhal JSC,1806601422,Fresh produce,Lumeria,Fenmarium,109000,AN-04,2026-04-20,2026-07-26,closed
+B62401,Corvolnor Bakery LLC,5332578942,Bakery and confectionery,Tiresk,Norby,479000,AN-06,2020-02-21,,active
+B62434,Tirzelquil Meat LLC,5652732990,Meat and poultry,Grishaw,Ardsarmont,3734000,AN-05,2024-01-13,,active
+B62449,Energia Carton LLC,2722062660,Packaging,Lumeria,Zorulvenz,1672000,AN-04,2025-09-08,2026-06-21,closed
+B62515,Tamkestpel JSC,5186384711,Meat and poultry,Eskerfield,Jorverara,5652000,AN-05,2021-11-27,,active
+B62535,Zelant Beverage LLC,6575879550,Beverages,Ardenmoor,Eskkestara,8062000,AN-03,2023-05-04,,active
+B62599,Prakorsten Dairy LLC,5471920170,Dairy,Ulvast,Talenz,205000,AN-04,2023-03-20,,active
+B62821,Linostjor Harvest LLC,9131062122,Fresh produce,Tiresk,Monzorby,463000,AN-06,2026-01-12,2026-08-30,closed
+B62929,Korrav Khleb LLC,5382821349,Bakery and confectionery,Sarnova,Yartorenz,825000,AN-04,2023-08-07,,active
+B62970,Linjorvik Harvest LLC,6632828596,Fresh produce,Brennholt,Griquilium,274000,AN-03,2026-06-01,2026-08-30,closed
+B63018,Hesdunvik Frost LLC,6944590059,Frozen foods,Peldora,Novbalico,320000,AN-05,2025-05-19,,active
+B63053,Lotos-Cargo LLC,1901438771,Logistics,Veskara,Ardsarholm,806000,AN-01,2026-03-16,2026-05-31,closed
+B63240,Horizon-Opt LLC,3491274709,Grocery distribution,Tiresk,Monzorby,314000,AN-06,2026-04-13,2026-05-24,closed
+B63260,Zortir Dairy JSC,2981737124,Dairy,Marrowby,Brenico,367000,AN-06,2026-04-27,2026-06-28,closed
+B63295,Vervikard LLC,1892209476,Frozen foods,Volanta,Zormonuna,578000,AN-03,2026-06-01,2026-07-05,closed
+B63296,Monhalmir Beverage LLC,2713643628,Beverages,Corvane,Hesstad,149000,AN-02,2026-01-26,2026-06-14,closed
+B63373,Eskesksol Opt LLC,9111877617,Grocery distribution,Corvane,Hesstad,40000,AN-02,2026-01-05,2026-06-07,closed
+B63512,Favorit LLC,6508491563,Beverages,Ardenmoor,Wesbrenara,71000,AN-03,2026-08-03,,active
+B63678,Dunyarwes Poultry LLC,4395189273,Meat and poultry,Kestria,Quilium,159000,AN-06,2026-08-17,,active
+B63715,Taldun LLC,2614572739,Grocery distribution,Ravik,Lumdunium,147000,AN-04,2026-08-03,,active
+B63739,Yug LLC,4544071387,Beverages,Tiresk,Norby,206000,AN-06,2025-10-06,,active
+B63783,Lumstennor Myaso JSC,3209198302,Meat and poultry,Zelmira,Weswesby,103000,AN-02,2026-06-01,,active
+B63852,Jorcorard Distribution LLC,2157749478,Grocery distribution,Ardenmoor,Quilara,83000,AN-03,2026-08-24,,active
+B63918,Meridian Opt JSC,5366351172,Grocery distribution,Quillon,Lumpelmont,440000,AN-01,2026-06-01,2026-06-21,closed
+B63933,Trading House Bastion LLC,8332627692,Bakery and confectionery,Eskerfield,Jorverara,1224000,AN-05,2025-10-20,,active
+B63981,Orbita LLC,1290051964,Meat and poultry,Norhaven,Maruna,480000,AN-02,2026-05-04,2026-05-24,closed
+B64010,Grand LLC,5012924796,Fresh produce,Kestria,Quilium,153000,AN-06,2024-11-04,,active
+B64051,Fenrenjor Aqua LLC,1761268310,Beverages,Ulvast,Oststad,10502000,AN-04,2018-07-22,,active
+B64058,Element-Market LLC,7779291115,Bakery and confectionery,Tiresk,Monzorby,259000,AN-06,2026-04-06,,active
+B64100,Dorgrital Logistic LLC,5429329476,Logistics,Fenmark,Griholm,550000,AN-06,2026-02-23,,active
+B64110,Ravvolkest Pack LLC,3534621636,Packaging,Zelmira,Korwick,945000,AN-02,2023-02-27,,active
+B64156,Korren Moloko JSC,6736803735,Dairy,Tiresk,Ravholm,40000,AN-06,2026-04-13,2026-08-30,closed
+B64188,Dorquildun Moloko LLC,8528459601,Dairy,Fenmark,Griholm,233000,AN-06,2026-08-31,,active
+B64298,Baltalfen Distribution LLC,3883666092,Grocery distribution,Sarnova,Mirtorenz,167000,AN-04,2025-12-29,2026-05-10,closed
+B64300,Favorit-Trade LLC,7022393249,Grocery distribution,Ulvast,Oststad,1184000,AN-04,2026-04-20,2026-05-10,closed
+B64337,Torsar LLC,3258349295,Frozen foods,Fenmark,Quilenz,112000,AN-06,2026-06-15,2026-08-02,closed
+B64443,Solhes LLC,8053789549,Beverages,Sarnova,Yartorenz,3441000,AN-04,2018-10-15,,active
+B64479,Ravtor Home JSC,4581876211,Household goods,Lumeria,Zorulvenz,432000,AN-04,2025-10-06,2026-05-17,closed
+B64480,Torrav Logistic LLC,9691763253,Logistics,Dornfeld,Verium,398000,AN-03,2026-08-03,,active
+B64570,Renmar Dairy LLC,7907134210,Dairy,Sarnova,Renwick,625000,AN-04,2026-08-10,,active
+B64571,Zelnorsten Aqua LLC,1795014016,Beverages,Volanta,Zormonuna,531000,AN-03,2026-05-04,,active
+B64603,Sphere LLC,7508860007,Grocery distribution,Dornfeld,Verium,367000,AN-03,2026-08-10,,active
+B64627,Ravzelvik Fresh LLC,3674974036,Fresh produce,Kestria,Talverby,3743000,AN-06,2023-10-02,,active
+B64655,Dortam Ice JSC,9522267011,Frozen foods,Marrowby,Vikara,397000,AN-06,2025-12-29,2026-06-14,closed
+B64698,Monjor LLC,1842247327,Fresh produce,Ostrel,Sarmonico,202000,AN-05,2026-06-08,,active
+B64727,Hesmarpel Distribution LLC,4315476903,Grocery distribution,Quillon,Lumpelmont,138000,AN-01,2026-07-27,,active
+B64879,Trading House Alliance LLC,9407589691,Packaging,Norhaven,Pelvelmont,2035000,AN-02,2026-05-25,2026-06-14,closed
+B64978,Korsardun Moloko JSC,9344878451,Dairy,Volanta,Kestium,67000,AN-03,2026-08-31,,active
+B64984,FENRAVVOL AGRO JSC,7482788635,Fresh produce,Zelmira,Weswesby,114000,AN-02,2026-01-12,2026-08-02,closed
+B65064,Lumstenver Home LLC,3914257117,Household goods,Volanta,Kestium,897000,AN-03,2026-07-13,,active
+B65074,Tirviklin Meat LLC,3123848715,Meat and poultry,Ulvast,Verara,301000,AN-04,2021-06-11,2026-05-31,closed
+B65120,Resource LLC,5648626632,Packaging,Volanta,Zormonuna,425000,AN-03,2026-03-02,2026-08-23,closed
+B65163,Dunpelsol Drinks LLC,5535484369,Beverages,Fenmark,Hesmiruna,73000,AN-06,2026-05-25,,active
+B65179,Prime-Trade LLC,5124508926,Fresh produce,Fenmark,Hesmiruna,1071000,AN-06,2018-07-04,,active
+B65212,Ravtorard JSC,9933714112,Frozen foods,Halvern,Zorstad,251000,AN-03,2026-06-15,,active
+B65271,Zornortal Household LLC,2082585457,Household goods,Dornfeld,Sarbrenenz,8307000,AN-03,2026-05-11,,active
+B65313,Compass JSC,6495357483,Beverages,Eskerfield,Ardhalara,45000,AN-05,2026-02-16,2026-08-16,closed
+B65464,Energia-Group LLC,9745121463,Logistics,Marrowby,Brenico,1898000,AN-06,2025-12-08,,active
+B65501,Anttirsten LLC,1882083811,Grocery distribution,Peldora,Tirrenstad,1091000,AN-05,2017-08-06,,active
+B65560,Eskrenvik Opt LLC,5524968166,Grocery distribution,Marrowby,Vikara,131000,AN-06,2026-06-29,,active
+B65645,Korvolesk Agro LLC,9189812537,Fresh produce,Quillon,Rennorico,188000,AN-01,2026-06-01,2026-06-21,closed
+B65818,Esklumcor Poultry LLC,1104320864,Meat and poultry,Sarnova,Yartorenz,297000,AN-04,2025-04-07,,active
+B65829,Success LLC,6465552890,Fresh produce,Halvern,Torholm,917000,AN-03,2026-03-02,2026-05-10,closed
+B65869,Novlumtal Cargo LLC,9701966138,Logistics,Eskerfield,Ardhalara,2968000,AN-05,2026-01-12,2026-05-17,closed
+B65923,Halrenhal Aqua LLC,1134011053,Beverages,Volanta,Wesara,169000,AN-03,2026-08-10,,active
+B66000,Trading House Absolut LLC,3233882790,Frozen foods,Fenmark,Griholm,595000,AN-06,2026-07-13,,active
+B66136,Renquilost Carton LLC,,Packaging,Volanta,Kestium,267000,AN-03,2021-01-26,,active
+B66139,Voltirmir LLC,9194124150,Grocery distribution,Peldora,Tirrenstad,26458000,AN-05,2026-01-12,,active
+B66149,Premier-Opt LLC,1119734023,Dairy,Zelmira,Torulvwick,64000,AN-02,2026-04-13,2026-05-31,closed
+B66213,Pelsarnor Trans LLC,5845628922,Logistics,Brennholt,Ulvravby,338000,AN-03,2026-03-02,,active
+B66216,Torsoldun Sweets JSC,2296220784,Bakery and confectionery,Corvane,Hesstad,68000,AN-02,2026-02-23,2026-07-05,closed
+B66340,Eskviksten JSC,4480787484,Dairy,Ostrel,Yartammont,2191000,AN-05,2020-08-22,,active
+B66484,Tirfen Agro LLC,3295221429,Fresh produce,Eskerfield,Ardhalara,85000,AN-05,2026-07-06,,active
+B66495,Zelostdor Pack LLC,7282617726,Packaging,Norhaven,Pelvelmont,40000,AN-02,2025-08-18,2026-05-17,closed
+B66540,Corwesjor Moloko LLC,7535173251,Dairy,Norhaven,Antfenium,2291000,AN-02,2025-06-16,,active
+B66690,Talcor LLC,7925953742,Fresh produce,Ostrel,Yartammont,988000,AN-05,2026-06-15,2026-08-16,closed
+B66705,Optima JSC,5445774818,Logistics,Lumeria,Doruna,40000,AN-04,2026-07-06,2026-08-23,closed
+B66734,Atlas-Opt JSC,7105338515,Frozen foods,Corvane,Gribalenz,520000,AN-02,2021-07-01,,active
+B66869,Velkest Household JSC,8679559034,Household goods,Norhaven,Pelvelmont,817000,AN-02,2023-01-03,,active
+B66935,Vikard Opt LLC,4341295018,Grocery distribution,Tiresk,Monzorby,1451000,AN-06,2026-06-08,,active
+B66963,Stenzelost Khleb LLC,9025754843,Bakery and confectionery,Grishaw,Ardsarmont,40000,AN-05,2026-08-24,,active
+B66995,Stengrizel Opt LLC,8849142963,Grocery distribution,Grishaw,Ardsarmont,102000,AN-05,2026-04-20,2026-07-26,closed
+B67065,Tirsten Poultry JSC,2537072027,Meat and poultry,Ostrel,Norholm,560000,AN-05,2026-07-13,2026-08-23,closed
+B67068,Dorwesren Cargo LLC,5049599220,Logistics,Norhaven,Antfenium,1528000,AN-02,2026-08-24,,active
+B67147,Vector LLC,6587461786,Household goods,Tiresk,Norby,4547000,AN-06,2022-11-23,,active
+B67167,Brennovnor LLC,3366128377,Dairy,Eskerfield,Jorverara,923000,AN-05,2026-07-06,,active
+B67196,Ulvgri Fresh LLC,2756369748,Fresh produce,Ostrel,Yartammont,646000,AN-05,2025-02-10,,active
+B67224,Linnovbal Fresh JSC,5191676062,Fresh produce,Solmere,Nordorwick,285000,AN-01,2025-12-29,2026-05-17,closed
+B67255,Mirulvzel LLC,8200144557,Meat and poultry,Quillon,Lumpelmont,664000,AN-01,2025-03-24,,active
+B67271,Monmarhal LLC,5309712861,Dairy,Sarnova,Yartorenz,40000,AN-04,2026-05-11,2026-07-19,closed
+B67404,Norhalrav Cargo LLC,9895401165,Logistics,Corvane,Soluna,933000,AN-02,2021-06-18,,active
+B67442,Tirstenhal Home LLC,1596866237,Household goods,Eskerfield,Jorverara,245000,AN-05,2026-06-08,2026-08-16,closed
+B67518,Hesfen Ice JSC,9287560748,Frozen foods,Ostrel,Yartammont,62000,AN-05,2025-10-27,2026-05-17,closed
+B67598,Nordunsar Bakery LLC,9789952436,Bakery and confectionery,Tiresk,Ravholm,280000,AN-06,2026-08-17,,active
+B67604,Torstentam Aqua JSC,9685360663,Beverages,Solmere,Torulvara,226000,AN-01,2025-09-08,,active
+B67647,Ravmirdor Dairy LLC,3546346564,Dairy,Quillon,Rennorico,357000,AN-01,2025-12-08,,active
+B67726,Talostdun Milk LLC,3199082632,Dairy,Halvern,Torholm,3505000,AN-03,2018-05-14,,active
+B67745,Trading House Flagman LLC,3495613018,Frozen foods,Zelmira,Korwick,343000,AN-02,2026-06-22,2026-07-12,closed
+B67819,Impulse Sweets LLC,7459355091,Bakery and confectionery,Peldora,Tirrenstad,56000,AN-05,2026-04-27,2026-06-07,closed
+B67822,Voltalpra Bakery LLC,1323274881,Bakery and confectionery,Lumeria,Doruna,657000,AN-04,2026-05-18,2026-06-07,closed
+B67936,Vikjorbren Fresh LLC,1985982416,Fresh produce,Zelmira,Weswesby,684000,AN-02,2026-08-03,,active
+B68033,Tirprasten Meat JSC,9645254537,Meat and poultry,Corvane,Gribalenz,146000,AN-02,2026-02-09,2026-06-07,closed
+B68084,Meridian-Food LLC,6575824467,Dairy,Corvane,Gribalenz,900000,AN-02,2025-09-29,,active
+B68207,Dunmonlum Pack LLC,6187227324,Packaging,Ravik,Lumdunium,226000,AN-04,2026-07-13,,active
+B68219,Ulvsolren Poultry JSC,5497330534,Meat and poultry,Fenmark,Griholm,455000,AN-06,2026-06-15,2026-07-05,closed
+B68273,Zorhesfen Trans JSC,4777187891,Logistics,Corvane,Hesstad,102000,AN-02,2026-01-19,,active
+B68464,Norgriver Opt LLC,3817022566,Grocery distribution,Brennholt,Zorenz,74000,AN-03,2026-08-31,,active
+B68492,Ostdunnov Dairy LLC,4241077442,Dairy,Marrowby,Brenico,605000,AN-06,2026-07-27,,active
+B68514,Zorzeldor Drinks LLC,9103312349,Beverages,Dornfeld,Vervikuna,349000,AN-03,2024-12-16,,active
+B68516,Halzelmar LLC,9688369810,Household goods,Marrowby,Veltirstad,242000,AN-06,2026-01-26,,active
+B68549,Quilesksar Opt LLC,4117488459,Grocery distribution,Grishaw,Nortamby,2092000,AN-05,2026-06-08,,active
+B68598,Ostzelren Sweets LLC,8060324474,Bakery and confectionery,Sarnova,Renwick,1466000,AN-04,2026-05-18,,active
+B68606,STATUS LLC,9890395298,Grocery distribution,Ostrel,Sarmonico,477000,AN-05,2026-05-18,,active
+B68618,Mirmar LLC,9923587866,Beverages,Marrowby,Vikara,131000,AN-06,2026-02-23,2026-08-23,closed
+B68632,Quildorost Opt LLC,7421605690,Grocery distribution,Sarnova,Yartorenz,714000,AN-04,2026-06-22,,active
+B68719,Doryarkor Harvest LLC,,Fresh produce,Corvane,Gribalenz,443000,AN-02,2026-07-06,,active
+B68728,Lumardesk Trans LLC,5989093107,Logistics,Veskara,Wesmirara,143000,AN-01,2026-05-18,2026-06-07,closed
+B68815,Status Upak LLC,3984510301,Packaging,Sarnova,Renwick,571000,AN-04,2026-06-22,2026-07-26,closed
+B68853,Fortuna-Opt LLC,3085833337,Bakery and confectionery,Brennholt,Griquilium,219000,AN-03,2026-05-11,2026-05-31,closed
+B68900,Balnovpra Harvest LLC,2612714302,Fresh produce,Tiresk,Monzorby,70000,AN-06,2026-02-23,,active
+B68935,Quilyar LLC,3059553424,Grocery distribution,Corvane,Hesstad,131000,AN-02,2022-06-18,,active
+B69038,Velkestdor Trade LLC,4409716496,Grocery distribution,Solmere,Ulvvolmont,226000,AN-01,2026-04-13,2026-06-28,closed
+B69183,Zelvik Myaso JSC,6151355687,Meat and poultry,Volanta,Wesara,582000,AN-03,2025-01-13,,active
+B69259,Velpelhes LLC,1680143776,Meat and poultry,Brennholt,Griquilium,3938000,AN-03,2026-06-15,,active
+B69261,Trading House Bastion LLC,8349675844,Meat and poultry,Fenmark,Quilenz,40000,AN-06,2026-04-13,2026-08-23,closed
+B69291,Tirfenren Milk LLC,3685015367,Dairy,Ulvast,Verara,1019000,AN-04,2026-06-22,,active
+B69416,Vollinren Dairy LLC,7035841363,Dairy,Zelmira,Korwick,2378000,AN-02,2019-01-05,,active
+B69433,Halfengri Agro LLC,4932253519,Fresh produce,Dornfeld,Vervikuna,1482000,AN-03,2025-07-07,,active
+B69440,Sarlum Poultry LLC,1403506075,Meat and poultry,Peldora,Tirrenstad,829000,AN-05,2019-01-16,,active
+B69454,Fental Trans JSC,8581517610,Logistics,Peldora,Ulvkorenz,124000,AN-05,2019-11-15,,active
+B69537,Lumprabal Moloko LLC,2250903462,Dairy,Volanta,Zormonuna,5930000,AN-03,2023-08-29,2026-06-21,closed
+B69637,Mirlinkor Myaso LLC,7188434655,Meat and poultry,Volanta,Kestium,592000,AN-03,2026-07-06,,active
+B69702,Kortortor Dairy LLC,2853542731,Dairy,Ravik,Velquilenz,250000,AN-04,2026-05-04,2026-05-24,closed
+B69847,Triumph LLC,2083818772,Grocery distribution,Ulvast,Oststad,399000,AN-04,2025-06-30,,active
+B69888,Stenwesjor Moloko LLC,6431363840,Dairy,Quillon,Rennorico,973000,AN-01,2025-05-05,,active
+B69926,Renard Harvest LLC,6843195516,Fresh produce,Halvern,Torholm,60000,AN-03,2026-05-11,2026-06-28,closed
+B70010,Start-Plus LLC,6447638119,Grocery distribution,Kestria,Talverby,1158000,AN-06,2026-03-23,2026-06-07,closed
+B70023,Optima-Opt JSC,5124938448,Grocery distribution,Corvane,Gribalenz,269000,AN-02,2025-10-06,,active
+B70070,Brennorsar Carton LLC,6415815738,Packaging,Tiresk,Monzorby,7882000,AN-06,2026-07-06,,active
+B70147,Novlin Byt LLC,1992058048,Household goods,Brennholt,Zorenz,357000,AN-03,2025-08-18,2026-07-12,closed
+B70231,Progress-Trade LLC,1575451456,Grocery distribution,Quillon,Rennorico,1159000,AN-01,2018-08-01,,active
+B70242,Dornor LLC,4523304049,Logistics,Quillon,Rennorico,1287000,AN-01,2026-02-02,2026-06-14,closed
+B70268,Kestdunquil Trade JSC,8898078789,Grocery distribution,Volanta,Wesara,1312000,AN-03,2026-07-27,2026-08-16,closed
+B70335,Pelvikvol LLC,1430188655,Logistics,Quillon,Lumpelmont,406000,AN-01,2026-06-22,,active
+B70349,Leader-Plus LLC,3340973288,Packaging,Corvane,Hesstad,97000,AN-02,2026-06-08,,active
+B70415,Velbalzel Bakery LLC,5353535600,Bakery and confectionery,Marrowby,Veltirstad,667000,AN-06,2025-12-29,,active
+B70437,Zeldun JSC,5708992574,Bakery and confectionery,Corvane,Soluna,187000,AN-02,2026-08-17,,active
+B70451,Vikpra Aqua LLC,2955693558,Beverages,Ravik,Mirstad,1976000,AN-04,2026-03-09,,active
+B70472,Zelsol LLC,9033619042,Bakery and confectionery,Ostrel,Sarmonico,167000,AN-05,2025-11-17,,active
+B70476,Velkorver Distribution LLC,7933798026,Grocery distribution,Ulvast,Verara,4494000,AN-04,2026-07-20,,active
+B70614,Trading House Status JSC,7816107828,Grocery distribution,Dornfeld,Verium,292000,AN-03,2026-04-20,,active
+B70729,Dorfentam Distribution LLC,8715610196,Grocery distribution,Volanta,Kestium,820000,AN-03,2026-07-20,,active
+B70745,Halhalbren Poultry LLC,3915341291,Meat and poultry,Lumeria,Zorulvenz,253000,AN-04,2026-07-13,,active
+B70775,Perspectiva LLC,8838218286,Grocery distribution,Corvane,Gribalenz,63000,AN-02,2026-06-01,2026-06-28,closed
+B70889,Mondor Drinks LLC,5383680388,Beverages,Kestria,Quilium,109000,AN-06,2023-09-03,,active
+B70934,Tambal Fresh LLC,3714886210,Fresh produce,Brennholt,Ulvravby,664000,AN-03,2023-08-21,,active
+B70969,Zelard LLC,9008255199,Fresh produce,Halvern,Torholm,1002000,AN-03,2018-03-06,,active
+B70990,Weszel Myaso LLC,8903982952,Meat and poultry,Veskara,Ardsarholm,506000,AN-01,2018-06-18,,active
+B71032,Ardlumyar Milk JSC,5240831162,Dairy,Corvane,Gribalenz,260000,AN-02,2022-01-06,,active
+B71055,Ulvsolvol Myaso LLC,7789393526,Meat and poultry,Halvern,Torholm,254000,AN-03,2025-12-01,2026-05-17,closed
+B71058,Eskkormar Byt LLC,4444322944,Household goods,Quillon,Lumpelmont,4533000,AN-01,2025-07-21,,active
+B71122,Brensar Opt JSC,2983258656,Grocery distribution,Corvane,Soluna,528000,AN-02,2025-11-03,2026-05-17,closed
+B71199,Prastensar Moloko JSC,7514805297,Dairy,Tiresk,Norby,127000,AN-06,2026-08-03,,active
+B71228,Maryarulv Distribution LLC,1759842363,Grocery distribution,Ravik,Mirstad,331000,AN-04,2025-03-03,2026-05-10,closed
+B71230,Zellum LLC,4687404251,Frozen foods,Dornfeld,Verium,353000,AN-03,2022-09-11,,active
+B71312,Ardbren Moloko LLC,8040435788,Dairy,Ravik,Mirstad,133000,AN-04,2026-05-25,2026-07-19,closed
+B71431,Tortirrav Trade JSC,2315570092,Grocery distribution,Kestria,Linlinholm,397000,AN-06,2026-05-25,2026-07-19,closed
+B71434,Velulvvel LLC,1616856274,Packaging,Halvern,Zorstad,196000,AN-03,2026-08-17,,active
+B71494,Tirravbal Myaso LLC,5343363369,Meat and poultry,Dornfeld,Vervikuna,84000,AN-03,2026-07-20,2026-08-09,closed
+B71509,Quiltamlin JSC,1736621533,Beverages,Volanta,Kestium,18881000,AN-03,2019-06-29,,active
+B71522,Premier LLC,7543291034,Grocery distribution,Volanta,Wesara,484000,AN-03,2026-07-13,,active
+B71577,Corant Beverage LLC,2153372505,Beverages,Ulvast,Oststad,1016000,AN-04,2025-08-25,,active
+B71630,Osthesost Byt JSC,3254421167,Household goods,Sarnova,Mirtorenz,1445000,AN-04,2026-04-06,,active
+B71912,Ravvikhal Ice LLC,8691069609,Frozen foods,Lumeria,Doruna,379000,AN-04,2026-08-10,,active
+B71942,Mirulv Ice LLC,8598253021,Frozen foods,Quillon,Lumpelmont,215000,AN-01,2026-01-26,,active
+B72098,Partner LLC,4561834201,Household goods,Brennholt,Zorenz,4494000,AN-03,2026-05-18,2026-07-26,closed
+B72106,Vikvik Trade LLC,2737374953,Grocery distribution,Volanta,Zormonuna,179000,AN-03,2026-07-27,,active
+B72258,Ardtirvik JSC,1941543578,Dairy,Grishaw,Ardsarmont,166000,AN-05,2026-05-18,,active
+B72265,Mareskvel LLC,6569424044,Frozen foods,Tiresk,Norby,416000,AN-06,2026-04-13,,active
+B72285,Kestostard Meat LLC,2461046719,Meat and poultry,Volanta,Kestium,377000,AN-03,2026-08-10,,active
+B72325,Ravmonsol Logistic LLC,9621043869,Logistics,Ostrel,Norholm,1544000,AN-05,2026-02-16,,active
+B72337,Brenyarbren LLC,2747452245,Fresh produce,Volanta,Zormonuna,275000,AN-03,2026-07-27,,active
+B72423,Premier-Trade LLC,2435939518,Fresh produce,Corvane,Gribalenz,44000,AN-02,2026-07-27,,active
+B72468,Griardcor Meat LLC,8258591962,Meat and poultry,Eskerfield,Jorverara,150000,AN-05,2026-05-18,2026-06-14,closed
+B72535,Partner-Invest JSC,4475413736,Dairy,Quillon,Tammonuna,41000,AN-01,2026-08-17,,active
+B72589,Tamheskest Myaso JSC,4704757188,Meat and poultry,Volanta,Kestium,2032000,AN-03,2025-04-07,,active
+B72720,Capital-Plus LLC,3981382347,Household goods,Tiresk,Ravholm,549000,AN-06,2026-08-17,,active
+B72866,Verantren Milk LLC,4235691191,Dairy,Volanta,Wesara,132000,AN-03,2020-05-27,,active
+B72879,Monolit LLC,5722997727,Household goods,Brennholt,Griquilium,265000,AN-03,2026-08-24,,active
+B72880,Nornor JSC,8441882572,Beverages,Corvane,Gribalenz,151000,AN-02,2026-07-20,2026-08-16,closed
+B72902,Antmon Bakery JSC,2358399624,Bakery and confectionery,Halvern,Torholm,3165000,AN-03,2026-03-23,,active
+B72999,Garant-Trade LLC,1419642586,Grocery distribution,Ravik,Velquilenz,40000,AN-04,2026-08-17,,active
+B73017,Mirhestal Byt LLC,,Household goods,Kestria,Quilium,265000,AN-06,2026-02-09,2026-07-05,closed
+B73247,Prastenpra Agro LLC,3525793831,Fresh produce,Corvane,Gribalenz,2870000,AN-02,2026-07-13,2026-08-02,closed
+B73263,Monardhal Home LLC,1898277356,Household goods,Corvane,Gribalenz,238000,AN-02,2026-06-08,2026-06-28,closed
+B73299,Ostbalmon Carton LLC,7646415822,Packaging,Tiresk,Ravholm,190000,AN-06,2026-08-31,,active
+B73311,Soltorzor Poultry JSC,8701544892,Meat and poultry,Quillon,Rennorico,198000,AN-01,2026-04-06,,active
+B73392,Griardsol JSC,4268932127,Meat and poultry,Ardenmoor,Wesbrenara,110000,AN-03,2025-12-08,2026-07-26,closed
+B73434,Garant-Trade LLC,3136964612,Grocery distribution,Corvane,Soluna,499000,AN-02,2019-06-15,,active
+B73445,Renantmar Drinks LLC,6015061039,Beverages,Tiresk,Norby,1394000,AN-06,2026-07-06,,active
+B73462,Eskdun Dairy LLC,7318080781,Dairy,Dornfeld,Sarbrenenz,72000,AN-03,2024-12-30,2026-06-14,closed
+B73491,Baltalsten JSC,6669981209,Frozen foods,Corvane,Gribalenz,1181000,AN-02,2026-06-29,2026-07-19,closed
+B73669,Jorardhal Trans LLC,9761005852,Logistics,Kestria,Talverby,676000,AN-06,2025-09-22,,active
+B73671,Lumesk LLC,9623075983,Bakery and confectionery,Ulvast,Oststad,268000,AN-04,2026-06-22,,active
+B73695,Stenpelmar LLC,7685961841,Meat and poultry,Halvern,Kestwick,2138000,AN-03,2026-05-25,2026-07-12,closed
+B73716,Duntorvol Beverage JSC,9373218971,Beverages,Sarnova,Yartorenz,1054000,AN-04,2025-10-13,,active
+B73804,Haltalsten LLC,2401745612,Dairy,Corvane,Soluna,312000,AN-02,2026-08-10,,active
+B73814,Vector-Trade LLC,,Beverages,Dornfeld,Sarbrenenz,597000,AN-03,2020-01-06,,active
+B73822,Kristall-Invest LLC,8829673881,Dairy,Brennholt,Zorenz,931000,AN-03,2017-11-28,,active
+B73906,Torbal Trade LLC,5604629254,Grocery distribution,Norhaven,Maruna,5474000,AN-02,2025-03-24,,active
+B73969,Ravesk LLC,1990246890,Beverages,Eskerfield,Ardhalara,477000,AN-05,2026-06-29,,active
+B73985,Ulvulvhes Moloko LLC,7445603313,Dairy,Sarnova,Yartorenz,104000,AN-04,2026-06-29,,active
+B74083,Pramarard Harvest LLC,8970820457,Fresh produce,Ostrel,Yartammont,79000,AN-05,2026-05-25,2026-08-02,closed
+B74137,Griquilhes  Beverage LLC,7653955409,Beverages,Quillon,Lumpelmont,289000,AN-01,2026-06-08,,active
+B74229,Linmir Agro LLC,7381895410,Fresh produce,Marrowby,Brenico,1390000,AN-06,2026-01-12,2026-08-23,closed
+B74280,Zorrav Beverage JSC,6477173577,Beverages,Sarnova,Mirtorenz,2017000,AN-04,2020-12-31,,active
+B74363,Vikdor LLC,5994637685,Meat and poultry,Sarnova,Yartorenz,205000,AN-04,2026-06-08,2026-06-28,closed
+B74377,Kestver Aqua JSC,3482550778,Beverages,Grishaw,Nortamby,40000,AN-05,2026-07-27,,active
+B74446,Novhal Ice LLC,3541781934,Frozen foods,Fenmark,Hesmiruna,4159000,AN-06,2018-06-28,,active
+B74508,Linpelquil LLC,5288296518,Logistics,Corvane,Soluna,114000,AN-02,2026-07-27,,active
+B74532,Status LLC,9862116767,Logistics,Ravik,Velquilenz,152000,AN-04,2026-06-29,,active
+B74683,Triumph LLC,6357621065,Bakery and confectionery,Quillon,Rennorico,423000,AN-01,2024-12-30,2026-08-02,closed
+B74716,Fenlinpel Poultry LLC,9804776569,Meat and poultry,Ostrel,Norholm,1514000,AN-05,2026-08-10,,active
+B74762,Monprapra LLC,4611810629,Grocery distribution,Quillon,Tammonuna,1220000,AN-01,2020-07-05,,active
+B74868,Pelrenwes Myaso LLC,6294837386,Meat and poultry,Dornfeld,Verium,794000,AN-03,2025-08-04,2026-06-14,closed
+B74878,Antkoryar LLC,8930228868,Logistics,Marrowby,Brenico,303000,AN-06,2026-03-23,,active
+B74912,Solardren LLC,1069546355,Frozen foods,Dornfeld,Verium,250000,AN-03,2026-03-02,,active
+B74928,Zelyarost Poultry JSC,6445795997,Meat and poultry,Quillon,Tammonuna,828000,AN-01,2024-09-09,,active
+B75008,Zorveldun LLC,7620592659,Packaging,Volanta,Wesara,324000,AN-03,2025-07-21,2026-07-26,closed
+B75097,Fendor Trans LLC,9118098211,Logistics,Fenmark,Hesmiruna,717000,AN-06,2019-08-06,,active
+B75137,Meridian LLC,3042923520,Bakery and confectionery,Eskerfield,Prastad,289000,AN-05,2025-10-13,,active
+B75142,Ostvel LLC,6295681697,Meat and poultry,Ulvast,Oststad,428000,AN-04,2026-08-03,,active
+B75187,Korfen Harvest LLC,1540539001,Fresh produce,Volanta,Wesara,365000,AN-03,2026-05-25,,active
+B75229,Lotos-Group JSC,3732024230,Bakery and confectionery,Quillon,Tammonuna,214000,AN-01,2026-02-02,2026-06-21,closed
+B75285,Vector JSC,1116862390,Packaging,Ulvast,Verara,667000,AN-04,2025-12-01,2026-06-07,closed
+B75378,Ideal LLC,6830710728,Logistics,Quillon,Lumpelmont,1553000,AN-01,2026-04-20,2026-06-21,closed
+B75391,Pelrenvol Poultry LLC,1494662436,Meat and poultry,Halvern,Torholm,226000,AN-03,2026-02-09,,active
+B75408,Ravlinesk LLC,7349892022,Dairy,Sarnova,Mirtorenz,746000,AN-04,2025-11-24,2026-06-14,closed
+B75454,Tirgri LLC,6345837717,Meat and poultry,Tiresk,Monzorby,14570000,AN-06,2025-05-19,,active
+B75497,Anttalost Harvest JSC,3938519671,Fresh produce,Ostrel,Sarmonico,40000,AN-05,2026-06-01,,active
+B75500,Velprahal Agro LLC,3977441697,Fresh produce,Halvern,Zorstad,330000,AN-03,2026-05-25,2026-07-19,closed
+B75526,Solrenlin LLC,6429359165,Grocery distribution,Tiresk,Norby,881000,AN-06,2024-09-16,,active
+B75798,Ardsarvol Carton JSC,7898604921,Packaging,Volanta,Wesara,757000,AN-03,2026-04-27,,active
+B75813,Yarstenant Distribution LLC,7502594073,Grocery distribution,Brennholt,Ulvravby,271000,AN-03,2026-08-31,,active
+B75947,Grikesttir LLC,9035439370,Grocery distribution,Volanta,Zormonuna,470000,AN-03,2026-03-16,,active
+B75970,Flagman Poultry LLC,5515463646,Meat and poultry,Quillon,Tammonuna,247000,AN-01,2026-07-20,,active
+B76036,Stenzorvik LLC,9338032571,Household goods,Corvane,Gribalenz,1347000,AN-02,2026-03-23,,active
+B76132,Yarnovsten Home LLC,3120783455,Household goods,Quillon,Rennorico,602000,AN-01,2026-05-11,2026-07-12,closed
+B76139,Dorpra Moloko LLC,1704961972,Dairy,Lumeria,Fenmarium,148000,AN-04,2026-06-22,2026-07-12,closed
+B76155,Vikwesvol Khleb LLC,3410994795,Bakery and confectionery,Tiresk,Norby,611000,AN-06,2026-06-29,,active
+B76199,Balnor Frost JSC,2621328552,Frozen foods,Volanta,Wesara,321000,AN-03,2026-08-24,,active
+B76317,Soltalquil Myaso LLC,2171878517,Meat and poultry,Quillon,Tammonuna,53000,AN-01,2026-07-06,,active
+B76335,Stennor Moloko JSC,6283972645,Dairy,Sarnova,Mirtorenz,117000,AN-04,2026-06-08,,active
+B76338,Torbren Drinks LLC,5586735714,Beverages,Quillon,Lumpelmont,135000,AN-01,2018-07-18,,active
+B76379,Yarquilmar Agro LLC,9979574281,Fresh produce,Zelmira,Korwick,166000,AN-02,2026-07-13,2026-08-02,closed
+B76385,Start-Trade LLC,7695526656,Meat and poultry,Kestria,Talverby,563000,AN-06,2026-08-24,,active
+B76452,Magnat LLC,9210517320,Logistics,Peldora,Tirrenstad,952000,AN-05,2026-03-30,2026-08-09,closed
+B76468,Vernov Frost LLC,3736056729,Frozen foods,Marrowby,Vikara,239000,AN-06,2024-12-30,,active
+B76474,Eskhalfen LLC,7938934879,Grocery distribution,Corvane,Gribalenz,1926000,AN-02,2025-03-10,,active
+B76521,Dunyarlin Trans JSC,6826632882,Logistics,Halvern,Torholm,188000,AN-03,2026-08-03,,active
+B76698,Fenesk Trade JSC,1244141349,Grocery distribution,Quillon,Rennorico,7955000,AN-01,2025-11-17,,active
+B76708,Norjor LLC,1255128793,Bakery and confectionery,Zelmira,Torulvwick,2017000,AN-02,2018-09-01,,active
+B76718,Trading House Start LLC,9364627238,Fresh produce,Dornfeld,Vervikuna,869000,AN-03,2024-09-16,,active
+B76736,Heswesmir LLC,5325143236,Bakery and confectionery,Marrowby,Brenico,501000,AN-06,2026-06-29,2026-08-09,closed
+B76741,Torsoljor Trade LLC,3098711696,Grocery distribution,Ulvast,Talenz,812000,AN-04,2022-02-15,,active
+B76774,Tamhestal LLC,,Household goods,Quillon,Rennorico,1753000,AN-01,2026-03-09,,active
+B76902,Wessar JSC,7599444337,Frozen foods,Volanta,Zormonuna,707000,AN-03,2025-01-27,2026-05-31,closed
+B77159,Tirhalbren JSC,2768500546,Dairy,Norhaven,Pelvelmont,3578000,AN-02,2025-07-28,,active
+B77205,Novbal Home JSC,9869786282,Household goods,Ostrel,Yartammont,142000,AN-05,2025-10-13,,active
+B77235,Doryar Beverage LLC,7777323758,Beverages,Volanta,Zormonuna,680000,AN-03,2023-04-11,,active
+B77349,Anttormir Upak JSC,3679456573,Packaging,Grishaw,Ardfenby,54000,AN-05,2026-06-15,2026-07-12,closed
+B77461,Kesthesdun JSC,1542743821,Logistics,Volanta,Wesara,264000,AN-03,2026-05-04,2026-06-14,closed
+B77475,Vernor Trans JSC,8244452780,Logistics,Lumeria,Fenmarium,97000,AN-04,2026-07-27,,active
+B77512,Formula LLC,8388959652,Logistics,Veskara,Velstad,277000,AN-01,2025-11-03,2026-06-14,closed
+B77513,Verdun Trans JSC,2023739955,Logistics,Quillon,Rennorico,462000,AN-01,2018-04-17,,active
+B77541,Veltir Milk LLC,1803337254,Dairy,Grishaw,Ardsarmont,421000,AN-05,2026-02-23,2026-08-02,closed
+B77576,Monkor LLC,4706684095,Meat and poultry,Fenmark,Hesmiruna,5617000,AN-06,2024-01-02,,active
+B77620,Korlumkest JSC,4464552952,Packaging,Sarnova,Mirtorenz,4467000,AN-04,2025-12-22,,active
+B77656,Dorkestmir Harvest LLC,7647942762,Fresh produce,Quillon,Rennorico,40000,AN-01,2026-06-08,,active
+B77714,Cortalbal JSC,8094692902,Meat and poultry,Corvane,Gribalenz,30576000,AN-02,2020-12-25,,active
+B77788,Wesveldun Cargo LLC,3378646584,Logistics,Tiresk,Ravholm,66000,AN-06,2026-03-02,2026-05-24,closed
+B77846,Renheszor LLC,9773688642,Grocery distribution,Dornfeld,Vervikuna,634000,AN-03,2026-04-20,2026-07-05,closed
+B77870,Corprapra Distribution LLC,5651881781,Grocery distribution,Brennholt,Ulvravby,273000,AN-03,2026-06-15,2026-08-30,closed
+B77874,Stendor Moloko LLC,9549686146,Dairy,Ostrel,Sarmonico,427000,AN-05,2020-09-05,,active
+B77932,Wesnormon Milk LLC,4818393767,Dairy,Quillon,Tammonuna,58000,AN-01,2026-05-18,2026-06-28,closed
+B78114,Favorit LLC,3032164414,Meat and poultry,Corvane,Gribalenz,926000,AN-02,2020-02-03,,active
+B78162,Titan JSC,4891780892,Beverages,Ostrel,Yartammont,228000,AN-05,2026-04-20,2026-06-14,closed
+B78202,Corhalsol LLC,7644191824,Grocery distribution,Quillon,Tammonuna,641000,AN-01,2026-08-03,,active
+B78269,Novprasol Poultry LLC,7505874517,Meat and poultry,Zelmira,Weswesby,1714000,AN-02,2026-03-30,,active
+B78344,Marren Fresh LLC,1282485129,Fresh produce,Grishaw,Ardsarmont,1244000,AN-05,2026-04-20,2026-05-10,closed
+B78384,Halnortal LLC,3654833192,Grocery distribution,Corvane,Hesstad,287000,AN-02,2025-06-23,,active
+B78409,Velhalsten JSC,2385267979,Grocery distribution,Sarnova,Mirtorenz,151000,AN-04,2026-03-16,,active
+B78413,Praesk LLC,3533781868,Beverages,Quillon,Lumpelmont,1741000,AN-01,2017-07-27,,active
+B78431,Corlum Distribution LLC,8209351573,Grocery distribution,Ulvast,Talenz,596000,AN-04,2021-12-20,,active
+B78557,Monsar Household LLC,6618040860,Household goods,Dornfeld,Verium,133000,AN-03,2025-11-10,2026-06-07,closed
+B78560,Stenardvol JSC,2162528251,Beverages,Dornfeld,Sarbrenenz,342000,AN-03,2026-03-16,2026-07-12,closed
+B78562,Success LLC,1060474999,Grocery distribution,Kestria,Talverby,231000,AN-06,2026-06-08,2026-07-19,closed
+B78583,Wescor LLC,1643033667,Packaging,Ulvast,Verara,1310000,AN-04,2022-10-02,,active
+B78600,Lumyartir Opt LLC,6335042225,Grocery distribution,Sarnova,Mirtorenz,512000,AN-04,2026-05-11,2026-06-21,closed
+B78790,Dunbal LLC,4749886958,Fresh produce,Volanta,Zormonuna,253000,AN-03,2026-06-22,2026-08-02,closed
+B78813,Zellinyar Ice LLC,3767396391,Frozen foods,Corvane,Soluna,965000,AN-02,2022-04-02,,active
+B78878,Corzelpel LLC,8800961378,Grocery distribution,Marrowby,Brenico,273000,AN-06,2026-06-22,,active
+B78880,Pelprakor Trade LLC,9172995443,Grocery distribution,Lumeria,Zorulvenz,9635000,AN-04,2022-11-05,,active
+B78900,Wesbrenwes LLC,8939649897,Frozen foods,Sarnova,Mirtorenz,54000,AN-04,2026-04-13,2026-06-28,closed
+B79018,Jorpra JSC,9497473555,Grocery distribution,Quillon,Lumpelmont,166000,AN-01,2025-12-01,2026-07-26,closed
+B79030,Quilgristen Aqua LLC,1431424093,Beverages,Fenmark,Griholm,132000,AN-06,2026-08-17,,active
+B79071,Renvolver Harvest LLC,6373531301,Fresh produce,Eskerfield,Jorverara,453000,AN-05,2026-03-23,2026-05-24,closed
+B79287,Mirlin JSC,7960887375,Packaging,Volanta,Kestium,475000,AN-03,2026-04-06,2026-08-02,closed
+B79316,Corravmir Distribution LLC,8344740731,Grocery distribution,Sarnova,Renwick,235000,AN-04,2026-05-11,2026-06-28,closed
+B79331,Taldor Milk JSC,9853078697,Dairy,Volanta,Kestium,130000,AN-03,2025-08-11,2026-06-07,closed
+B79357,Ostlumzel Drinks LLC,7263499182,Beverages,Kestria,Linlinholm,93000,AN-06,2025-10-20,,active
+B79363,Dorsolsar LLC,7009812780,Dairy,Volanta,Kestium,2327000,AN-03,2026-07-06,,active
+B79561,Ostyarnov Carton LLC,5312135862,Packaging,Eskerfield,Jorverara,512000,AN-05,2026-08-17,,active
+B79588,Olymp-Agro JSC,9431689031,Dairy,Dornfeld,Sarbrenenz,313000,AN-03,2026-07-27,,active
+B79593,Zorant Khleb LLC,5383905644,Bakery and confectionery,Quillon,Rennorico,365000,AN-01,2026-07-13,,active
+B79695,Dunfental Pack LLC,4317611834,Packaging,Sarnova,Yartorenz,206000,AN-04,2026-06-22,,active
+B79735,Element-Cargo LLC,4597694401,Logistics,Quillon,Lumpelmont,1465000,AN-01,2026-06-01,2026-08-16,closed
+B79951,Peljorzel Ice LLC,1224881099,Frozen foods,Ulvast,Talenz,41000,AN-04,2026-08-10,,active
+B80044,Ardsol Opt LLC,1529770591,Grocery distribution,Peldora,Novbalico,1763000,AN-05,2026-03-02,2026-06-21,closed
+B80126,Noryar Trade LLC,2430105669,Grocery distribution,Fenmark,Quilenz,1689000,AN-06,2019-11-11,,active
+B80149,Zoryarmar Logistic JSC,2864139991,Logistics,Peldora,Tirrenstad,148000,AN-05,2026-05-25,2026-08-30,closed
+B80190,Phoenix-Trade LLC,7776972777,Dairy,Zelmira,Weswesby,3788000,AN-02,2023-04-25,,active
+B80192,Eskhaltir Fresh LLC,3475183100,Fresh produce,Corvane,Hesstad,254000,AN-02,2017-10-10,,active
+B80267,Novzelhes JSC,9322380884,Logistics,Eskerfield,Ardhalara,248000,AN-05,2026-06-29,2026-07-19,closed
+B80399,Fenren LLC,7809704576,Dairy,Corvane,Gribalenz,1843000,AN-02,2026-08-24,,active
+B80415,Sphere JSC,2228374811,Packaging,Halvern,Zorstad,2317000,AN-03,2026-01-12,,active
+B80432,Dorsarnor Agro LLC,1295862480,Fresh produce,Corvane,Gribalenz,720000,AN-02,2025-01-27,,active
+B80494,Fortuna Pack LLC,5267091169,Packaging,Marrowby,Veltirstad,590000,AN-06,2026-08-31,,active
+B80553,Brenvolulv JSC,4962399891,Bakery and confectionery,Sarnova,Mirtorenz,108000,AN-04,2026-07-06,,active
+B80560,Talcorlum Fresh LLC,7746561532,Fresh produce,Quillon,Tammonuna,314000,AN-01,2026-03-16,,active
+B80583,Dornovsol Aqua LLC,5995055764,Beverages,Ravik,Velquilenz,4488000,AN-04,2023-12-08,,active
+B80655,Marnor LLC,6228470866,Meat and poultry,Sarnova,Mirtorenz,570000,AN-04,2025-05-12,2026-07-05,closed
+B80689,Monolit JSC,1082619326,Fresh produce,Corvane,Hesstad,40000,AN-02,2026-08-24,,active
+B80744,Pramar Moloko LLC,5228417514,Dairy,Ostrel,Sarmonico,232000,AN-05,2026-03-09,2026-07-12,closed
+B80822,Ostpeltir Opt JSC,7729156033,Grocery distribution,Marrowby,Vikara,460000,AN-06,2026-08-31,,active
+B80984,Forward LLC,9405309875,Packaging,Kestria,Linlinholm,408000,AN-06,2025-12-29,,active
+B81005,Zorfen Logistic LLC,1648231699,Logistics,Ulvast,Talenz,338000,AN-04,2025-03-10,,active
+B81027,Prafenver Meat JSC,6831192100,Meat and poultry,Corvane,Soluna,95000,AN-02,2026-04-27,,active
+B81133,Yardun Moloko LLC,1172040442,Dairy,Sarnova,Renwick,84000,AN-04,2026-06-08,2026-08-16,closed
+B81134,Vernovkest Fresh JSC,7681175067,Fresh produce,Solmere,Torulvara,1049000,AN-01,2026-04-13,2026-05-24,closed
+B81145,Yarquilrav LLC,6245121442,Dairy,Ostrel,Norholm,99000,AN-05,2020-08-15,,active
+B81147,Mardorbren LLC,8275443065,Bakery and confectionery,Ulvast,Talenz,227000,AN-04,2026-07-13,,active
+B81148,Quilardsar Khleb LLC,1366109455,Bakery and confectionery,Ostrel,Yartammont,1367000,AN-05,2026-02-09,2026-07-05,closed
+B81153,Start-Plus LLC,4660529854,Bakery and confectionery,Grishaw,Ardfenby,115000,AN-05,2026-03-09,,active
+B81185,Brenost Ice LLC,2938969087,Frozen foods,Dornfeld,Sarbrenenz,67000,AN-03,2018-01-27,,active
+B81337,Joryarpra Trans JSC,4346210490,Logistics,Ardenmoor,Quilara,3682000,AN-03,2019-05-13,,active
+B81421,Tamdunzel LLC,2559969523,Bakery and confectionery,Brennholt,Ulvravby,351000,AN-03,2026-07-27,,active
+B81437,Hessolulv Trade LLC,7641041907,Grocery distribution,Veskara,Wesmirara,146000,AN-01,2020-08-11,,active
+B81608,Quilkestbal Khleb LLC,2230380172,Bakery and confectionery,Halvern,Kestwick,1795000,AN-03,2018-11-14,,active
+B81638,Ardversar Poultry JSC,8899228061,Meat and poultry,Kestria,Linlinholm,309000,AN-06,2026-05-18,2026-06-07,closed
+B81750,Esklumtor Fresh LLC,5337673776,Fresh produce,Sarnova,Renwick,405000,AN-04,2026-05-11,,active
+B81803,Torvellin Fresh LLC,7359667294,Fresh produce,Quillon,Rennorico,40000,AN-01,2026-01-19,2026-07-26,closed
+B81991,Torquil LLC,4424221534,Fresh produce,Peldora,Ulvkorenz,560000,AN-05,2026-04-20,,active
+B82019,Wesquilhal Trade JSC,8697996937,Grocery distribution,Volanta,Wesara,1008000,AN-03,2026-03-23,,active
+B82102,Garmonia Dairy LLC,9751027467,Dairy,Veskara,Velstad,381000,AN-01,2026-01-26,,active
+B82204,Aurora-Group LLC,5753972490,Bakery and confectionery,Zelmira,Weswesby,153000,AN-02,2021-02-08,,active
+B82272,Resource JSC,8306818935,Packaging,Sarnova,Mirtorenz,40000,AN-04,2026-06-15,,active
+B82408,Dortorzel Aqua LLC,7945398163,Beverages,Halvern,Torholm,1654000,AN-03,2025-06-16,,active
+B82436,Centr LLC,5291276337,Grocery distribution,Corvane,Soluna,308000,AN-02,2026-08-24,,active
+B82515,Gristen Pack JSC,2882139978,Packaging,Corvane,Gribalenz,161000,AN-02,2026-05-11,2026-08-09,closed
+B82583,Zelvel JSC,5495266600,Household goods,Ostrel,Sarmonico,2672000,AN-05,2023-02-08,,active
+B82709,Vector LLC,1982840283,Fresh produce,Solmere,Nordorwick,269000,AN-01,2026-05-11,2026-06-21,closed
+B82952,Quilsar Distribution LLC,3106847489,Grocery distribution,Volanta,Kestium,249000,AN-03,2025-05-26,,active
+B82991,Compass-Agro LLC,7120337867,Fresh produce,Peldora,Tirrenstad,91000,AN-05,2026-02-02,2026-06-28,closed
+B83084,Lumverkor Sweets JSC,7374516227,Bakery and confectionery,Halvern,Kestwick,64000,AN-03,2026-07-27,,active
+B83160,Pragrimon Poultry JSC,8990633548,Meat and poultry,Ostrel,Sarmonico,154000,AN-05,2025-07-07,2026-08-30,closed
+B83254,Antnovsten Frozen JSC,5434586938,Frozen foods,Fenmark,Hesmiruna,862000,AN-06,2024-09-02,,active
+B83281,Ardvol JSC,5206818888,Beverages,Grishaw,Ardsarmont,239000,AN-05,2026-06-29,,active
+B83674,Fenzel Opt JSC,8417401744,Grocery distribution,Quillon,Lumpelmont,310000,AN-01,2024-09-16,,active
+B83760,Soldunpel JSC,1615703376,Grocery distribution,Dornfeld,Vervikuna,854000,AN-03,2026-05-04,,active
+B83776,Trading House Optima LLC,8737224383,Household goods,Quillon,Lumpelmont,358000,AN-01,2026-03-30,2026-07-05,closed
+B83890,Dunverfen Meat LLC,9512364508,Meat and poultry,Marrowby,Veltirstad,336000,AN-06,2024-12-09,,active
+B84197,Titan Meat LLC,5629500638,Meat and poultry,Kestria,Quilium,192000,AN-06,2025-12-08,2026-08-30,closed
+B84203,Solbalard Harvest LLC,5771648634,Fresh produce,Volanta,Wesara,1650000,AN-03,2023-11-08,,active
+B84247,Vikgrimon Logistic LLC,6014990145,Logistics,Peldora,Novbalico,380000,AN-05,2026-05-25,2026-08-16,closed
+B84336,Quilhalyar JSC,4167699952,Bakery and confectionery,Sarnova,Renwick,47000,AN-04,2026-07-06,2026-07-26,closed
+B84382,Lumtalnov Distribution LLC,9522733177,Grocery distribution,Tiresk,Monzorby,207000,AN-06,2019-02-18,,active
+B84385,Tirravmar Milk LLC,8297478858,Dairy,Dornfeld,Sarbrenenz,9849000,AN-03,2019-05-20,2026-08-24,workout
+B84397,Cordor Bakery LLC,2929354088,Bakery and confectionery,Ulvast,Oststad,244000,AN-04,2026-04-20,2026-07-19,closed
+B84465,Tornor Distribution JSC,6047184338,Grocery distribution,Quillon,Lumpelmont,1672000,AN-01,2023-06-26,,active
+B84477,Ostostren Myaso LLC,8011887718,Meat and poultry,Sarnova,Renwick,161000,AN-04,2026-02-02,,active
+B84499,Jorcortam JSC,9620829602,Frozen foods,Ravik,Lumdunium,297000,AN-04,2026-04-13,2026-06-28,closed
+B84618,Baltornov Opt LLC,9320259162,Grocery distribution,Kestria,Talverby,232000,AN-06,2026-02-23,2026-05-24,closed
+B84711,Express Opt LLC,3548167146,Grocery distribution,Corvane,Hesstad,1071000,AN-02,2026-08-17,,active
+B84715,Tamzeldor Sweets LLC,4349859610,Bakery and confectionery,Corvane,Soluna,705000,AN-02,2026-07-20,,active
+B84776,Titan-Plus JSC,6778107801,Packaging,Eskerfield,Ardhalara,330000,AN-05,2026-01-12,,active
+B84937,Dunsarnov Trade LLC,8752018270,Grocery distribution,Quillon,Rennorico,424000,AN-01,2026-04-20,2026-06-14,closed
+B85326,Dorsolgri Myaso JSC,8775102150,Meat and poultry,Marrowby,Vikara,71000,AN-06,2026-03-09,,active
+B85328,Zortaltir LLC,6807073650,Dairy,Lumeria,Fenmarium,1123000,AN-04,2017-11-20,,active
+B85352,Renravlin Opt LLC,4392938141,Grocery distribution,Ostrel,Norholm,160000,AN-05,2026-04-20,2026-05-17,closed
+B85412,Talgri Beverage JSC,5377177037,Beverages,Volanta,Zormonuna,392000,AN-03,2026-03-09,2026-05-17,closed
+B85445,Titan LLC,2936676436,Frozen foods,Ardenmoor,Eskkestara,,AN-03,2026-08-10,2026-08-30,closed
+B85653,Nortaltor Opt LLC,9592842514,Grocery distribution,Volanta,Zormonuna,546000,AN-03,2025-10-20,,active
+B85699,Korlumsten Household LLC,1387628932,Household goods,Quillon,Lumpelmont,1084000,AN-01,2022-02-22,,active
+B85758,Brennovdun Byt LLC,8662058360,Household goods,Kestria,Talverby,6007000,AN-06,2026-01-26,,active
+B85785,Quildunsten Harvest LLC,2676736967,Fresh produce,Lumeria,Fenmarium,343000,AN-04,2025-10-06,2026-05-24,closed
+B85834,Balmonlin Trans JSC,7750600270,Logistics,Veskara,Velstad,9382000,AN-01,2026-02-02,,active
+B85920,Corzor Pack JSC,6209082303,Packaging,Solmere,Torulvara,1065000,AN-01,2023-09-15,2026-08-16,closed
+B86035,Tirbren JSC,3131627895,Meat and poultry,Tiresk,Ravholm,580000,AN-06,2024-09-02,,active
+B86053,Wesmirlin JSC,9711533655,Household goods,Lumeria,Zorulvenz,1139000,AN-04,2026-01-05,2026-07-26,closed
+B86098,Dunlumyar Myaso LLC,3675335098,Meat and poultry,Sarnova,Renwick,315000,AN-04,2026-04-13,2026-06-21,closed
+B86100,Fenkorsar Logistic LLC,1100411995,Logistics,Volanta,Kestium,281000,AN-03,2025-07-07,,active
+B86232,Yarsolbren Moloko LLC,8834981489,Dairy,Solmere,Torulvara,628000,AN-01,2026-03-30,,active
+B86358,Stencorbren LLC,7011150778,Grocery distribution,Volanta,Kestium,148000,AN-03,2026-06-22,2026-08-09,closed
+B86365,Tamvikver Poultry LLC,7377662456,Meat and poultry,Ostrel,Sarmonico,599000,AN-05,2025-08-25,,active
+B86412,Zelstendor LLC,4524605707,Dairy,Norhaven,Maruna,85000,AN-02,2025-10-27,2026-05-17,closed
+B86494,Grinovren Household LLC,1809975384,Household goods,Sarnova,Renwick,434000,AN-04,2026-07-13,,active
+B86669,Viklumgri Opt LLC,,Grocery distribution,Sarnova,Yartorenz,893000,AN-04,2025-04-28,2026-07-19,closed
+B86696,Triumph-Group LLC,7960158161,Meat and poultry,Lumeria,Fenmarium,2770000,AN-04,2026-08-17,,active
+B86710,Halfen Bakery JSC,2845236813,Bakery and confectionery,Kestria,Linlinholm,536000,AN-06,2025-06-30,,active
+B86724,Halbrentor LLC,6622039238,Grocery distribution,Sarnova,Mirtorenz,73000,AN-04,2026-08-24,,active
+B86763,Novwestir JSC,8137750828,Logistics,Lumeria,Fenmarium,256000,AN-04,2026-05-04,2026-07-19,closed
+B86799,Volardnor Myaso LLC,7210064513,Meat and poultry,Marrowby,Vikara,7610000,AN-06,2025-01-27,,active
+B86890,Vikeskzel Byt JSC,9455754055,Household goods,Ulvast,Verara,3027000,AN-04,2026-05-25,2026-08-02,closed
+B86902,Cornorlin Pack LLC,9700349138,Packaging,Dornfeld,Sarbrenenz,40000,AN-03,2026-03-09,2026-07-26,closed
+B86933,Ravzorvik LLC,5922634860,Meat and poultry,Kestria,Linlinholm,461000,AN-06,2026-07-13,2026-08-09,closed
+B86978,Soltal Poultry LLC,1128847102,Meat and poultry,Quillon,Lumpelmont,262000,AN-01,2026-08-10,,active
+B87010,Halesk Khleb JSC,1878510611,Bakery and confectionery,Marrowby,Brenico,52000,AN-06,2025-02-10,,active
+B87081,Tamstenren Logistic LLC,7070113485,Logistics,Peldora,Tirrenstad,418000,AN-05,2025-05-12,,active
+B87090,Linmarulv Trans JSC,5271643283,Logistics,Solmere,Ulvvolmont,82000,AN-01,2025-11-24,2026-07-05,closed
+B87100,Grifenmar Aqua LLC,1822329755,Beverages,Volanta,Wesara,1766000,AN-03,2026-08-24,,active
+B87342,Fentornov LLC,7440432987,Meat and poultry,Volanta,Zormonuna,110000,AN-03,2026-04-20,2026-08-02,closed
+B87536,Ulvdor LLC,7869592326,Grocery distribution,Quillon,Rennorico,273000,AN-01,2026-06-22,,active
+B87538,Ulvren LLC,9219435649,Household goods,Corvane,Hesstad,264000,AN-02,2026-08-24,,active
+B87593,Gricorbal Opt LLC,1251630966,Grocery distribution,Ulvast,Talenz,1058000,AN-04,2026-03-02,2026-07-26,closed
+B87631,Quilkorost Poultry LLC,9304536375,Meat and poultry,Norhaven,Maruna,213000,AN-02,2026-07-06,,active
+B87664,Yarsar LLC,9501950774,Packaging,Zelmira,Weswesby,55000,AN-02,2026-05-04,,active
+B87740,Stentir Moloko LLC,8806535330,Dairy,Norhaven,Maruna,2467000,AN-02,2017-11-28,,active
+B87748,Tamnov Dairy LLC,2209454021,Dairy,Ulvast,Oststad,886000,AN-04,2026-06-15,2026-08-02,closed
+B87788,Tallumbren Myaso JSC,5216553353,Meat and poultry,Quillon,Tammonuna,222000,AN-01,2026-06-01,,active
+B87792,Volbaltor Milk LLC,5603948083,Dairy,Peldora,Ulvkorenz,735000,AN-05,2020-05-17,,active
+B87813,Solvelquil Aqua LLC,3934817443,Beverages,Sarnova,Renwick,1480000,AN-04,2019-11-12,,active
+B87814,Grirenfen Frozen JSC,7389333328,Frozen foods,Ostrel,Yartammont,1372000,AN-05,2025-12-22,2026-06-28,closed
+B87995,Trading House Harvest LLC,6940102402,Dairy,Eskerfield,Jorverara,1386000,AN-05,2025-12-29,,active
+B88017,Express-Food LLC,6818291799,Beverages,Quillon,Lumpelmont,230000,AN-01,2026-06-29,,active
+B88040,Standard-Logistic LLC,4030825500,Logistics,Volanta,Kestium,89000,AN-03,2026-07-06,,active
+B88097,Monrav LLC,4526575543,Meat and poultry,Quillon,Lumpelmont,854000,AN-01,2026-06-22,2026-08-09,closed
+B88124,Solrenren Dairy LLC,1610447215,Dairy,Eskerfield,Prastad,1065000,AN-05,2017-07-22,,active
+B88151,Volprasar LLC,1442625423,Fresh produce,Veskara,Ardsarholm,467000,AN-01,2026-07-06,2026-07-26,closed
+B88253,Halzortir LLC,2374166084,Grocery distribution,Fenmark,Griholm,173000,AN-06,2026-01-19,2026-05-10,closed
+B88415,Esksollin LLC,4722122523,Dairy,Norhaven,Antfenium,622000,AN-02,2026-04-20,2026-06-14,closed
+B88530,Prazelnov LLC,3636253838,Logistics,Marrowby,Vikara,1401000,AN-06,2017-09-18,,active
+B88538,Lumveldun Fresh LLC,2330236116,Fresh produce,Corvane,Soluna,434000,AN-02,2026-05-11,,active
+B88637,Ulvbrensol Trade LLC,9901499615,Grocery distribution,Tiresk,Monzorby,199000,AN-06,2025-11-03,2026-05-17,closed
+B88702,Balhesmir LLC,6693980554,Dairy,Peldora,Ulvkorenz,1128000,AN-05,2026-08-24,,active
+B88715,Corulvzor Moloko LLC,7477216124,Dairy,Sarnova,Yartorenz,186000,AN-04,2025-08-11,2026-05-31,closed
+B88837,Solhaltor Khleb JSC,2154945524,Bakery and confectionery,Ravik,Velquilenz,1672000,AN-04,2019-08-17,,active
+B88884,Zeltor Meat LLC,3538034939,Meat and poultry,Norhaven,Antfenium,286000,AN-02,2026-08-24,,active
+B88914,Sokol-Agro LLC,1399083684,Dairy,Kestria,Quilium,318000,AN-06,2026-04-13,2026-05-31,closed
+B89252,Novtor Home LLC,9711799035,Household goods,Grishaw,Nortamby,116000,AN-05,2026-07-20,,active
+B89297,Korver Ice LLC,4393323539,Frozen foods,Kestria,Linlinholm,11879000,AN-06,2021-12-16,,active
+B89322,Zelnorvel LLC,9000923344,Frozen foods,Corvane,Gribalenz,231000,AN-02,2026-03-16,2026-06-28,closed
+B89341,Ardlinrav Fresh LLC,8924845245,Fresh produce,Veskara,Ardsarholm,3352000,AN-01,2025-09-29,2026-05-24,closed
+B89345,Weslumyar Opt LLC,6718061716,Grocery distribution,Sarnova,Yartorenz,9872000,AN-04,2023-07-08,,active
+B89370,Jormir Beverage JSC,2713699505,Beverages,Lumeria,Doruna,1176000,AN-04,2026-06-29,,active
+B89468,Fenduntal Beverage LLC,7452245414,Beverages,Sarnova,Yartorenz,440000,AN-04,2026-07-13,,active
+B89521,Korbalpra Trans LLC,1466102829,Logistics,Zelmira,Weswesby,98000,AN-02,2026-07-13,,active
+B89580,Yarcorkest LLC,5573203924,Meat and poultry,Tiresk,Norby,523000,AN-06,2026-06-01,2026-08-30,closed
+B89728,Trading House Continent LLC,7290090898,Frozen foods,Dornfeld,Sarbrenenz,857000,AN-03,2026-04-27,,active
+B89758,Pelfen Pack LLC,4496526965,Packaging,Brennholt,Griquilium,402000,AN-03,2025-11-10,,active
+B89776,Norkormon Poultry LLC,2698486793,Meat and poultry,Ulvast,Verara,384000,AN-04,2026-07-27,,active
+B89874,Halvikpel Frozen JSC,7077945189,Frozen foods,Kestria,Quilium,2191000,AN-06,2026-04-20,2026-06-21,closed
+B89958,Novantvel Carton LLC,4330870757,Packaging,Sarnova,Yartorenz,141000,AN-04,2026-04-20,,active
+B89998,Monlinmir Upak LLC,1833323853,Packaging,Lumeria,Fenmarium,1752000,AN-04,2024-01-20,,active
+B90027,Vikcor Moloko LLC,9225805525,Dairy,Quillon,Lumpelmont,1016000,AN-01,2018-08-13,,active
+B90079,Lumnorhes Myaso JSC,8460678064,Meat and poultry,Sarnova,Yartorenz,441000,AN-04,2026-08-10,2026-08-30,closed
+B90129,Optima-Market JSC,1047368979,Grocery distribution,Zelmira,Weswesby,40000,AN-02,2026-02-09,2026-05-17,closed
+B90184,Ulvkor Poultry LLC,4273090286,Meat and poultry,Solmere,Torulvara,1989000,AN-01,2025-12-15,2026-06-21,closed
+B90194,Pragriren LLC,4135318133,Dairy,Fenmark,Griholm,463000,AN-06,2025-12-15,2026-05-10,closed
+B90303,Dunmon Bakery LLC,7670744388,Bakery and confectionery,Tiresk,Norby,864000,AN-06,2020-12-27,,active
+B90369,Ravtirpel LLC,6710616926,Bakery and confectionery,Brennholt,Griquilium,688000,AN-03,2021-04-14,,active
+B90386,Novpranov LLC,8886150842,Beverages,Eskerfield,Prastad,189000,AN-05,2026-07-20,,active
+B90394,Kontur-Invest LLC,5332376947,Beverages,Zelmira,Torulvwick,390000,AN-02,2026-05-11,2026-06-21,closed
+B90429,Zelzorpra Bakery LLC,7008503318,Bakery and confectionery,Corvane,Gribalenz,50000,AN-02,2026-04-27,2026-07-12,closed
+B90453,Solnor Poultry LLC,5966440679,Meat and poultry,Fenmark,Griholm,786000,AN-06,2022-10-07,,active
+B90487,Veryarver LLC,3939541304,Bakery and confectionery,Volanta,Zormonuna,868000,AN-03,2026-08-10,,active
+B90501,Monolit-Market LLC,4446563334,Fresh produce,Ulvast,Oststad,1056000,AN-04,2026-05-04,2026-08-30,closed
+B90565,Weskorard Agro JSC,7332710947,Fresh produce,Corvane,Soluna,1342000,AN-02,2026-08-24,,active
+B90770,Stenantvel Trade JSC,4373931991,Grocery distribution,Volanta,Kestium,622000,AN-03,2026-03-09,,active
+B90819,Anttalpel LLC,5966457863,Fresh produce,Quillon,Lumpelmont,3351000,AN-01,2026-08-24,,active
+B90826,Hesost Carton LLC,9529692174,Packaging,Lumeria,Doruna,762000,AN-04,2026-03-02,,active
+B90841,Sarbrensten Agro LLC,7256943877,Fresh produce,Quillon,Lumpelmont,679000,AN-01,2025-03-03,,active
+B90973,Status-Logistic LLC,5282405044,Logistics,Eskerfield,Jorverara,383000,AN-05,2018-08-25,,active
+B91002,Tirvertir Trans LLC,3297994006,Logistics,Norhaven,Pelvelmont,353000,AN-02,2026-07-13,,active
+B91014,Renkestlin LLC,2769848252,Fresh produce,Corvane,Soluna,432000,AN-02,2026-04-20,,active
+B91089,Ulvkesttir Drinks JSC,,Beverages,Peldora,Novbalico,1628000,AN-05,2026-08-24,,active
+B91105,Dundorard Cargo LLC,5028902604,Logistics,Norhaven,Antfenium,50000,AN-02,2021-02-22,,active
+B91177,Element-Food LLC,3190734904,Frozen foods,Quillon,Tammonuna,140000,AN-01,2025-08-04,2026-05-17,closed
+B91295,Avangard-Market LLC,6424475985,Bakery and confectionery,Ostrel,Norholm,,AN-05,2026-08-03,,active
+B91313,Cortal Moloko LLC,7290912121,Dairy,Corvane,Soluna,1166000,AN-02,2026-01-26,2026-08-09,closed
+B91399,Fenbalpel Trade JSC,4374786525,Grocery distribution,Fenmark,Quilenz,363000,AN-06,2026-08-03,,active
+B91530,Corravtam Trade JSC,8843097409,Grocery distribution,Volanta,Kestium,813000,AN-03,2026-02-09,2026-05-10,closed
+B91566,Duntamlum Khleb JSC,3418112159,Bakery and confectionery,Corvane,Hesstad,50000,AN-02,2025-08-25,2026-06-21,closed
+B91586,Veryar Dairy JSC,1134530516,Dairy,Veskara,Wesmirara,1747000,AN-01,2025-03-24,,active
+B91595,Mirmir Poultry JSC,3113952967,Meat and poultry,Corvane,Soluna,635000,AN-02,2026-03-09,2026-07-05,closed
+B91640,Linhalmar Cargo LLC,1524801524,Logistics,Marrowby,Vikara,277000,AN-06,2026-08-10,,active
+B91731,Tirtortam Harvest LLC,8854564999,Fresh produce,Eskerfield,Jorverara,503000,AN-05,2026-03-09,2026-06-21,closed
+B91753,Stenyarkor Pack LLC,4424296271,Packaging,Eskerfield,Prastad,135000,AN-05,2025-12-15,2026-06-07,closed
+B91763,Eskfengri Opt JSC,1535681979,Grocery distribution,Halvern,Torholm,1931000,AN-03,2025-07-07,,active
+B91780,Yartir Pack LLC,3647540241,Packaging,Volanta,Kestium,212000,AN-03,2026-07-13,2026-08-02,closed
+B91838,Volsol LLC,3594516712,Packaging,Norhaven,Maruna,119000,AN-02,2026-07-06,2026-07-26,closed
+B91891,Progress-Market LLC,5113649943,Fresh produce,Eskerfield,Prastad,3700000,AN-05,2022-05-05,,active
+B91910,Vector-Invest JSC,3546525302,Dairy,Halvern,Kestwick,226000,AN-03,2026-06-08,2026-06-28,closed
+B91938,Ardtor Frozen LLC,5752504804,Frozen foods,Ulvast,Talenz,2488000,AN-04,2026-08-24,,active
+B91959,Yarardkor Pack LLC,2355645478,Packaging,Quillon,Tammonuna,10451000,AN-01,2021-01-21,,active
+B92008,Lumsol Trans LLC,6821344333,Logistics,Tiresk,Ravholm,205000,AN-06,2026-03-30,2026-06-07,closed
+B92258,Ballinsar Fresh LLC,2938374906,Fresh produce,Quillon,Rennorico,170000,AN-01,2025-02-10,,active
+B92341,Volhesyar LLC,4724272288,Household goods,Corvane,Soluna,44000,AN-02,2026-02-23,,active
+B92375,Jorkestlum JSC,8760651503,Bakery and confectionery,Corvane,Gribalenz,3687000,AN-02,2021-11-07,,active
+B92417,Perspectiva LLC,4962909453,Grocery distribution,Solmere,Ulvvolmont,94000,AN-01,2026-08-24,,active
+B92493,Veljorlin Beverage LLC,1279958881,Beverages,Norhaven,Maruna,1417000,AN-02,2024-12-23,,active
+B92687,Eskrav Pack JSC,4659860357,Packaging,Eskerfield,Prastad,1795000,AN-05,2022-10-22,,active
+B92709,Osteskost Opt LLC,2679401644,Grocery distribution,Corvane,Gribalenz,547000,AN-02,2026-07-20,2026-08-09,closed
+B92744,Region-Trade LLC,6763750238,Grocery distribution,Norhaven,Maruna,1481000,AN-02,2026-06-22,,active
+B92776,Balnorvol LLC,3213050874,Fresh produce,Ulvast,Verara,402000,AN-04,2018-12-26,,active
+B92799,ESKTORVIK LLC,3391645547,Dairy,Quillon,Rennorico,444000,AN-01,2026-08-10,,active
+B92877,Victoria-Group LLC,1819795118,Frozen foods,Volanta,Kestium,139000,AN-03,2025-09-15,,active
+B93027,Lotos LLC,2145722941,Bakery and confectionery,Volanta,Zormonuna,6866000,AN-03,2019-12-27,,active
+B93158,Grihalhes LLC,2539619210,Packaging,Corvane,Soluna,149000,AN-02,2026-06-15,2026-07-19,closed
+B93167,Capital-Invest LLC,8670387849,Dairy,Fenmark,Quilenz,40000,AN-06,2026-01-12,2026-05-31,closed
+B93199,Zenit LLC,6586673190,Beverages,Corvane,Soluna,1044000,AN-02,2018-06-14,,active
+B93548,Stenkorgri Myaso LLC,6712234062,Meat and poultry,Ardenmoor,Quilara,227000,AN-03,2026-05-18,,active
+B93561,Tamostgri Aqua JSC,7676552535,Beverages,Ulvast,Verara,80000,AN-04,2025-08-25,2026-06-21,closed
+B93663,Magnat-Agro LLC,5527561819,Frozen foods,Sarnova,Renwick,170000,AN-04,2026-03-30,2026-05-10,closed
+B93673,Renvelyar Myaso LLC,3083274648,Meat and poultry,Dornfeld,Vervikuna,93000,AN-03,2025-01-20,,active
+B93713,Kestnorvol Distribution LLC,8187454644,Grocery distribution,Veskara,Velstad,74000,AN-01,2026-08-31,,active
+B93785,Region LLC,3800532448,Dairy,Quillon,Rennorico,160000,AN-01,2026-07-06,2026-07-26,closed
+B93867,Grimon Distribution LLC,7542671654,Grocery distribution,Ulvast,Oststad,448000,AN-04,2026-03-23,2026-07-26,closed
+B93874,Velbrenvel Cargo LLC,3745922835,Logistics,Grishaw,Ardfenby,160000,AN-05,2026-06-08,,active
+B94003,Zelmar Carton JSC,4792700560,Packaging,Corvane,Hesstad,88000,AN-02,2026-04-27,2026-07-05,closed
+B94012,Kestmarhes LLC,6672881959,Frozen foods,Tiresk,Ravholm,8985000,AN-06,2023-10-16,,active
+B94020,Baltirlum Bakery JSC,3022234936,Bakery and confectionery,Volanta,Wesara,905000,AN-03,2026-07-20,,active
+B94033,Monlin LLC,9198367462,Grocery distribution,Sarnova,Renwick,130000,AN-04,2026-06-29,2026-07-26,closed
+B94158,Corbal Sweets JSC,1976041245,Bakery and confectionery,Lumeria,Fenmarium,79000,AN-04,2026-03-02,2026-07-12,closed
+B94280,Corvolyar Distribution LLC,2193016199,Grocery distribution,Eskerfield,Jorverara,651000,AN-05,2020-04-21,,active
+B94281,Velprayar JSC,1768776772,Meat and poultry,Norhaven,Antfenium,1859000,AN-02,2026-02-23,2026-08-09,closed
+B94304,Miryarlum Upak LLC,8564184408,Packaging,Ostrel,Sarmonico,552000,AN-05,2025-09-01,2026-07-12,closed
+B94327,Trading House Compass JSC,9922988417,Fresh produce,Ulvast,Verara,90000,AN-04,2026-06-15,,active
+B94348,"Ardtirvel Byt, LLC",4807571936,Household goods,Norhaven,Maruna,100000,AN-02,2026-03-30,2026-05-10,closed
+B94550,Solkestsol Frozen LLC,6685867001,Frozen foods,Tiresk,Ravholm,345000,AN-06,2026-03-09,2026-07-05,closed
+B94629,Brentam Upak LLC,8491418002,Packaging,Volanta,Kestium,158000,AN-03,2021-06-28,,active
+B94689,Monfen LLC,2135636708,Meat and poultry,Volanta,Wesara,1022000,AN-03,2024-10-07,,active
+B94704,Yug-Invest JSC,3539185064,Dairy,Peldora,Tirrenstad,291000,AN-05,2026-06-22,2026-08-16,closed
+B94775,Quilvikvel Upak LLC,7647061307,Packaging,Ulvast,Verara,62000,AN-04,2026-06-01,2026-06-21,closed
+B94907,Viklinsten LLC,8696549553,Frozen foods,Fenmark,Griholm,114000,AN-06,2026-08-10,,active
+B94996,Monvol Distribution LLC,3049536313,Grocery distribution,Ostrel,Sarmonico,54000,AN-05,2023-08-25,,active
+B95035,Lumtammon Poultry LLC,5903215463,Meat and poultry,Grishaw,Ardfenby,199000,AN-05,2026-04-20,2026-05-10,closed
+B95095,Dorvolulv LLC,5070943734,Grocery distribution,Volanta,Kestium,519000,AN-03,2026-03-16,,active
+B95104,Kestsarvik LLC,3118932466,Household goods,Volanta,Kestium,598000,AN-03,2026-08-03,2026-08-23,closed
+B95112,Corren Drinks LLC,5900609113,Beverages,Ardenmoor,Wesbrenara,1778000,AN-03,2025-07-21,,active
+B95210,Oststen LLC,3755038622,Grocery distribution,Dornfeld,Vervikuna,215000,AN-03,2026-06-29,2026-08-02,closed
+B95278,SARESK LLC,1354865914,Meat and poultry,Corvane,Gribalenz,205000,AN-02,2026-03-23,2026-05-10,closed
+B95337,Ravfen Poultry LLC,1365086034,Meat and poultry,Grishaw,Nortamby,4328000,AN-05,2017-10-22,,active
+B95520,Sarbalpra Cargo LLC,8094752556,Logistics,Corvane,Soluna,1701000,AN-02,2025-09-15,,active
+B95728,Vikostsar Khleb LLC,6906698551,Bakery and confectionery,Brennholt,Ulvravby,716000,AN-03,2017-08-01,,active
+B95797,Pratir Drinks LLC,5862123073,Beverages,Tiresk,Norby,440000,AN-06,2026-06-01,2026-06-21,closed
+B95993,Trading House Impulse LLC,8828509338,Household goods,Quillon,Lumpelmont,1097000,AN-01,2018-04-12,,active
+B96069,Fenost Poultry LLC,8093933551,Meat and poultry,Corvane,Gribalenz,40000,AN-02,2026-06-08,,active
+B96096,Peltir Myaso LLC,8547176928,Meat and poultry,Volanta,Kestium,231000,AN-03,2025-03-17,,active
+B96135,Ardsoljor Trade LLC,1388558259,Grocery distribution,Corvane,Gribalenz,96000,AN-02,2025-12-08,2026-06-28,closed
+B96194,Esktirtal LLC,5668101813,Fresh produce,Volanta,Zormonuna,437000,AN-03,2026-08-24,,active
+B96197,Westirtam Cargo LLC,4878920201,Logistics,Dornfeld,Sarbrenenz,475000,AN-03,2025-12-01,2026-08-02,closed
+B96237,Sarwesyar LLC,2384682172,Meat and poultry,Tiresk,Monzorby,40000,AN-06,2018-08-09,2026-06-07,closed
+B96422,Eskravtir Bakery LLC,3621567565,Bakery and confectionery,Volanta,Kestium,599000,AN-03,2026-07-20,,active
+B96455,Aurora JSC,6856770726,Fresh produce,Quillon,Rennorico,1933000,AN-01,2026-05-04,,active
+B96481,Osttamver LLC,6868714791,Bakery and confectionery,Quillon,Tammonuna,828000,AN-01,2025-09-29,,active
+B96492,Volyarfen JSC,8083160306,Logistics,Halvern,Kestwick,368000,AN-03,2024-09-02,,active
+B96496,Quilpratir Milk JSC,2215765343,Dairy,Corvane,Gribalenz,162000,AN-02,2026-03-16,2026-06-28,closed
+B96531,Jorkorulv Sweets LLC,2565223403,Bakery and confectionery,Corvane,Gribalenz,423000,AN-02,2026-03-30,2026-06-28,closed
+B96596,Praravulv LLC,8181844778,Logistics,Sarnova,Renwick,297000,AN-04,2019-03-26,,active
+B96711,Tammonwes LLC,4765007145,Bakery and confectionery,Eskerfield,Prastad,40000,AN-05,2025-12-29,,active
+B96745,Stenbal LLC,2157518783,Dairy,Quillon,Lumpelmont,2139000,AN-01,2019-10-15,,active
+B96923,Hesjorwes Frozen LLC,9484096979,Frozen foods,Solmere,Ulvvolmont,564000,AN-01,2026-07-20,,active
+B97026,Brencorjor Agro LLC,9439572374,Fresh produce,Marrowby,Vikara,3367000,AN-06,2026-02-09,,active
+B97028,Verravkest Carton LLC,5506536440,Packaging,Quillon,Rennorico,597000,AN-01,2026-08-24,,active
+B97067,Ardmonvol Fresh LLC,8827335463,Fresh produce,Lumeria,Fenmarium,494000,AN-04,2026-08-31,,active
+B97125,Renjor Myaso LLC,5939445004,Meat and poultry,Solmere,Ulvvolmont,2794000,AN-01,2020-03-16,,active
+B97269,Sarprabren Distribution JSC,1134786254,Grocery distribution,Norhaven,Pelvelmont,356000,AN-02,2026-04-13,2026-05-24,closed
+B97324,Element LLC,3373354509,Grocery distribution,Ravik,Mirstad,48000,AN-04,2025-12-15,2026-08-30,closed
+B97408,Normarvik Byt LLC,2623514649,Household goods,Corvane,Gribalenz,421000,AN-02,2026-06-29,2026-08-09,closed
+B97436,Marquilhal Cargo LLC,4564762477,Logistics,Corvane,Soluna,401000,AN-02,2026-04-20,2026-05-10,closed
+B97539,Brenmirhal LLC,5616831073,Beverages,Brennholt,Zorenz,1737000,AN-03,2020-07-24,,active
+B97577,Zordun Bakery LLC,4811666250,Bakery and confectionery,Peldora,Tirrenstad,4652000,AN-05,2023-01-06,,active
+B97628,Halvik Trade LLC,6155742115,Grocery distribution,Volanta,Zormonuna,363000,AN-03,2025-02-03,2026-06-14,closed
+B97667,Zeltal Cargo JSC,9503223412,Logistics,Marrowby,Veltirstad,64000,AN-06,2026-04-06,2026-07-05,closed
+B97669,Marravhes Poultry LLC,4917664624,Meat and poultry,Veskara,Wesmirara,40000,AN-01,2026-05-18,,active
+B97764,Halfenost Moloko LLC,2327219929,Dairy,Volanta,Kestium,520000,AN-03,2026-08-24,,active
+B97767,Peltor Drinks JSC,9076196460,Beverages,Lumeria,Fenmarium,155000,AN-04,2023-07-25,,active
+B97886,Verzorquil Sweets LLC,9301879723,Bakery and confectionery,Eskerfield,Ardhalara,387000,AN-05,2026-06-29,,active
+B97987,Lumbrenulv JSC,2025324971,Logistics,Quillon,Tammonuna,172000,AN-01,2026-07-27,2026-08-16,closed
+B98126,Halbrenhal Distribution LLC,3347355631,Grocery distribution,Volanta,Wesara,934000,AN-03,2026-04-20,2026-05-17,closed
+B98347,Tamtir Pack LLC,3233906123,Packaging,Sarnova,Yartorenz,278000,AN-04,2019-04-17,2026-08-09,closed
+B98449,Lumgrivol LLC,8573979586,Dairy,Peldora,Ulvkorenz,285000,AN-05,2026-07-27,,active
+B98533,Cordornor Meat JSC,5909745873,Meat and poultry,Ostrel,Yartammont,69000,AN-05,2025-12-29,2026-05-17,closed
+B98600,Talkestcor Drinks LLC,1956215355,Beverages,Solmere,Torulvara,198000,AN-01,2018-02-01,,active
+B98636,Volnovsar Myaso LLC,7307531123,Meat and poultry,Fenmark,Hesmiruna,164000,AN-06,2026-07-20,,active
+B98644,Weshesfen Beverage LLC,1732603552,Beverages,Zelmira,Korwick,834000,AN-02,2026-05-04,,active
+B98651,Zortirtir Fresh LLC,3338609761,Fresh produce,Sarnova,Mirtorenz,72000,AN-04,2026-03-02,2026-05-24,closed
+B98744,Montal Harvest LLC,4573613349,Fresh produce,Ostrel,Norholm,40000,AN-05,2026-05-04,,active
+B98820,Ulvulv Beverage LLC,5657792167,Beverages,Ostrel,Yartammont,1999000,AN-05,2020-04-29,,active
+B98846,Magnat-Market LLC,5311261438,Household goods,Halvern,Kestwick,796000,AN-03,2026-07-27,,active
+B98874,Nortamsar Frost JSC,9787434169,Frozen foods,Eskerfield,Jorverara,4414000,AN-05,2020-12-16,,active
+B98895,Jormarhal Frozen LLC,1461226494,Frozen foods,Corvane,Soluna,45000,AN-02,2026-04-20,2026-08-30,closed
+B99016,Hesdorbren Dairy LLC,5624525462,Dairy,Quillon,Tammonuna,299000,AN-01,2020-02-20,,active
+B99037,Ulvsardor Harvest LLC,6100722044,Fresh produce,Solmere,Ulvvolmont,107000,AN-01,2026-04-20,2026-05-10,closed
+B99230,Grirenzel Beverage LLC,8451863848,Beverages,Lumeria,Zorulvenz,174000,AN-04,2018-05-17,,active
+B99237,Mongriver Byt LLC,6321987243,Household goods,Quillon,Tammonuna,503000,AN-01,2026-02-09,,active
+B99249,Sarzorvel Harvest LLC,6089956490,Fresh produce,Norhaven,Pelvelmont,418000,AN-02,2026-05-25,,active
+B99324,Antzor JSC,3511924814,Bakery and confectionery,Peldora,Ulvkorenz,632000,AN-05,2025-09-29,,active
+B99389,Dorostost LLC,2384310858,Frozen foods,Tiresk,Ravholm,352000,AN-06,2026-08-24,,active
+B99648,Pelpraant Opt LLC,8731528086,Grocery distribution,Dornfeld,Verium,235000,AN-03,2025-01-06,2026-07-26,closed
+B99664,Toresk Distribution LLC,6131116325,Grocery distribution,Ulvast,Talenz,796000,AN-04,2026-07-06,,active
+B99684,Dorlumhes Poultry JSC,5879286990,Meat and poultry,Lumeria,Fenmarium,342000,AN-04,2026-04-20,2026-05-24,closed
+B99700,Dunantzel LLC,7708362808,Bakery and confectionery,Volanta,Zormonuna,1727000,AN-03,2026-06-22,2026-07-12,closed
+B99712,Talmirmon Dairy LLC,5242410826,Dairy,Veskara,Wesmirara,289000,AN-01,2026-02-09,,active
+B99809,Tormon LLC,7485992634,Beverages,Marrowby,Vikara,119000,AN-06,2026-08-24,,active
+B99859,Sarjor JSC,2670119405,Household goods,Kestria,Quilium,190000,AN-06,2022-03-01,,active
+B99886,Vikjor Meat LLC,4081207783,Meat and poultry,Corvane,Soluna,143000,AN-02,2026-07-27,2026-08-16,closed
+B99894,Ardmon LLC,5956245408,Meat and poultry,Veskara,Ardsarholm,70000,AN-01,2025-09-29,,active
+B99955,Norlintam Opt JSC,3358219595,Grocery distribution,Eskerfield,Ardhalara,173000,AN-05,2026-08-31,,active
+B99995,Corravtal Logistic LLC,9559326810,Logistics,Corvane,Gribalenz,394000,AN-02,2023-08-18,,active

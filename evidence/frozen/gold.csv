@@ -1,0 +1,50 @@
+mention_id,event_id,borrower_id,material,expected_route,reason
+M1271044,,B80190,0,dismiss,Different respondent and different tax ID.
+M1293077,,B41901,0,dismiss,Monolit Plus LLC is not the monitored Monolit-Trade LLC.
+M1350033,F017,B20391,1,alert,The transport claim exceeds 11% of exposure; defendant TIN agrees.
+M1405163,F018,B45340,1,alert,"The $37,276 supply claim exceeds 21% of exposure; defendant TIN agrees."
+M1996261,,B77620,0,dismiss,The company moves paperwork online.
+M2097029,,B76452,0,dismiss,A volleyball club is a different entity from the monitored company.
+M2239094,,B87090,0,dismiss,The licence is administratively reissued following an address change.
+M2486883,F008,B84465,1,alert,The founder sells 100% and the article identifies the registered town.
+M2584904,F011,B34946,1,alert,Bonvita Basket represented over 54% of sales and has stopped buying. The analyst marked a material item under a broader type.
+M2675172,,B12516,0,dismiss,Opening hours refer to an unrelated pharmacy.
+M3057414,F010,B55980,1,review,"Case A34-26847/2026 grants a $969,751 arrest. The next-day channel report describes the same blocked accounts; the court is authoritative."
+M3280795,,B99712,0,dismiss,"Planned appointment of a commercial director during an expansion, outside senior-risk triggers."
+M3286682,,B49264,0,dismiss,An ordinary vacancy is not a credit event.
+M3341044,,B24110,0,dismiss,Monolit-Stroy has a different legal name and tax ID from the borrower.
+M3353878,,B56073,0,dismiss,An expansion vacancy says nothing about financial distress.
+M3462009,F016,B28531,1,alert,Registry TIN identifies the tax defendant. Amount exceeds 13% of exposure.
+M3629870,F023,B65163,1,alert,The chief executive is dismissed amid a shareholder conflict.
+M4259940,F013,B61268,1,alert,Chief executive departs without explanation two months before annual accounts.
+M4308437,F014,B69038,1,alert,Oktava drops this borrower; the warehouse built for the account switches to shortened working weeks.
+M4961917,F005,B31839,1,alert,Staff have stopped work after months without full pay; the logistics business matches.
+M5025533,F020,B27308,1,alert,"Licence has been lost, with a 60-day stock disposal deadline; operations are directly affected under the general materiality principle."
+M5046465,F003,B86232,1,alert,The tax inspectorate pursues tax arrears against the registered defendant.
+M5501631,F024,B53649,1,alert,"Norda Hyper, over 71% of sales, stops deliveries. Warehouse and city establish identity."
+M6351307,,B78162,0,dismiss,Titan Tour recruits staff; it is a different business from the registered borrower.
+M6393812,F006,B12255,1,alert,Pelvel Trade Bank sues the registered defendant for loan recovery; TIN matches.
+M6416103,,B80655,0,dismiss,A previously announced deputy succeeds the chief executive as planned.
+M6420550,,B36465,0,dismiss,"The text identifies a software company, Centr Digital, rather than the registered borrower."
+M6499569,F012,B70990,1,alert,The inspectorate acknowledged a collective arrears complaint. The meat plant and region match.
+M6528791,F019,B28531,1,alert,"HalulvPlast secures an arrest of roughly $998,000 on Jorhalmon Trade. The later inventory report names the same claimant and amount."
+M6544048,F001,B11975,1,alert,"The registered defendant TIN matches. The supplier seeks $12,756 on $124,000 exposure, above 5%."
+M6633261,F015,B69038,1,alert,The finance director leaves without explanation two months before annual accounts.
+M6726062,F022,B11796,1,alert,"Two senior finance officers resign simultaneously before an audit, amid shareholder conflict."
+M6791322,,B91959,0,dismiss,A warehouse address change caused a routine licence reissue without interruption.
+M6803951,,B44242,0,dismiss,The log records a one-off supplier claim below 1% of exposure.
+M6838650,F025,B68935,1,alert,The registry court card names Velquil Bank as claimant; defendant TIN agrees.
+M7027824,F002,B11975,1,alert,The court accepted the bankruptcy petition and scheduled a hearing. Defendant TIN matches.
+M7043115,F004,B17216,1,alert,"Norda Hyper stops buying; it represented over 48% of sales. Same borrower, customer, headline and percentage in the reprint."
+M7316724,,B80415,0,dismiss,Defendant Sphere-IT has a different TIN and legal entity from Sphere JSC.
+M7368910,F021,B64984,1,alert,Control passes to a buyer registered this year. City and industry identify the borrower.
+M7455787,,B54772,0,review,An unconfirmed channel post asks whether a claim was filed; a material claim remains unestablished in the available record.
+M8218572,F026,B92493,1,alert,"Bailiffs inventory the borrower’s equipment in its registered city; $51,000 is 3.6% of exposure."
+M8520024,,B56137,0,dismiss,"Electronic document exchange is a systems change, without a credit incident."
+M8564527,F010,B55980,1,alert,"Case A34-26847/2026 grants a $969,751 arrest. The next-day channel report describes the same blocked accounts; the court is authoritative."
+M8875090,F009,B14543,1,alert,Prosecutor opens an inquiry and the packaging plant matches the registry town.
+M9349464,,B32643,0,dismiss,A company anniversary has no adverse development.
+M9454663,F019,B28531,1,alert,"HalulvPlast secures an arrest of roughly $998,000 on Jorhalmon Trade. The later inventory report names the same claimant and amount."
+M9785560,,B18971,0,dismiss,A planned commercial appointment has no adverse circumstance.
+M9828895,F007,B67147,1,alert,The prosecutor investigates wage arrears. City and region identify the monitored Vector among namesakes.
+M9892760,F004,B17216,1,alert,"Norda Hyper stops buying; it represented over 48% of sales. Same borrower, customer, headline and percentage in the reprint."

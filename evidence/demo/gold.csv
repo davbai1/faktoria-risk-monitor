@@ -1,0 +1,5 @@
+mention_id,event_id,borrower_id,material,expected_route,reason
+DEMO-ANON-01,D-PAY,B48430,1,review,"The synthetic supervisor follow-up confirms this site and five weeks of wage arrears. At intake there are multiple bakers called Express LLC, with no site or TIN."
+M3844402,D-CLAIM,B43266,1,alert,Defendant TIN matches the registry and a bank is suing; the small amount does not remove materiality.
+M7597322,D-LOSS,B10263,1,review,This is a republication of the same headline and customer event; the excerpt lacks the original location.
+M9521623,D-LOSS,B10263,1,alert,A location and a short name identify the borrower. A single customer represented 48% of shipments.

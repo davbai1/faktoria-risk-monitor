@@ -1,0 +1,50 @@
+mention_id,case_assessment_id,logged_borrower_id,logged_material,logged_type,logged_action,logged_note,logged_at,adjudicated_type
+M1271044,E01365,B80190,no,Court claim against the borrower,none,,2026-06-11 12:38:42,
+M1293077,E01353,B41901,no,Court claim against the borrower,none,,2026-06-09 10:03:21,
+M1350033,E01413,B20391,yes,Court claim against the borrower,limit cut,,2026-06-22 18:11:35,claim
+M1405163,E01430,B45340,yes,Court claim against the borrower,watch,,2026-07-07 11:50:21,claim
+M1996261,E01445,B77620,no,,watch,,2026-07-07 15:49:15,
+M2097029,E01388,B76452,no,,none,,2026-06-19 11:43:36,
+M2239094,E01429,B87090,no,Licence problems,none,,2026-07-07 11:44:11,
+M2486883,E01352,B84465,yes,Change of owner,watch,second signal this month,2026-06-08 17:22:57,owner
+M2584904,E01370,B34946,yes,Negative media coverage,watch,,2026-06-12 12:33:01,contract
+M2675172,E01417,B12516,no,,none,"different entity, same name",2026-06-23 17:31:56,
+M3057414,E01378,B55980,yes,Asset arrest,watch,to discuss at committee,2026-06-15 12:37:45,arrest
+M3280795,E01363,B99712,no,Change of management,watch,,2026-06-10 17:34:12,
+M3286682,E01422,B49264,no,,none,checked: not ours,2026-07-07 09:42:44,
+M3341044,E01347,B24110,N,Court claim against the borrower,none,amount immaterial vs limit,2026-06-08 10:08:54,
+M3353878,E01333,B56073,no,,none,fyi only,2026-06-04 13:50:24,
+M3462009,E01411,B28531,yes,Court claim against the borrower,watch,to discuss at committee,2026-06-22 16:29:33,claim
+M3629870,E01487,B65163,yes,Change of management,watch,,2026-07-21 10:33:09,management
+M4259940,E01392,B61268,yes,Change of management,none,,2026-06-19 13:12:38,management
+M4308437,E01399,B69038,yes,Loss of a major contract,escalation,see previous entry,2026-06-22 09:47:53,contract
+M4961917,E01339,B31839,yes,Delayed wages,watch,,2026-06-05 14:04:56,wages
+M5025533,E01453,B27308,yes,Licence problems,limit cut,requested explanation from borrower,2026-07-07 16:32:14,licence
+M5046465,E01335,B86232,yes,Court claim against the borrower,limit cut,,2026-06-04 14:48:10,claim
+M5501631,E01491,B53649,yes,Loss of a major contract,watch,,2026-07-21 13:03:25,contract
+M6351307,E01351,B78162,no,,none,this is not the borrower,2026-06-08 17:14:09,
+M6393812,E01348,B12255,yes,Court claim against the borrower,watch,to discuss at committee,2026-06-08 12:01:03,claim
+M6416103,E01361,B80655,no,Change of management,none,technical,2026-06-10 14:50:46,
+M6420550,E01507,B36465,no,Regulatory restriction,none,"borrower explained, docs received",2026-07-27 11:17:57,
+M6499569,E01371,B70990,yes,Delayed wages,watch,,2026-06-12 13:17:42,wages
+M6528791,E01466,B28531,yes,Asset arrest,escalation,requested explanation from borrower,2026-07-09 17:56:27,arrest
+M6544048,E01313,B11975,yes,Court claim against the borrower,escalation,,2026-06-01 12:08:18,claim
+M6633261,E01400,B69038,yes,Change of management,watch,limit under review,2026-06-22 10:19:46,management
+M6726062,E01472,B11796,yes,Change of management,limit cut,,2026-07-13 15:37:18,management
+M6791322,E01343,B91959,no,,watch,small amount,2026-06-05 15:22:13,
+M6803951,E01498,B44242,no,Court claim against the borrower,none,one-off,2026-07-22 14:22:34,
+M6838650,E01508,B68935,yes,Court claim ,limit cut,,2026-07-27 12:15:52,claim
+M7027824,E01334,B11975,yes,Bankruptcy filing,limit cut,called the client,2026-06-04 14:24:51,bankruptcy
+M7043115,E01346,B17216,yes,Negative media coverage,escalation,limit under review,2026-06-05 17:35:59,contract
+M7316724,E01340,B80415,no,Court claim against the borrower,none,,2026-06-05 14:08:26,
+M7368910,E01470,B64984,yes,Change of owner,limit cut,see previous entry,2026-07-10 16:52:08,owner
+M7455787,E01357,B54772,no,Court claim against the borrower,none,technical,2026-06-09 17:16:50,
+M8218572,E01509,B92493,yes,Asset arrest,escalation,,2026-07-27 12:28:13,arrest
+M8520024,E01373,B56137,no,,none,this is not the borrower,2026-06-12 16:33:36,
+M8564527,E01369,B55980,yes,Asset arrest,limit cut,called the client,2026-06-12 10:42:59,arrest
+M8875090,E01360,B14543,yes,Delayed wages,escalation,second signal this month,2026-06-10 10:44:48,wages
+M9349464,E01367,B32643,no,,none,routine,2026-06-11 16:57:10,
+M9454663,E01434,B28531,yes,Asset arrest,escalation,,2026-07-07 12:24:01,arrest
+M9785560,E01481,B18971,no,Change of management,none,,2026-07-17 14:13:59,
+M9828895,E01349,B67147,yes,Delayed wages,watch,,2026-06-08 14:46:27,wages
+M9892760,E01337,B17216,yes,Loss of a major contract,watch,,2026-06-05 11:24:34,contract
