@@ -270,6 +270,7 @@ class IntakeStore:
                 data["observation"] = json.loads(data.pop("details_json"))
                 source = json.loads(data.pop("payload_json"))
                 data["source_name"] = source["source_name"]
+                data["source_url"] = source.get("url", "")
                 data["published_at"] = source["published_at"]
                 return data
 

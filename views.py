@@ -45,7 +45,7 @@ def home(cases, borrowers, scenarios, tab):
             visible.append(c)
     body = title("Analyst queue", "Public signals for the credit risk team")
     labels = {"queue": "Open cases", "archive": "Intake archive", "assessed": "Signed assessments"}
-    tabs = "".join(f'<a href="/?view={key}" class="tab {"selected" if key == tab else ""}">{label} <span>{counts[key]}</span></a>'
+    tabs = "".join(f'<a href="/replay?view={key}" class="tab {"selected" if key == tab else ""}">{label} <span>{counts[key]}</span></a>'
                    for key, label in labels.items())
     cards = []
     for c in visible:
@@ -85,7 +85,7 @@ def card_source(item, classified=False):
 
 def intake(scenario, rows, borrower, token):
     n = len(rows)
-    body = '<a class="back" href="/">← Analyst queue</a>' + title(scenario["label"], "Incoming source packet")
+    body = '<a class="back" href="/replay">← Demo replay</a>' + title(scenario["label"], "Incoming source packet")
     body += f'''<div class="workgrid"><section class="stack"><h2>Source evidence</h2>
        {''.join(card_source(r) for r in rows)}</section><aside class="panel"><h2>Candidate borrower</h2>
        {registry_card(borrower)}<form method="post" action="/run/{h(scenario['id'])}">
@@ -113,7 +113,7 @@ def audit(rows):
 def case_detail(c, rows, logs, b, s, token, error="", flag=None):
     step = c["route"] if c["state"] == "open" else c["state"]
     name = b.get("name", c["borrower_id"])
-    body = '<a class="back" href="/">← Analyst queue</a>' + title(name, f'Case {c["id"]:04d} · {EVENT_LABELS[c["event_type"]]}')
+    body = '<a class="back" href="/replay">← Demo replay</a>' + title(name, f'Case {c["id"]:04d} · {EVENT_LABELS[c["event_type"]]}')
     signed = c["state"] == "assessed"
     status = h(ACTIONS.get(c["action"], "")) if signed else {
         "alert": "Check the evidence and sign an assessment.", "review": "Verify this signal before taking credit action.",

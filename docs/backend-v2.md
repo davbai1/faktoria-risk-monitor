@@ -1,11 +1,11 @@
 # V2 backend — intake, event observations and source comparison
 
 Baseline: `024232c7aa3ebc0c0fc3dcd91aaeab1d9d44b802`, model `risk-rules/1.0.0`.
-The V1 application, interface, rule engine, datasets and published results remain unchanged.
+The V1 replay engine, datasets and published results are preserved. The workspace at / uses the V2 intake and evidence service.
 The `risk_v2` package is an opt-in, standard-library-only backend, release `risk-intake/2.1.0`.
 It does not replace V1 classification or create credit flags. Python 3.9+ remains the target.
 The intake foundation was committed as `54f4cfc`; the event increment extends it without
-changing the application interface or historical results.
+changing the historical results.
 
 ## Implemented
 
@@ -197,8 +197,7 @@ evidence. Source names/authority strings are caller-supplied provenance, not aut
 
 New observations recommend `review`; completed inputs with no recognized event remain `unclassified`.
 Failed/interrupted runs recommend `processing_attention`. These are backend recommendations only;
-the existing user interface and V1 routes do not change. Materiality and credit decisions are still
-deferred. No automatically extracted observation is promoted to an alert in this increment.
+the web workspace displays these observations for review. The analyst review journal stores decisions and notes per observation. Materiality-based alert routing and credit decisions are deferred for V2.
 
 ## Verification
 
@@ -226,9 +225,9 @@ These are correctness/regression checks, not a new held-out evaluation or produc
    attributions before adding more grammar. Add explicit human event-link/merge/split review.
 3. V2 multi-entity/multi-event evaluation labels and scorer, including independent holdout,
    abstention, review workload and false-link metrics. Preserve the existing V1 evaluator.
-4. Connect the tested backend to the interface when frontend work is authorized.
+4. Connect case grouping, materiality and credit flags to the workspace as those backend workflows are implemented.
 
 Fuzzy retrieval, general multilingual/coreference understanding, full event-taxonomy coverage,
 source authentication, automatic resolution of truth, case grouping and analyst corrections are
 not implemented. Heuristic extraction can miss or misinterpret unsupported wording; the synthetic
-tests do not establish portfolio recall or precision. The current interface continues to execute V1.
+tests do not establish portfolio recall or precision. The original V1 workflows remain available through Demo replay.

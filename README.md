@@ -12,11 +12,21 @@ Unzip the archive and open a terminal in the folder containing this README. Use 
 python3 app.py
 ```
 
-Open **http://127.0.0.1:8765** in your browser. The empty analyst queue is expected. On Windows use `py -3 app.py` if the Python launcher is installed. Stop the server with Ctrl+C. A local SQLite database under your home directory preserves decisions between sessions. For a fresh rehearsal without affecting previous decisions, run `python3 app.py --db rehearsal-02.sqlite3` with a **new filename**. If the port is occupied, add `--port 8766` and open that port.
+Open **http://127.0.0.1:8765** to use the Risk Queue, Article Intake, Borrowers, and Monitoring.
+The queue starts empty. In **Article Intake**, load and process the two fictional example reports,
+then open either observation to compare the sources and record a review. Observations and reviews
+persist in local SQLite files. These reviews record analyst dispositions and notes. Materiality,
+case grouping and credit flags follow the separate V1 replay workflow until they are added to V2.
+
+Use **Demo replay** in the sidebar for the original course scenarios. On Windows use
+`py -3 app.py` if the Python launcher is installed. Stop the server with Ctrl+C. For a fresh rehearsal
+with separate V1 and V2 data, use `python3 app.py --db rehearsal-02.sqlite3` with a **new filename**.
+Use `--v2-db` to select an existing V2 database. For schema 1, use the explicit migration in the
+[V2 backend guide](docs/backend-v2.md) before opening it. If the port is occupied, use `--port 8766`.
 
 ## The three cases, in presentation order
 
-Start with **Inspect input** under **Source replay**. Select **Analyst queue** to return after each case.
+In **Demo replay**, start with **Inspect input** under **Source replay**. Select **Demo replay** to return after each case.
 
 1. **A bank sues a monitored borrower.** Process one publication for Quilkestpra Meat LLC. The defendant's tax ID matches. The bank claim creates an alert even though the amount is only $369. Open the decision form, choose **Place on watch**, enter a note, confirm the borrower's identity and sign. Show the credit flag and audit entry.
 2. **Two publications, one contract loss.** Process both sources about Mirprakor. Match the short name to the registered business and location, then show the report that a customer representing 48% of shipments will not renew. The trade article and its republication remain visible on one card.

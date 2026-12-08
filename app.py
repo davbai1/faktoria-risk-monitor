@@ -12,6 +12,10 @@ from urllib.parse import parse_qs, urlsplit
 
 import store
 import views
+from workspace import get_page, post_page
+from workspace_data import ReviewJournal
+from risk_v2.resolver import Registry
+from risk_v2.storage import IntakeStore
 from engine import MODEL_VERSION
 
 DEFAULT_DB = Path.home() / ".faktoria-risk-monitor" / "monitor-v1.sqlite3"
@@ -31,6 +35,7 @@ class Monitor(BaseHTTPRequestHandler):
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(body)
+        return True
 
     def case_page(self, case_id, error=""):
         with closing(store.connect(self.server.db_path)) as db:
@@ -48,11 +53,27 @@ class Monitor(BaseHTTPRequestHandler):
                                  packet, self.server.token, error, flag)
         return self.send(422 if error else 200, body)
 
+    def local_host(self):
+        host = self.headers.get("Host", "").lower().split(":", 1)[0]
+        if host in {"127.0.0.1", "localhost"}:
+            return True
+        self.send(400, "Use the printed localhost address.", "text/plain")
+        return False
+
+    def do_HEAD(self):
+        self.do_GET()
+
     def do_GET(self):
+        if not self.local_host():
+            return
         target = urlsplit(self.path)
         if target.path == "/style.css":
             return self.send(200, (store.BASE / "style.css").read_bytes(), "text/css; charset=utf-8")
-        if target.path == "/":
+        assets = {"/workspace.css": ("workspace.css", "text/css"), "/workspace.js": ("workspace.js", "text/javascript")}
+        if target.path in assets:
+            filename, mime = assets[target.path]
+            return self.send(200, (store.BASE / filename).read_bytes(), mime + "; charset=utf-8")
+        if target.path == "/replay":
             tab = parse_qs(target.query).get("view", ["queue"])[0]
             if tab not in ("queue", "archive", "assessed"):
                 tab = "queue"
@@ -65,21 +86,32 @@ class Monitor(BaseHTTPRequestHandler):
         if m := re.fullmatch(r"/input/([a-z]+)", target.path):
             if s := self.server.scenarios.get(m[1]):
                 return self.send(200, views.intake(s, store.scenario_rows(s), self.server.borrowers[s["borrower_id"]], self.server.token))
+        try:
+            params = {k: v[0] for k, v in parse_qs(target.query, max_num_fields=16).items()}
+        except ValueError:
+            return self.send(400, "Invalid query.", "text/plain")
+        if (response := get_page(self, target.path, params)) is not None:
+            return response
         return self.send(404, views.surface("Missing page", views.title("Page not found")))
 
     def do_POST(self):
+        if not self.local_host():
+            return
         if self.headers.get("Content-Type", "").split(";")[0] != "application/x-www-form-urlencoded":
             return self.send(415, "Use the form in Risk Monitor.", "text/plain")
+        path = urlsplit(self.path).path
         try:
             size = int(self.headers.get("Content-Length", 0))
-            if not 0 < size <= 16384:
+            limit = 640_000 if path == "/intake" else 32_768
+            if not 0 < size <= limit:
                 return self.send(413, "Form is too large.", "text/plain")
             fields = {k: v[0] for k, v in parse_qs(self.rfile.read(size).decode("utf-8"), max_num_fields=12).items()}
         except (ValueError, UnicodeError):
             return self.send(400, "Invalid form.", "text/plain")
         if not hmac.compare_digest(fields.get("token", "").encode(), self.server.token.encode()):
             return self.send(403, "Refresh the page and submit the form again.", "text/plain")
-        path = urlsplit(self.path).path
+        if (response := post_page(self, path, fields)) is not None:
+            return response
         if m := re.fullmatch(r"/run/([a-z]+)", path):
             if s := self.server.scenarios.get(m[1]):
                 ids = store.ingest_batch(self.server.db_path, store.scenario_rows(s), self.server.borrowers)
@@ -130,6 +162,7 @@ def smoke():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=DEFAULT_DB, help="Local SQLite path")
+    parser.add_argument("--v2-db", type=Path, help="Local V2 article and observation database")
     parser.add_argument("--port", type=int, default=8765, help="Loopback port (default 8765)")
     parser.add_argument("--check", action="store_true", help="Run the four rehearsal sources in a temporary database and exit")
     parser.add_argument("--import-csv", type=Path, metavar="MENTIONS", help="Import source CSV against the included registry, then exit")
@@ -148,13 +181,25 @@ def main():
         ids = store.ingest_batch(args.db, rows, borrowers)
         print(f"Processed {len(rows)} mention(s) across {len(set(ids))} case(s).")
         return
+    v2_path = args.v2_db or (args.db.with_name("monitor-v2.sqlite3") if args.db == DEFAULT_DB else
+                             args.db.with_name(args.db.stem + "-v2.sqlite3"))
+    v2_path.parent.mkdir(exist_ok=True, parents=True)
+    try:
+        intake = IntakeStore(v2_path)
+        registry_v2 = Registry.from_csv(store.SOURCES / "borrowers.csv")
+        reviews = ReviewJournal(v2_path.with_name(v2_path.stem + "-reviews.sqlite3"))
+    except ValueError as error:
+        parser.error(f"{v2_path}: {error}")
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Monitor)
     server.db_path = args.db
     server.borrowers = borrowers
+    server.registry_v2 = registry_v2
+    server.intake = intake
+    server.reviews = reviews
     server.scenarios = store.fixtures()
     server.token = secrets.token_urlsafe(24)
     print(f"Faktoria Risk Monitor  ·  http://127.0.0.1:{server.server_port}", flush=True)
-    print(f"Decisions stored in {args.db}   |   Stop with Ctrl+C", flush=True)
+    print(f"Articles: {v2_path}  ·  Analyst reviews: {reviews.path}  ·  Stop with Ctrl+C", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
