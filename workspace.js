@@ -1,6 +1,17 @@
 /* Keep review state on the server. JavaScript enhances charts and form feedback. */
 "use strict";
 
+if (document.querySelector("[data-source-polling]")) {
+    const refresh = () => {
+        if (!document.hidden && document.activeElement === document.body) {
+            window.location.reload();
+        } else {
+            window.setTimeout(refresh, 4500);
+        }
+    };
+    window.setTimeout(refresh, 4500);
+}
+
 const submitting = document.querySelectorAll("button[data-busy]");
 for (const button of submitting) {
     const original = button.textContent;

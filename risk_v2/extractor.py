@@ -9,12 +9,15 @@ from decimal import Decimal
 
 from .contracts import EventObservation, Span
 
-EXTRACTOR_VERSION = "event-extractor/2.0.0"
+EXTRACTOR_VERSION = "event-extractor/2.1.0"
 EXTRACTOR_CONFIG = {"language": "en", "max_observations": 250,
                     "attribution": "explicit-local-grammar", "materiality": "not_assessed"}
 
+DEFENDANT_PREDICATE = (r"(?:was|were|has been|have been)\s+served\s+with\s+(?:a |the )?(?:lawsuit|civil complaint)"
+                       r"|(?:faces|faced)\s+(?:a |the )?(?:lawsuit|civil complaint)")
 RULES = (
     ("court_claim", re.compile(
+        r"\b(?:" + DEFENDANT_PREDICATE + r")\b|"
         r"\b(?:sue|sues|sued|suing)\b|\b(?:file[ds]?|filing|withdrew|withdraws?|dismissed|increased|amended)\s+"
         r"(?:a |the |its )?(?:court )?(?:claim|lawsuit)\b|\b(?:claim|lawsuit)\s+against\b|"
         r"\b(?:claim|lawsuit)\s+(?:(?:was|is)\s+)?(?:filed|dismissed|withdrawn)\b|\bcourt claim\b|\blawsuit\b", re.I)),
@@ -102,7 +105,9 @@ def local_parties(text, field, start, end, trigger_start, trigger_end, entities,
     affected, counterparty, role = None, None, "unknown"
     trigger = text[trigger_start:trigger_end].casefold()
     if kind == "court_claim":
-        if trigger in {"sue", "sues", "sued", "suing"}:
+        if re.fullmatch(DEFENDANT_PREDICATE, trigger):
+            affected = subject
+        elif trigger in {"sue", "sues", "sued", "suing"}:
             passive = bool(re.search(r"\b(?:was|were|been|being|is)\b", preceding))
             if passive:
                 affected = subject

@@ -29,8 +29,9 @@ def read_activity(intake):
             WHERE r.rowid IN (SELECT max(rowid) FROM processing_runs GROUP BY revision_id)
             ORDER BY r.started_at DESC
         """)]
-        rows = db.execute(query.replace("v.payload_json", "v.payload_json, o.details_json") + """
+        rows = db.execute(query.replace("v.payload_json", "v.payload_json, o.details_json, m.details_json AS subject_json") + """
             JOIN event_observations o ON o.run_id=r.id
+            LEFT JOIN entity_mentions m ON m.run_id=o.run_id AND m.participant_id=o.participant_id
             WHERE r.rowid IN (SELECT max(rowid) FROM processing_runs
                               WHERE status='completed' AND extractor_version IS NOT NULL GROUP BY revision_id)
             ORDER BY r.started_at DESC, o.rowid
@@ -47,7 +48,8 @@ def read_activity(intake):
         item = source_fields(dict(row))
         details = item.pop("details_json")
         observation = json.loads(details)
-        item.update(observation=observation, conflicts=set())
+        subject = json.loads(item.pop("subject_json") or "{}").get("span", {}).get("text", "")
+        item.update(observation=observation, subject=subject, conflicts=set())
         observations.append(item)
         attrs = observation["attributes"]
         if observation["borrower_id"] and attrs["docket"] and attrs["authority"]:

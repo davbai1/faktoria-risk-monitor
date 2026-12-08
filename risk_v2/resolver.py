@@ -9,9 +9,10 @@ from types import MappingProxyType
 
 from .contracts import Candidate, EntityMention, Span, canonical, digest, normalize
 
-RESOLVER_VERSION = "entity-resolver/2.0.0"
+RESOLVER_VERSION = "entity-resolver/2.1.0"
 CONFIG = {"max_mentions": 250, "geography": "adjacent-city-only", "fuzzy": False,
-          "tax_id_lengths": [10, 12], "mode": "raw", "eligibility_date_timezone": "UTC"}
+          "tax_id_lengths": [10, 12], "mode": "raw", "eligibility_date_timezone": "UTC",
+          "tax_id_apposition": "includes-closing-name-quote"}
 LEGAL_FORMS = {"llc", "ltd", "jsc", "pjsc", "inc", "corp", "ооо", "оао", "пао", "зао", "ао"}
 TAX = re.compile(r"(?<!\w)(?:tax\s*id|taxpayer\s*id|tin|inn|инн)\s*[:#№]?\s*(\d{1,32})(?!\w)", re.I)
 
@@ -126,7 +127,7 @@ class Registry:
                 cursor = end
                 for n, tax in enumerate(taxes):
                     gap = text[cursor:tax.start()]
-                    if tax.start() >= cursor and len(gap) <= 16 and re.fullmatch(r"[\s,(\[:]*", gap):
+                    if tax.start() >= cursor and len(gap) <= 16 and re.fullmatch(r'[»”"]?[\s,(\[:]*', gap):
                         linked.append(tax)
                         attached.add(n)
                         cursor = tax.end()

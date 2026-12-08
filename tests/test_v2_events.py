@@ -52,6 +52,11 @@ class ExtractionTest(unittest.TestCase):
         self.assertEqual(event.borrower_id, "B")
         self.assertEqual(event.affected_role, "defendant")
 
+    def test_service_of_a_lawsuit_assigns_the_reported_defendant(self):
+        event, = extract(f"{A} was served with a lawsuit.")
+        self.assertEqual((event.borrower_id, event.affected_role, event.assertion),
+                         ("A", "defendant", "asserted"))
+
     def test_unknown_defendant_does_not_inherit_claimants_identity(self):
         event, = extract(f"{A} sues Unknown Services LLC for USD 369.")
         self.assertIsNone(event.borrower_id)
@@ -242,6 +247,14 @@ class EventStoreTest(unittest.TestCase):
         self.assertEqual(IntakeStore(self.path).result(result["id"]), result)
         with self.store.connection() as db, self.assertRaises(sqlite3.IntegrityError):
             db.execute("UPDATE event_observations SET borrower_id='B'")
+
+    def test_workspace_queue_loads_the_source_subject(self):
+        from workspace_data import read_activity
+
+        result = self.process()
+        runs, observations = read_activity(self.store)
+        self.assertEqual(runs[0]["run_id"], result["id"])
+        self.assertEqual(observations[0]["subject"], "Acme Foods LLC")
 
     def test_extractor_version_change_creates_new_run_without_overwriting(self):
         first = self.process()

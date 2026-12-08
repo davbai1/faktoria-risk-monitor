@@ -241,6 +241,15 @@ class PersistenceTest(unittest.TestCase):
         self.assertEqual(retried["status"], "completed")
         self.assertEqual(self.store.result(failed["id"])["status"], "failed")
 
+    def test_automatic_retry_only_creates_a_new_run_after_failure(self):
+        with patch.object(self.registry, "resolve", side_effect=ValueError("Synthetic extraction failure")):
+            failed = self.process()
+        retried = self.process(retry_failed=True)
+        self.assertNotEqual(retried["id"], failed["id"])
+        self.assertEqual(retried["status"], "completed")
+        self.assertEqual(self.store.result(failed["id"])["status"], "failed")
+        self.assertEqual(self.process(retry_failed=True)["id"], retried["id"])
+
     def test_interrupted_attempt_remains_visible_and_can_be_reprocessed(self):
         run_id, created = self.store.accept(article(), self.registry)
         self.assertTrue(created)

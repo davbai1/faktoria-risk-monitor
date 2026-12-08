@@ -1,0 +1,19 @@
+{
+  "interval_minutes": 30,
+  "feeds": [
+    {
+      "id": "bank-of-russia",
+      "name": "Bank of Russia press releases",
+      "url": "https://www.cbr.ru/rss/RssPress"
+    },
+    {
+      "id": "federal-reserve-enforcement",
+      "name": "Federal Reserve enforcement releases",
+      "url": "https://www.federalreserve.gov/feeds/press_enforcement.xml"
+    }
+  ],
+  "search": {
+    "enabled": false,
+    "interval_minutes": 360
+  }
+}

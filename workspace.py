@@ -1,4 +1,4 @@
-"""Server-rendered analyst workspace for the offline monitor."""
+"""Server-rendered analyst workspace for Faktoria."""
 import json
 import re
 from collections import Counter
@@ -8,12 +8,15 @@ from html import escape
 from urllib.parse import quote, urlencode
 
 from risk_v2.contracts import Article
+from risk_v2.rehearsal import rehearsal_articles
 from risk_v2.storage import process_article
 from workspace_data import ACTIONS, CONFLICTS, observation_key, read_activity
 
-ICONS = {"queue": "☷", "intake": "+", "borrowers": "◇", "monitoring": "▥", "replay": "↺"}
+ICONS = {"queue": "☷", "intake": "+", "borrowers": "◇", "monitoring": "▥",
+         "sources": "≋", "rehearsal": "▷", "replay": "↺"}
 NAV = (("queue", "/", "Risk Queue"), ("intake", "/intake", "Article Intake"),
-       ("borrowers", "/borrowers", "Borrowers"), ("monitoring", "/monitoring", "Monitoring"))
+       ("borrowers", "/borrowers", "Borrowers"), ("monitoring", "/monitoring", "Monitoring"),
+       ("sources", "/sources", "News Sources"), ("rehearsal", "/rehearsal", "Defense demo"))
 EVENTS = {"court_claim": "Court claim", "bankruptcy": "Bankruptcy / insolvency",
           "asset_arrest": "Asset freeze", "delayed_wages": "Wage arrears",
           "contract_loss": "Contract loss", "publication_notice": "Publication notice"}
@@ -28,6 +31,12 @@ RELATIONS = {"conflicting_reports": "Reports disagree", "potential_conflict": "P
              "temporal_difference": "Different dates", "source_revision": "Source revision",
              "uncertain_reports": "Uncertain reports", "consistent_reports": "Compatible reports",
              "link_review": "Possible related report"}
+REHEARSAL = {
+    "typical": "Check the defendant’s tax ID and open the court evidence behind the claim.",
+    "hard": "Compare the trade article and its NewsHub repost on the contract loss.",
+    "failure": "Start with the anonymous report. Then add the inspector’s reply and verify the borrower.",
+}
+REHEARSAL_CASE = re.compile(r"/rehearsal/(typical|hard|failure)")
 
 
 def h(value):
@@ -72,7 +81,7 @@ def surface(title, active, body, search=""):
       <div class="shell"><aside class="sidebar">
         <a class="brand" href="/" aria-label="Faktoria home"><span class="brand-mark" aria-hidden="true"></span><span>faktoria</span></a>
         <nav aria-label="Workspace">{''.join(links)}</nav>
-        <div class="sidebar-foot"><a href="/replay"><span class="nav-icon" aria-hidden="true">{ICONS['replay']}</span>Demo replay</a></div>
+        <div class="sidebar-foot"><a href="/replay"><span class="nav-icon" aria-hidden="true">{ICONS['replay']}</span>Classic replay</a></div>
       </aside>
       <main id="main"><header class="topbar"><form action="/" method="get" role="search">
         <label class="sr" for="top-search">Search risk queue</label>
@@ -131,7 +140,7 @@ def queue_page(server, params):
     for item in observations:
         item["conflict_times"] = times
         item["review_state"] = review_state(item, decisions)
-        item["borrower_name"] = server.borrowers.get(item["observation"]["borrower_id"], {}).get("name", "")
+        item["borrower_name"] = borrower_records(server).get(item["observation"]["borrower_id"], {}).get("name", "") or item["subject"]
     views = {
         "open": ("Needs review", [a for a in observations if a["review_state"][0] != "Reviewed"]),
         "conflicts": ("Conflicting evidence", [a for a in observations if a["conflicts"]]),
@@ -190,8 +199,9 @@ def queue_page(server, params):
                 <td>{h(a['source_name'])}</td><td>{chip(*state)}</td><td>{h(date_label(a['started_at']))}</td></tr>""")
         else:
             obs = a["observation"]
+            identity_note = " · identity unresolved" if not obs["borrower_id"] and a["borrower_name"] else ""
             rows.append(f"""<tr><td><a href="{h(run_url(a['run_id'],obs['observation_id'],current_url))}">{h(a['borrower_name'] or 'Identity unresolved')}</a>
-                <small>{h(event_name(obs))}</small></td>
+                <small>{h(event_name(obs) + identity_note)}</small></td>
                 <td>{chip(*a['review_state'])}</td>
                 <td>{h(a['source_name'])}{demo}<small>{h(a['headline'])}</small></td>
                 <td>{h(date_label(a['published_at']))}</td></tr>""")
@@ -199,8 +209,8 @@ def queue_page(server, params):
     if rows:
         results = table(heads, rows, views[view][0])
     elif not observations and not runs and not query:
-        results = empty("Your queue is clear", "Add an article to see matched borrowers, detected events, and evidence to review.",
-                        '<a class="button primary" href="/intake">Add an article</a> <a class="button" href="/intake?example=report">Try an example</a>')
+        results = empty("Your queue is clear", "Matched news and articles you add appear here when an event needs review.",
+                        '<a class="button primary" href="/sources">View news sources</a> <a class="button" href="/intake">Add an article</a>')
     else:
         results = empty("No matching records", "Try another view or clear your filters.", '<a class="button" href="/">Reset filters</a>')
     pager = ""
@@ -232,6 +242,12 @@ def intake_page(server, values=None, error=""):
     categories = "".join(f'<option value="{k}" {"selected" if values.get("source_type") == k else ""}>{label}</option>' for k, label in options)
     notice = f'<p class="notice danger" role="alert">{h(error)}</p>' if error else ""
     body = heading("Article Intake", "Submit a report to match borrowers and extract evidence for review.")
+    examples = ""
+    if getattr(server, "demo_registry", True):
+        examples = """<section class="panel pad"><h2>Try two example reports</h2>
+        <p class="muted">These fictional reports disagree about a filing. Process both, then open either observation to compare them.</p>
+        <div class="example-links"><a class="button" href="/intake?example=report">Load first report</a>
+        <a class="button" href="/intake?example=denial">Load denial</a></div></section>"""
     body += f"""<div class="columns intake"><section class="panel pad">
       <h2>Article details</h2>{notice}
       <form class="form" action="/intake" method="post">
@@ -245,14 +261,33 @@ def intake_page(server, values=None, error=""):
         <label>Article text <span>Optional if a headline is provided</span><textarea name="body" rows="10" maxlength="50000" placeholder="Paste the report text…">{h(values.get('body'))}</textarea></label>
         <div><button class="button primary" type="submit" data-busy="Processing article…">Process article <span aria-hidden="true">→</span></button></div>
       </form></section><aside class="stack"><section class="panel pad"><h2>What happens next</h2>
-      <ol class="steps"><li>Match organizations to the borrower registry.</li><li>Find reported events and retain the original excerpts.</li><li>Open the evidence for analyst review.</li></ol></section>
-      <section class="panel pad"><h2>Try two example reports</h2><p class="muted">These fictional reports disagree about a filing. Process both, then open either observation to compare them.</p>
-      <div class="example-links"><a class="button" href="/intake?example=report">Load first report</a><a class="button" href="/intake?example=denial">Load denial</a></div></section></aside></div>"""
+      <ol class="steps"><li>Match organizations to the borrower registry.</li><li>Find reported events and retain the original excerpts.</li><li>Open the evidence for analyst review.</li></ol>
+      <a class="quiet-link" href="/sources">Automatic news sources →</a></section>{examples}</aside></div>"""
     return surface("Article Intake", "intake", body)
 
 
+def borrower_records(server):
+    registry = getattr(server, "registry_v2", None)
+    return registry.records if registry else server.borrowers
+
+
 def borrower_name(server, identifier):
-    return server.borrowers.get(identifier, {}).get("name", identifier or "Identity unresolved")
+    return borrower_records(server).get(identifier, {}).get("name", identifier or "Identity unresolved")
+
+
+def llm_receipt(result):
+    report = result.get("llm")
+    if not report:
+        return ""
+    labels = {
+        "completed": ("Model check completed", "good"),
+        "abstained": ("Model found no supported additions", "neutral"),
+        "fallback": ("Model unavailable · rules applied", "warning"),
+    }
+    state = labels.get(report["status"], ("Model check", "neutral"))
+    details = f'{report["provider"]} · {report["model"]} · {report["added"]} added · {report["rejected"]} rejected'
+    reason = f'<span>{h(report["reason"])}</span>' if report.get("reason") else ""
+    return f'<div class="notice">{chip(*state)}<span>{h(details)}</span>{reason}</div>'
 
 
 def source_card(source_name, published_at, event, url="", href=""):
@@ -269,9 +304,24 @@ def source_card(source_name, published_at, event, url="", href=""):
         link = f'<a class="quiet-link" href="{h(url)}" target="_blank" rel="noopener noreferrer">Original article ↗</a>'
     if href:
         link += f'<a class="quiet-link" href="{h(href)}">Open observation →</a>'
+    origin = chip("Model-assisted", "info") if event["attributes"].get("extraction_source") == "llm" else ""
     return f"""<article class="source-card"><div class="source-top"><div><h3>{h(source_name)}</h3>
       <time>{h(date_label(published_at, True))}</time></div>{chip(ASSERTIONS.get(event['assertion'], pretty(event['assertion'])), 'warning' if event['assertion'] != 'asserted' else 'info')}</div>
-      <p class="source-claim">{h(claim_name(event['claim']))}</p><blockquote>{excerpt or 'No excerpt available.'}</blockquote><div class="source-links">{link}</div></article>"""
+      <p class="source-claim">{h(claim_name(event['claim']))} {origin}</p><blockquote>{excerpt or 'No excerpt available.'}</blockquote><div class="source-links">{link}</div></article>"""
+
+
+def identity_matches(server, entities):
+    rows = []
+    for entity in entities:
+        if not entity["candidates"]:
+            continue
+        candidates = "".join(f'<li>{h(borrower_name(server, c["borrower_id"]))} '
+                             f'<small>{h(c["borrower_id"])}</small></li>' for c in entity["candidates"])
+        rows.append(f"""<details><summary>{h(entity["span"]["text"])} · {h(pretty(entity["status"]))}
+          · {len(entity["candidates"])} registry matches</summary><ul class="related">{candidates}</ul></details>""")
+    if not rows:
+        return ""
+    return f'<section class="panel pad"><h2>Identity check</h2>{"".join(rows)}</section>'
 
 
 def evidence_page(server, result, event_id="", back="", error=""):
@@ -280,13 +330,17 @@ def evidence_page(server, result, event_id="", back="", error=""):
     event = next((e for e in events if e["observation_id"] == event_id), None)
     if event_id and not event:
         raise ValueError("This event observation could not be found.")
-    back = back if back.startswith("/?") and len(back) < 1600 else "/"
-    base = f'<a class="back quiet-link" href="{h(back)}">← Risk Queue</a>'
+    return_to_sources = back == "/sources"
+    return_to_rehearsal = REHEARSAL_CASE.fullmatch(back)
+    back = back if return_to_sources or return_to_rehearsal or (back.startswith("/?") and len(back) < 1600) else "/"
+    back_label = "Defense demo" if return_to_rehearsal else "News Sources" if return_to_sources else "Risk Queue"
+    base = f'<a class="back quiet-link" href="{h(back)}">← {back_label}</a>'
     if not event:
         body = base + heading(article["headline"] or "Article evidence", article["source_name"])
         labels = {"failed": ("Processing failed", "danger"), "running": ("Processing", "info")}
         state = labels.get(result["status"], ("Processed", "good"))
         body += f'<div class="notice">{chip(*state)} <span>{h(date_label(article["published_at"], True))}</span></div>'
+        body += llm_receipt(result)
         if result["status"] == "failed":
             body += f'<p class="notice danger" role="alert">{h(result["error_message"] or "The article was retained. Processing needs attention.")}</p>'
         if events:
@@ -297,7 +351,11 @@ def evidence_page(server, result, event_id="", back="", error=""):
             title = "No event was detected" if result["stage"] != "identity_only" else "Event extraction has not run"
             message = "This article is available in the intake log." if result["status"] == "completed" else "The original text remains available."
             body += f'<section class="panel">{empty(title, message)}</section>'
-        body += f'<section class="panel pad full-text"><h2>Article text</h2><p>{h(article["body"] or article["headline"])}</p></section>'
+            body += identity_matches(server, result["entities"])
+        original = ""
+        if article["url"].startswith(("https://", "http://")):
+            original = f'<a class="quiet-link" href="{h(article["url"])}" target="_blank" rel="noopener noreferrer">Original article ↗</a>'
+        body += f'<section class="panel pad full-text"><div class="section-head"><h2>Received text</h2>{original}</div><p>{h(article["body"] or article["headline"])}</p></section>'
         return surface("Article evidence", "queue", body)
     comparisons = server.intake.compare(result["id"], event_id)
     related = [c for c in comparisons["comparisons"] if c["relation"] in PRIORITY]
@@ -338,7 +396,10 @@ def evidence_page(server, result, event_id="", back="", error=""):
     participant = participants.get(event["affected_participant_id"], {})
     candidates = participant.get("candidates", [])
     identity = f'<dl>{meta("Borrower", borrower_name(server, event["borrower_id"]))}{meta("Event role", pretty(event["affected_role"]))}'
-    identity += meta("Identity", pretty(participant.get("status", "unresolved"))) + '</dl>'
+    identity += meta("Identity", pretty(participant.get("status", "unresolved")))
+    if not event["borrower_id"] and participant.get("span", {}).get("text"):
+        identity += meta("Name as reported", participant["span"]["text"])
+    identity += '</dl>'
     if candidates:
         identity += '<details><summary>Registry candidates</summary><ul class="related">' + "".join(
             f'<li><strong>{h(borrower_name(server, c["borrower_id"]))}</strong><span>{h(", ".join(pretty(f) for f in c["matched_fields"]) or "Evidence unavailable")}</span>'
@@ -363,7 +424,7 @@ def evidence_page(server, result, event_id="", back="", error=""):
                            for e in events if e["observation_id"] != event_id)
     body += f"""<div class="columns detail"><div class="stack"><section class="panel pad">
       <div class="section-head"><h2>Compare sources</h2><a class="quiet-link" href="{h(run_url(result['id'], back=back))}">Article and events →</a></div>
-      {comparison}<div class="source-grid">{first}</div>{additional}</section>
+      {llm_receipt(result)}{comparison}<div class="source-grid">{first}</div>{additional}</section>
       <section class="panel pad"><h2>Activity</h2><ol class="timeline">{activity}</ol></section>
       {f'<section class="panel pad"><h2>Other observations in this article</h2><ul class="related">{other_events}</ul></section>' if other_events else ''}
       </div><aside class="stack"><section class="panel pad"><h2>Identity</h2>{identity}</section>
@@ -383,8 +444,9 @@ def evidence_page(server, result, event_id="", back="", error=""):
 
 
 def borrowers_page(server, params, borrower_id=None):
+    borrowers = borrower_records(server)
     if borrower_id:
-        borrower = server.borrowers.get(borrower_id)
+        borrower = borrowers.get(borrower_id)
         if not borrower:
             raise ValueError("Borrower could not be found.")
         latest = server.reviews.latest()
@@ -408,7 +470,7 @@ def borrowers_page(server, params, borrower_id=None):
         body += '</dl></section></div>'
         return surface("Borrower details", "borrowers", body)
     query = params.get("q", "")[:160].strip()
-    values = sorted(server.borrowers.values(), key=lambda b: b["name"].casefold())
+    values = sorted(borrowers.values(), key=lambda b: b["name"].casefold())
     if query:
         values = [b for b in values if query.casefold() in " ".join(
             str(b.get(field) or "") for field in ("name", "tax_id", "borrower_id", "city")).casefold()]
@@ -495,16 +557,156 @@ def monitoring_page(server, params):
     return surface("Monitoring", "monitoring", body)
 
 
+def sources_page(server):
+    poller = getattr(server, "poller", None)
+    status = poller.status() if poller else {"enabled": False, "running": False, "sources": []}
+    llm = getattr(server.intake, "llm", None)
+    model = f"{llm.provider} · {llm.model}" if llm else "Rules only"
+    running = status["running"]
+    action = ""
+    if status["enabled"]:
+        action = f"""<form action="/sources/check" method="post">
+          <input type="hidden" name="token" value="{h(server.token)}">
+          <button class="button primary" type="submit" {'disabled' if running else ''}>
+            {'Checking…' if running else 'Check sources now'}</button></form>"""
+    body = heading("News Sources", "Check automatic collection, recent results, and article analysis.", action)
+    state = ("Checking", "info") if running else ("Scheduled", "good") if status["enabled"] else ("Off", "neutral")
+    schedule = f'Next check {date_label(status["next_check"], True)}' if status.get("next_check") else ""
+    refresh = ' <a class="quiet-link" href="/sources">Refresh status</a>' if running else ""
+    polling = " data-source-polling" if running else ""
+    body += f"""<div class="notice" role="status"{polling}>{chip(*state)}<span>{h(schedule)}</span>{refresh}</div>
+      <div class="metrics source-metrics"><section class="metric">
+        <span>Configured sources</span><strong>{len(status["sources"])}</strong>
+        <small>{h(f'Feed interval · {status["interval_minutes"]} min' if status["enabled"] else 'Add a sources configuration at startup')}</small>
+      </section><section class="metric"><span>Article analysis</span><strong>{h(model)}</strong>
+        <small>{'Review model checks on each article' if llm else 'Enable a model at startup'}</small>
+      </section></div>"""
+    rows = []
+    kinds = {"feed": "RSS / Atom", "rss": "RSS / Atom", "demo": "Fictional test source",
+             "brave": "Brave News search", "search": "Brave News search"}
+    for source in status["sources"]:
+        when = date_label(source.get("last_checked"), True) if source.get("last_checked") else "Awaiting first check"
+        next_check = "Next " + date_label(source["next_check"], True) if source.get("next_check") else ""
+        if source.get("error"):
+            health = chip("Check failed", "warning") + f'<small>{h(source["error"])}</small>'
+            if source.get("last_success"):
+                health += f'<small>Last successful {h(date_label(source["last_success"], True))}</small>'
+        else:
+            health = chip("Fetched", "good") if source.get("last_success") else chip("Pending")
+        metrics = (f'{source.get("processed", 0)} added · {source.get("duplicates", 0)} already seen'
+                   f' · {source.get("skipped", 0)} skipped') if source.get("last_checked") else "—"
+        count_notes = []
+        if source.get("invalid"):
+            count_notes.append(f'{source["invalid"]} invalid entries')
+        if source.get("truncated"):
+            count_notes.append(f'{source["truncated"]} beyond check limit')
+        metrics_cell = f'{h(metrics)}<small>{h(" · ".join(count_notes))}</small>' if count_notes else h(metrics)
+        rows.append(f"""<tr><td><strong>{h(source["name"])}</strong><small>{h(kinds.get(source["kind"], pretty(source["kind"])))}</small></td>
+          <td>{health}</td><td>{h(when)}<small>{h(next_check)}</small></td><td>{metrics_cell}</td></tr>""")
+    if rows:
+        body += f"""<section class="panel"><div class="panel-toolbar"><h2>Source status</h2>
+          <a class="quiet-link" href="/?view=intake">View intake log →</a></div>
+          {table(("Source", "Last result", "Schedule", "Articles in last check"), rows, "Source status")}</section>"""
+    else:
+        placeholder = empty("No automatic sources", "Enable feeds or the example source in the sources configuration.",
+                            '<a class="button" href="/intake">Add an article</a>')
+        body += f'<section class="panel">{placeholder}</section>'
+    return surface("News Sources", "sources", body)
+
+
+def rehearsal_index(server):
+    body = heading("Defense demo", "The three course cases, processed in the current workspace.")
+    if not getattr(server, "demo_registry", True):
+        body += f'<section class="panel">{empty("Course registry required", "Open the demo with the bundled fictional borrower registry.")}</section>'
+        return surface("Defense demo", "rehearsal", body)
+    cases = []
+    for case_id, description in REHEARSAL.items():
+        scenario = server.scenarios[case_id]
+        cases.append(f"""<li class="panel pad rehearsal-case"><div>
+          <h2>{h(scenario["label"])}</h2><p>{h(description)}</p></div>
+          <a class="button" href="/rehearsal/{case_id}" aria-label="{h('Open ' + scenario['label'])}">Open case →</a></li>""")
+    body += f'<ol class="rehearsal-list">{"".join(cases)}</ol>'
+    return surface("Defense demo", "rehearsal", body)
+
+
+def rehearsal_runs(server, case_id, stage="sources"):
+    return [(article, server.intake.latest_article_run(article, server.registry_v2))
+            for article in rehearsal_articles(case_id, stage)]
+
+
+def rehearsal_form(server, path, stage, label):
+    return f"""<form action="{h(path)}" method="post">
+      <input type="hidden" name="token" value="{h(server.token)}">
+      <input type="hidden" name="stage" value="{h(stage)}">
+      <button class="button primary" type="submit" data-busy="Processing…">{h(label)}</button></form>"""
+
+
+def rehearsal_documents(items, path):
+    rows = []
+    for article, run in items:
+        title = article.headline or article.source_name
+        if not run:
+            rows.append(f"<tr><td>{h(title)}<small>{h(article.source_name)}</small></td><td>Ready to load</td></tr>")
+            continue
+        url = run_url(run["id"], back=path)
+        if run["status"] == "completed":
+            events = (
+                f'<a href="{h(run_url(run["id"], e["observation_id"], path))}">{h(event_name(e))}</a>'
+                + (" · identity unresolved" if not e["borrower_id"] else "")
+                for e in run["events"]
+            )
+            result = "<br>".join(events)
+            if not result:
+                ambiguous = max((len(e["candidates"]) for e in run["entities"] if e["status"] == "ambiguous"), default=0)
+                result = f"Identity unresolved · {ambiguous} possible borrowers" if ambiguous else "No event extracted"
+        else:
+            result = chip("Processing failed", "warning") if run["status"] == "failed" else chip("Processing", "info")
+        rows.append(f'<tr><td><a href="{h(url)}">{h(title)}</a><small>{h(article.source_name)}</small></td><td>{result}</td></tr>')
+    return table(("Publication", "Result"), rows, "Replayed publications")
+
+
+def rehearsal_page(server, case_id):
+    path = "/rehearsal/" + case_id
+    title = server.scenarios[case_id]["label"]
+    sources = rehearsal_runs(server, case_id)
+    ready = all(run and run["status"] == "completed" for _, run in sources)
+    load = "Load anonymous report" if case_id == "failure" else "Load publications" if case_id == "hard" else "Load court notice"
+    action = rehearsal_form(server, path, "sources", load) if not ready else ""
+    back = '<a class="back quiet-link" href="/rehearsal">← All three cases</a>'
+    body = back + heading(title, REHEARSAL[case_id], action)
+    body += f'<section class="panel">{rehearsal_documents(sources, path)}</section>'
+    if case_id == "hard":
+        body += '<p class="notice">NewsHub republishes the Retail &amp; Food Journal report. Both source records are available here.</p>'
+    if case_id == "failure" and ready:
+        followup = rehearsal_runs(server, case_id, "followup")
+        followup_ready = all(run and run["status"] == "completed" for _, run in followup)
+        reveal = "" if followup_ready else rehearsal_form(server, path, "followup", "Add inspector’s reply")
+        followup_table = rehearsal_documents(followup, path) if any(run for _, run in followup) else ""
+        body += f"""<section class="panel rehearsal-followup">
+            <div class="panel-toolbar"><h2>Inspector’s reply</h2>{reveal}</div>
+            {followup_table}</section>"""
+    return surface(title, "rehearsal", body)
+
+
 def get_page(handler, path, params):
     server = handler.server
     if path == "/":
         return handler.send(200, queue_page(server, params))
     if path == "/intake":
         example = params.get("example")
-        values = example_article(server, example) if example in {"report", "denial"} else None
+        can_load_example = getattr(server, "demo_registry", True) and example in {"report", "denial"}
+        values = example_article(server, example) if can_load_example else None
         return handler.send(200, intake_page(server, values))
     if path == "/monitoring":
         return handler.send(200, monitoring_page(server, params))
+    if path == "/sources":
+        return handler.send(200, sources_page(server))
+    if path == "/rehearsal":
+        return handler.send(200, rehearsal_index(server))
+    if rehearsal := REHEARSAL_CASE.fullmatch(path):
+        if getattr(server, "demo_registry", True):
+            return handler.send(200, rehearsal_page(server, rehearsal[1]))
+        return handler.send(404, rehearsal_index(server))
     if path == "/borrowers":
         return handler.send(200, borrowers_page(server, params))
     match = re.fullmatch(r"/evidence/([0-9a-f]{32})(?:/(e[1-9][0-9]{0,2}))?", path)
@@ -521,6 +723,21 @@ def get_page(handler, path, params):
 
 def post_page(handler, path, fields):
     server = handler.server
+    if rehearsal := REHEARSAL_CASE.fullmatch(path):
+        case_id, stage = rehearsal[1], fields.get("stage")
+        if not getattr(server, "demo_registry", True):
+            return handler.send(404, rehearsal_index(server))
+        if stage != "sources" and (case_id != "failure" or stage != "followup"):
+            return handler.send(400, "Invalid course replay stage.", "text/plain")
+        if stage == "followup" and not all(run and run["status"] == "completed" for _, run in rehearsal_runs(server, case_id)):
+            return handler.send(409, rehearsal_page(server, case_id))
+        for article in rehearsal_articles(case_id, stage):
+            process_article(server.intake, server.registry_v2, article, retry_failed=True)
+        return handler.send(303, "", location=path)
+    if path == "/sources/check":
+        if poller := getattr(server, "poller", None):
+            poller.trigger()
+        return handler.send(303, "", location="/sources")
     if path == "/intake":
         data = {k: fields[k] for k in ("headline", "body", "source_name", "source_type", "published_at", "url") if k in fields}
         try:

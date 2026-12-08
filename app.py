@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Run the offline Faktoria Risk Monitor from any working directory."""
+"""Run Faktoria Risk Monitor and its optional news collector."""
 import argparse
 import hmac
+import json
 import re
 import secrets
 import tempfile
@@ -14,8 +15,9 @@ import store
 import views
 from workspace import get_page, post_page
 from workspace_data import ReviewJournal
+from risk_v2.feeds import FeedPoller
 from risk_v2.resolver import Registry
-from risk_v2.storage import IntakeStore
+from risk_v2.storage import IntakeStore, process_article
 from engine import MODEL_VERSION
 
 DEFAULT_DB = Path.home() / ".faktoria-risk-monitor" / "monitor-v1.sqlite3"
@@ -163,6 +165,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=DEFAULT_DB, help="Local SQLite path")
     parser.add_argument("--v2-db", type=Path, help="Local V2 article and observation database")
+    parser.add_argument("--borrowers-csv", type=Path, help="V2 borrower registry CSV (defaults to the fictional course registry)")
+    parser.add_argument("--sources", type=Path, help="JSON configuration for automatic news collection")
+    parser.add_argument("--poll-once", action="store_true", help="Check configured news sources once, print the result and exit")
     parser.add_argument("--port", type=int, default=8765, help="Loopback port (default 8765)")
     parser.add_argument("--check", action="store_true", help="Run the four rehearsal sources in a temporary database and exit")
     parser.add_argument("--import-csv", type=Path, metavar="MENTIONS", help="Import source CSV against the included registry, then exit")
@@ -170,10 +175,10 @@ def main():
     if args.check:
         smoke()
         return
-    args.db.parent.mkdir(exist_ok=True, parents=True)
-    store.initialize(args.db)
-    borrowers = store.registry()
     if args.import_csv:
+        args.db.parent.mkdir(exist_ok=True, parents=True)
+        store.initialize(args.db)
+        borrowers = store.registry()
         rows = store.read_csv(args.import_csv)
         required = {"mention_id", "matched_borrower_id", "timestamp", "headline", "snippet", "source_type", "source_name"}
         if not rows or not required.issubset(rows[0]):
@@ -183,28 +188,48 @@ def main():
         return
     v2_path = args.v2_db or (args.db.with_name("monitor-v2.sqlite3") if args.db == DEFAULT_DB else
                              args.db.with_name(args.db.stem + "-v2.sqlite3"))
+    if args.poll_once and not args.sources:
+        parser.error("--poll-once requires --sources.")
     v2_path.parent.mkdir(exist_ok=True, parents=True)
     try:
+        registry_v2 = Registry.from_csv(args.borrowers_csv or store.SOURCES / "borrowers.csv")
         intake = IntakeStore(v2_path)
-        registry_v2 = Registry.from_csv(store.SOURCES / "borrowers.csv")
+        poller = FeedPoller(
+            args.sources,
+            v2_path.with_name(v2_path.stem + "-sources.sqlite3"),
+            registry_v2,
+            lambda article: process_article(intake, registry_v2, article, retry_failed=True),
+        )
+        if args.borrowers_csv and any(source.kind == "demo" for source in poller.sources):
+            parser.error("Use a fictional test source with the built-in course registry.")
+        if args.poll_once:
+            poller.run_once()
+            print(json.dumps(poller.status(), ensure_ascii=False, indent=2))
+            return
         reviews = ReviewJournal(v2_path.with_name(v2_path.stem + "-reviews.sqlite3"))
-    except ValueError as error:
-        parser.error(f"{v2_path}: {error}")
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    args.db.parent.mkdir(exist_ok=True, parents=True)
+    store.initialize(args.db)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Monitor)
     server.db_path = args.db
-    server.borrowers = borrowers
+    server.borrowers = store.registry()
     server.registry_v2 = registry_v2
+    server.demo_registry = args.borrowers_csv is None
     server.intake = intake
+    server.poller = poller
     server.reviews = reviews
     server.scenarios = store.fixtures()
     server.token = secrets.token_urlsafe(24)
     print(f"Faktoria Risk Monitor  ·  http://127.0.0.1:{server.server_port}", flush=True)
     print(f"Articles: {v2_path}  ·  Analyst reviews: {reviews.path}  ·  Stop with Ctrl+C", flush=True)
     try:
+        poller.start()
         server.serve_forever()
     except KeyboardInterrupt:
         pass
     finally:
+        poller.stop()
         server.server_close()
 
 

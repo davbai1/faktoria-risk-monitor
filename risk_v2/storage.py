@@ -4,12 +4,13 @@ import sqlite3
 import uuid
 from contextlib import closing, contextmanager
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from .contracts import Article, canonical, digest
 from .resolver import CONFIG, RESOLVER_VERSION
 from .extractor import EXTRACTOR_CONFIG, EXTRACTOR_VERSION, extract_events
 from .comparison import COMPARISON_VERSION, compare_observations
+from .llm import ModelExtractor
 from .migrations import SCHEMA_VERSION, add_event_schema, backup_schema1
 
 APPLICATION_ID = 0x46524D32  # FRM2
@@ -62,12 +63,21 @@ def new_id():
 
 
 class IntakeStore:
-    def __init__(self, path, migrate=False):
+    def __init__(self, path, migrate=False, llm=None):
+        self.llm = ModelExtractor.from_env() if llm is None else llm
         self.path = str(path)
         self.migration_backup = None
         if self.path == ":memory:":
             raise ValueError("Use a file-backed V2 database so intake survives process failure.")
         self.initialize(migrate)
+        if self.llm:
+            # Optional metadata column is compatible with older, column-named inserts.
+            # Only model-enabled stores upgrade it; deterministic archives stay identical.
+            with self.connection() as db, db:
+                db.execute("BEGIN IMMEDIATE")
+                columns = {r[1] for r in db.execute("PRAGMA table_info(processing_runs)")}
+                if "llm_report_json" not in columns:
+                    db.execute("ALTER TABLE processing_runs ADD COLUMN llm_report_json TEXT")
 
     @contextmanager
     def connection(self):
@@ -112,7 +122,7 @@ class IntakeStore:
             db.execute(f"PRAGMA application_id={APPLICATION_ID}")
             add_event_schema(db)
 
-    def accept(self, article, registry, request_key=None, reprocess=False):
+    def accept(self, article, registry, request_key=None, reprocess=False, *, retry_failed=False):
         """Persist source before extraction; atomically reserve a single processing attempt."""
         if not isinstance(article, Article):
             raise ValueError("Use a validated Article for intake.")
@@ -146,12 +156,21 @@ class IntakeStore:
             db.execute("INSERT OR IGNORE INTO registry_snapshots VALUES(?,?,?)",
                        (registry.snapshot_hash, registry.snapshot, now()))
             pipeline_config = {"resolver": CONFIG, "extractor": EXTRACTOR_CONFIG, "extractor_version": EXTRACTOR_VERSION}
+            if self.llm:
+                pipeline_config["llm"] = self.llm.config()
             config_hash = digest(pipeline_config)
-            previous = db.execute("""SELECT id FROM processing_runs WHERE revision_id=? AND registry_hash=?
+            previous = db.execute("""SELECT id,status,started_at FROM processing_runs WHERE revision_id=? AND registry_hash=?
                 AND resolver_version=? AND config_hash=? AND extractor_version=? ORDER BY rowid DESC LIMIT 1""",
                                   (revision_id, registry.snapshot_hash, RESOLVER_VERSION, config_hash, EXTRACTOR_VERSION)).fetchone()
             if previous and not reprocess:
-                return previous[0], False
+                stale = (retry_failed and previous["status"] == "running" and
+                         datetime.fromisoformat(previous["started_at"]) < datetime.now(timezone.utc) - timedelta(minutes=30))
+                if stale:
+                    db.execute("""UPDATE processing_runs SET status='failed',finished_at=?,error_code=?,error_message=?
+                                  WHERE id=? AND status='running'""",
+                               (now(), "interrupted", "The earlier processing attempt did not finish.", previous["id"]))
+                elif not retry_failed or previous["status"] != "failed":
+                    return previous["id"], False
             run_id = new_id()
             db.execute("""INSERT INTO processing_runs
                 (id,revision_id,registry_hash,resolver_version,config_hash,config_json,started_at,status,extractor_version)
@@ -159,7 +178,7 @@ class IntakeStore:
                        (run_id, revision_id, registry.snapshot_hash, RESOLVER_VERSION, config_hash, canonical(pipeline_config), now(), EXTRACTOR_VERSION))
             return run_id, True
 
-    def complete(self, run_id, mentions, observations=()):
+    def complete(self, run_id, mentions, observations=(), llm_report=None):
         with self.connection() as db, db:
             db.execute("BEGIN IMMEDIATE")
             run = db.execute("SELECT status,revision_id FROM processing_runs WHERE id=?", (run_id,)).fetchone()
@@ -207,6 +226,8 @@ class IntakeStore:
                            (run_id, observation.observation_id, observation.event_type, observation.claim,
                             observation.borrower_id, observation.affected_participant_id,
                             observation.counterparty_participant_id, canonical(asdict(observation))))
+            if llm_report is not None:
+                db.execute("UPDATE processing_runs SET llm_report_json=? WHERE id=?", (canonical(llm_report), run_id))
             db.execute("UPDATE processing_runs SET status='completed',finished_at=? WHERE id=?", (now(), run_id))
 
     def fail(self, run_id, error):
@@ -221,6 +242,9 @@ class IntakeStore:
             if not run:
                 raise ValueError("Unknown processing run.")
             result = dict(run)
+            llm_report = result.pop("llm_report_json", None)
+            if llm_report:
+                result["llm"] = json.loads(llm_report)
             revision = db.execute("SELECT * FROM publication_revisions WHERE id=?", (run["revision_id"],)).fetchone()
             result.update(publication_id=revision["publication_id"], revision_number=revision["revision_number"],
                           article=json.loads(revision["payload_json"]), ingested_at=revision["ingested_at"],
@@ -297,18 +321,33 @@ class IntakeStore:
                 raise ValueError("Unknown publication revision.")
             return Article.from_mapping(json.loads(row[0]))
 
+    def latest_article_run(self, article, registry):
+        with self.connection() as db:
+            row = db.execute("""SELECT r.id FROM processing_runs r
+                JOIN publication_revisions v ON v.id=r.revision_id
+                JOIN publications p ON p.id=v.publication_id
+                WHERE p.publication_key=? AND v.payload_hash=? AND r.registry_hash=?
+                ORDER BY r.rowid DESC LIMIT 1""",
+                             (article.publication_key, article.payload_hash, registry.snapshot_hash)).fetchone()
+        return self.result(row[0]) if row else None
+
     def runs(self):
         with self.connection() as db:
             return [dict(row) for row in db.execute(
                 "SELECT id,revision_id,status,started_at,finished_at,error_code FROM processing_runs ORDER BY rowid DESC")]
 
 
-def process_article(store, registry, article, request_key=None, reprocess=False):
-    run_id, created = store.accept(article, registry, request_key, reprocess)
+def process_article(store, registry, article, request_key=None, reprocess=False, *, retry_failed=False):
+    run_id, created = store.accept(article, registry, request_key, reprocess, retry_failed=retry_failed)
     if created:
         try:
             mentions = registry.resolve(article)
-            store.complete(run_id, mentions, extract_events(article, mentions))
+            observations = extract_events(article, mentions)
+            if store.llm:
+                observations, report = store.llm.supplement(article, mentions, observations)
+                store.complete(run_id, mentions, observations, report)
+            else:
+                store.complete(run_id, mentions, observations)
         except Exception as error:
             # The input is already committed. Keep the failed attempt visible and retryable.
             store.fail(run_id, error)

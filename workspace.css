@@ -287,3 +287,16 @@ summary { color: var(--blue); font-weight: 550; cursor: pointer; }
 }
 
 .source-links { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.source-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.source-metrics .metric small { font-size: .79rem; color: #48607b; }
+.source-metrics .metric:last-child strong {
+    font-size: clamp(1.05rem, 2.4vw, 1.65rem);
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+}
+.intake .steps + .quiet-link { display: inline-block; margin-top: 14px; }
+.rehearsal-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.rehearsal-case { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.rehearsal-case h2 { margin-bottom: 5px; }
+.rehearsal-case p { color: var(--muted); }
+.rehearsal-followup { margin-top: 17px; }
