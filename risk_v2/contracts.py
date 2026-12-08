@@ -155,3 +155,23 @@ class EntityMention:
     selected_borrower_id: Optional[str]
     candidates: Tuple[Candidate, ...]
     warnings: Tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class EventObservation:
+    """What one source says; neither an established fact nor a credit decision."""
+    observation_id: str
+    event_type: str
+    claim: str
+    affected_participant_id: Optional[str]
+    borrower_id: Optional[str]
+    affected_role: str
+    counterparty_participant_id: Optional[str]
+    counterparty_borrower_id: Optional[str]
+    assertion: str
+    event_status: str
+    temporal_context: str
+    event_date: Optional[str]
+    attributes: dict
+    evidence_spans: Tuple[Span, ...]
+    review_reasons: Tuple[str, ...]

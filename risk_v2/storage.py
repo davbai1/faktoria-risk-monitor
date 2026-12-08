@@ -8,9 +8,11 @@ from datetime import datetime, timezone
 
 from .contracts import Article, canonical, digest
 from .resolver import CONFIG, RESOLVER_VERSION
+from .extractor import EXTRACTOR_CONFIG, EXTRACTOR_VERSION, extract_events
+from .comparison import COMPARISON_VERSION, compare_observations
+from .migrations import SCHEMA_VERSION, add_event_schema, backup_schema1
 
 APPLICATION_ID = 0x46524D32  # FRM2
-SCHEMA_VERSION = 1
 SCHEMA = (
     """CREATE TABLE publications (
         id TEXT PRIMARY KEY, publication_key TEXT NOT NULL UNIQUE,
@@ -60,11 +62,12 @@ def new_id():
 
 
 class IntakeStore:
-    def __init__(self, path):
+    def __init__(self, path, migrate=False):
         self.path = str(path)
+        self.migration_backup = None
         if self.path == ":memory:":
             raise ValueError("Use a file-backed V2 database so intake survives process failure.")
-        self.initialize()
+        self.initialize(migrate)
 
     @contextmanager
     def connection(self):
@@ -73,17 +76,24 @@ class IntakeStore:
             db.execute("PRAGMA foreign_keys=ON")
             yield db
 
-    def initialize(self):
+    def initialize(self, migrate=False):
         with self.connection() as db, db:
             db.execute("BEGIN IMMEDIATE")
             app_id = db.execute("PRAGMA application_id").fetchone()[0]
             version = db.execute("PRAGMA user_version").fetchone()[0]
             tables = db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
-            if app_id == APPLICATION_ID and version == SCHEMA_VERSION:
+            if app_id == APPLICATION_ID and version in (1, SCHEMA_VERSION):
                 expected = {"publications", "publication_revisions", "intake_requests", "registry_snapshots",
                             "processing_runs", "entity_mentions", "entity_candidates"}
+                if version == SCHEMA_VERSION:
+                    expected.add("event_observations")
                 if {row[0] for row in tables} != expected:
                     raise ValueError("V2 schema is incomplete; restore a verified database backup.")
+                if version == 1:
+                    if not migrate:
+                        raise ValueError("This V2 database needs an explicit upgrade: run the 'migrate' subcommand first.")
+                    self.migration_backup = backup_schema1(self.path)
+                    add_event_schema(db)
                 return
             if tables or app_id or version:
                 raise ValueError("Refusing to modify a V1, unknown, or unsupported-version database. Use a new V2 path.")
@@ -100,7 +110,7 @@ class IntakeStore:
             db.execute("""CREATE TRIGGER retain_runs BEFORE DELETE ON processing_runs
                           BEGIN SELECT RAISE(ABORT, 'Processing history must be retained'); END""")
             db.execute(f"PRAGMA application_id={APPLICATION_ID}")
-            db.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
+            add_event_schema(db)
 
     def accept(self, article, registry, request_key=None, reprocess=False):
         """Persist source before extraction; atomically reserve a single processing attempt."""
@@ -135,20 +145,21 @@ class IntakeStore:
                 db.execute("INSERT INTO intake_requests VALUES(?,?,?)", (request_key, payload_hash, revision_id))
             db.execute("INSERT OR IGNORE INTO registry_snapshots VALUES(?,?,?)",
                        (registry.snapshot_hash, registry.snapshot, now()))
-            config_hash = digest(CONFIG)
+            pipeline_config = {"resolver": CONFIG, "extractor": EXTRACTOR_CONFIG, "extractor_version": EXTRACTOR_VERSION}
+            config_hash = digest(pipeline_config)
             previous = db.execute("""SELECT id FROM processing_runs WHERE revision_id=? AND registry_hash=?
-                AND resolver_version=? AND config_hash=? ORDER BY rowid DESC LIMIT 1""",
-                                  (revision_id, registry.snapshot_hash, RESOLVER_VERSION, config_hash)).fetchone()
+                AND resolver_version=? AND config_hash=? AND extractor_version=? ORDER BY rowid DESC LIMIT 1""",
+                                  (revision_id, registry.snapshot_hash, RESOLVER_VERSION, config_hash, EXTRACTOR_VERSION)).fetchone()
             if previous and not reprocess:
                 return previous[0], False
             run_id = new_id()
             db.execute("""INSERT INTO processing_runs
-                (id,revision_id,registry_hash,resolver_version,config_hash,config_json,started_at,status)
-                VALUES(?,?,?,?,?,?,?,'running')""",
-                       (run_id, revision_id, registry.snapshot_hash, RESOLVER_VERSION, config_hash, canonical(CONFIG), now()))
+                (id,revision_id,registry_hash,resolver_version,config_hash,config_json,started_at,status,extractor_version)
+                VALUES(?,?,?,?,?,?,?,'running',?)""",
+                       (run_id, revision_id, registry.snapshot_hash, RESOLVER_VERSION, config_hash, canonical(pipeline_config), now(), EXTRACTOR_VERSION))
             return run_id, True
 
-    def complete(self, run_id, mentions):
+    def complete(self, run_id, mentions, observations=()):
         with self.connection() as db, db:
             db.execute("BEGIN IMMEDIATE")
             run = db.execute("SELECT status,revision_id FROM processing_runs WHERE id=?", (run_id,)).fetchone()
@@ -156,14 +167,18 @@ class IntakeStore:
                 raise ValueError("Processing attempt is missing or already finished.")
             payload = json.loads(db.execute("SELECT payload_json FROM publication_revisions WHERE id=?",
                                             (run["revision_id"],)).fetchone()[0])
+            def validate_span(span):
+                if (span.field not in {"headline", "body"} or not 0 <= span.start < span.end <= len(payload[span.field])
+                        or payload[span.field][span.start:span.end] != span.text):
+                    raise ValueError("Evidence span must match the immutable article text.")
+
+            parties = {mention.participant_id: mention for mention in mentions}
             for mention in mentions:
                 if mention.selected_borrower_id is not None and mention.selected_borrower_id not in {
                         c.borrower_id for c in mention.candidates if not c.conflicts}:
                     raise ValueError("Selected borrower must be a nonconflicting candidate.")
                 for span in (mention.span,) + tuple(s for c in mention.candidates for s in c.evidence_spans):
-                    if (span.field not in {"headline", "body"} or not 0 <= span.start < span.end <= len(payload[span.field])
-                            or payload[span.field][span.start:span.end] != span.text):
-                        raise ValueError("Evidence span must match the immutable article text.")
+                    validate_span(span)
                 data = asdict(mention)
                 candidates = data.pop("candidates")
                 db.execute("INSERT INTO entity_mentions VALUES(?,?,?,?,?)",
@@ -171,6 +186,27 @@ class IntakeStore:
                 for candidate in candidates:
                     db.execute("INSERT INTO entity_candidates VALUES(?,?,?,?,?)",
                                (run_id, mention.participant_id, candidate["borrower_id"], candidate["rank_score"], canonical(candidate)))
+            for observation in observations:
+                if not observation.evidence_spans:
+                    raise ValueError("Every event observation needs source evidence.")
+                for span in observation.evidence_spans:
+                    validate_span(span)
+                party = parties.get(observation.affected_participant_id)
+                if observation.borrower_id != (party.selected_borrower_id if party else None):
+                    raise ValueError("Event borrower must agree with the affected participant's verified identity.")
+                if observation.affected_participant_id and not party:
+                    raise ValueError("Event participant is missing from this processing run.")
+                if observation.counterparty_participant_id and observation.counterparty_participant_id not in parties:
+                    raise ValueError("Event counterparty is missing from this processing run.")
+                counterparty = parties.get(observation.counterparty_participant_id)
+                if observation.counterparty_borrower_id != (counterparty.selected_borrower_id if counterparty else None):
+                    raise ValueError("Event counterparty must agree with its verified identity.")
+                if observation.assertion not in {"asserted", "negated", "alleged", "uncertain", "retracted"}:
+                    raise ValueError("Unsupported event assertion.")
+                db.execute("INSERT INTO event_observations VALUES(?,?,?,?,?,?,?,?)",
+                           (run_id, observation.observation_id, observation.event_type, observation.claim,
+                            observation.borrower_id, observation.affected_participant_id,
+                            observation.counterparty_participant_id, canonical(asdict(observation))))
             db.execute("UPDATE processing_runs SET status='completed',finished_at=? WHERE id=?", (now(), run_id))
 
     def fail(self, run_id, error):
@@ -202,8 +238,56 @@ class IntakeStore:
             result["same_content_revisions"] = [row[0] for row in db.execute(
                 "SELECT id FROM publication_revisions WHERE content_hash=? AND id!=? ORDER BY id",
                 (revision["content_hash"], revision["id"]))]
-            result["stage"] = "identity_only"
+            result["events"] = [json.loads(row[0]) for row in db.execute(
+                "SELECT details_json FROM event_observations WHERE run_id=? ORDER BY rowid", (run_id,))]
+            result["stage"] = "event_observations" if run["extractor_version"] else "identity_only"
+            if run["status"] != "completed":
+                result["recommended_queue"] = "processing_attention"
+            elif not run["extractor_version"]:
+                result["recommended_queue"] = "not_evaluated"
+            else:
+                result["recommended_queue"] = "review" if result["events"] else "unclassified"
             return result
+
+    def compare(self, run_id, observation_id, limit=100):
+        """Versioned review aid over latest completed attempts; never mutates evidence."""
+        if not isinstance(limit, int) or not 1 <= limit <= 500:
+            raise ValueError("Comparison limit must be between 1 and 500.")
+        with self.connection() as db:
+            db.execute("BEGIN")
+            query = """SELECT o.run_id,o.observation_id,o.details_json,r.extractor_version,r.revision_id,
+                v.publication_id,v.content_hash,v.payload_json,p.source_key
+                FROM event_observations o JOIN processing_runs r ON r.id=o.run_id
+                JOIN publication_revisions v ON v.id=r.revision_id
+                JOIN publications p ON p.id=v.publication_id"""
+            target = db.execute(query + " WHERE o.run_id=? AND o.observation_id=? AND r.status='completed'",
+                                (run_id, observation_id)).fetchone()
+            if not target:
+                raise ValueError("Unknown completed event observation.")
+
+            def unpack(row):
+                data = dict(row)
+                data["observation"] = json.loads(data.pop("details_json"))
+                source = json.loads(data.pop("payload_json"))
+                data["source_name"] = source["source_name"]
+                data["published_at"] = source["published_at"]
+                return data
+
+            target = unpack(target)
+            candidates = db.execute(query + """ WHERE r.status='completed'
+                AND NOT (o.run_id=? AND o.observation_id=?)
+                AND ((o.borrower_id=? AND o.event_type=?) OR v.publication_id=?)
+                AND NOT EXISTS (SELECT 1 FROM processing_runs newer WHERE newer.revision_id=r.revision_id
+                                AND newer.status='completed' AND newer.rowid>r.rowid)
+                ORDER BY r.rowid DESC,o.rowid LIMIT ?""",
+                                    (run_id, observation_id, target["observation"]["borrower_id"],
+                                     target["observation"]["event_type"], target["publication_id"], limit + 1)).fetchall()
+            comparisons = []
+            for row in candidates[:limit]:
+                other = unpack(row)
+                comparisons.append({"other": other, **compare_observations(target, other)})
+            return {"target": target, "comparisons": comparisons, "truncated": len(candidates) > limit,
+                    "comparison_version": COMPARISON_VERSION, "credit_action": "none"}
 
     def article_for_revision(self, revision_id):
         with self.connection() as db:
@@ -222,7 +306,8 @@ def process_article(store, registry, article, request_key=None, reprocess=False)
     run_id, created = store.accept(article, registry, request_key, reprocess)
     if created:
         try:
-            store.complete(run_id, registry.resolve(article))
+            mentions = registry.resolve(article)
+            store.complete(run_id, mentions, extract_events(article, mentions))
         except Exception as error:
             # The input is already committed. Keep the failed attempt visible and retryable.
             store.fail(run_id, error)

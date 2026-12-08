@@ -188,7 +188,7 @@ class PersistenceTest(unittest.TestCase):
         self.assertEqual(first, self.process(request_key="request-1"))
         self.assertEqual(first, IntakeStore(self.path).result(first["id"]))
         self.assertEqual(self.count("processing_runs"), 1)
-        self.assertEqual(first["stage"], "identity_only")
+        self.assertEqual(first["stage"], "event_observations")
 
     def test_request_key_cannot_be_reused_for_different_content(self):
         self.process(request_key="request-1")
