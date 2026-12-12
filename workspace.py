@@ -559,14 +559,15 @@ def monitoring_page(server, params):
 
 def source_health(source):
     """Return the status badge and an owner note for one configured source."""
-    if not source.get("owner"):
-        return chip("No owner · assign one", "danger"), ""
-    note = f'Owner: {source["owner"]}'
     if source.get("error"):
-        return chip("Check failed · notify owner", "warning"), note
-    if source.get("quiet"):
-        return chip("Quiet · notify owner", "warning"), note
-    return (chip("Fetched", "good") if source.get("last_success") else chip("Pending")), note
+        state = chip("Check failed · notify owner", "warning")
+    elif source.get("quiet"):
+        state = chip("Quiet · notify owner", "warning")
+    else:
+        state = chip("Fetched", "good") if source.get("last_success") else chip("Pending")
+    if not source.get("owner"):
+        return chip("No owner · assign one", "danger") + state, ""
+    return state, f'Owner: {source["owner"]}'
 
 
 def sources_section(server):
@@ -608,8 +609,9 @@ def sources_section(server):
                 health += f'<small>Last successful {h(date_label(source["last_success"], True))}</small>'
         if owner_note:
             health += f"<small>{h(owner_note)}</small>"
-        delivered = date_label(source["last_delivered"], True) if source.get("last_delivered") else "Nothing delivered yet"
-        limit = f'Quiet after {source.get("quiet_after_hours")} h'
+        newest = date_label(source["newest_item"], True) if source.get("newest_item") else "No dated item yet"
+        matched = ("Last matched " + date_label(source["last_delivered"], True)) if source.get("last_delivered") else "Nothing matched yet"
+        limit = f'{matched} · quiet after {source.get("quiet_after_hours")} h'
         metrics = (f'{source.get("processed", 0)} added · {source.get("duplicates", 0)} already seen'
                    f' · {source.get("skipped", 0)} skipped') if source.get("last_checked") else "—"
         count_notes = []
@@ -621,11 +623,11 @@ def sources_section(server):
         owner = h(source["owner"]) if source.get("owner") else '<span class="muted">Not assigned</span>'
         rows.append(f"""<tr><td><strong>{h(source["name"])}</strong><small>{h(kinds.get(source["kind"], pretty(source["kind"])))}</small></td>
           <td>{owner}</td><td>{h(when)}<small>{h(next_check)}</small></td><td>{metrics_cell}</td>
-          <td>{h(delivered)}<small>{h(limit)}</small></td><td>{health}</td></tr>""")
+          <td>{h(newest)}<small>{h(limit)}</small></td><td>{health}</td></tr>""")
     if rows:
         body += f"""<section class="panel"><div class="panel-toolbar"><h2>News sources</h2>{action}
           <a class="quiet-link" href="/?view=intake">View intake log →</a></div>
-          {table(("Source", "Owner", "Schedule", "Articles in last check", "Last delivered", "Status"), rows, "News sources")}</section>"""
+          {table(("Source", "Owner", "Schedule", "Articles in last check", "Newest publication", "Status"), rows, "News sources")}</section>"""
     else:
         placeholder = empty("No automatic sources", "Enable feeds or the example source in the sources configuration.",
                             '<a class="button" href="/intake">Add an article</a>')

@@ -35,8 +35,8 @@ class MonitoringSourcesTests(unittest.TestCase):
         server = self.server([{**FEED, "owner": "AN-01 · backup AN-02"}])
         server.poller.run_once()
         page = workspace.monitoring_page(server, {})
-        for label in ("Test Wire", "RSS / Atom", "AN-01 · backup AN-02", "Last delivered", "Nothing delivered yet",
-                      "Quiet after 48 h", "Check sources now", "Fetched"):
+        for label in ("Test Wire", "RSS / Atom", "AN-01 · backup AN-02", "Newest publication", "No dated item yet",
+                      "Nothing matched yet", "quiet after 48 h", "Check sources now", "Fetched"):
             self.assertIn(label, page)
         self.assertNotIn("Quiet · notify owner", page)
         self.assertNotIn("No owner", page)
@@ -55,6 +55,14 @@ class MonitoringSourcesTests(unittest.TestCase):
         page = workspace.monitoring_page(server, {})
         self.assertIn("No owner · assign one", page)
         self.assertIn("Not assigned", page)
+
+    def test_failing_source_without_owner_shows_both_badges(self):
+        server = self.server([FEED])
+        server.poller.fetch = lambda url, headers: (_ for _ in ()).throw(RuntimeError("down"))
+        server.poller.run_once()
+        page = workspace.monitoring_page(server, {})
+        self.assertIn("No owner · assign one", page)
+        self.assertIn("Check failed · notify owner", page)
 
     def test_navigation_has_four_items_and_demo_replay_footer(self):
         page = workspace.monitoring_page(self.server([FEED]), {})

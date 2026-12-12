@@ -2,6 +2,7 @@
 from html import escape
 from datetime import datetime, timedelta
 
+import engine
 from engine import EVENT_LABELS
 from store import ACTIONS
 
@@ -35,18 +36,28 @@ def title(title, subtitle=""):
     return f'<div class="page-title"><h1>{h(title)}</h1><p>{h(subtitle)}</p></div>'
 
 
-def home(cases, borrowers, scenarios, tab):
+def matches(case, borrower, query):
+    """Search the borrower, the event and every source text of a case."""
+    text = " ".join((case["borrower_id"], borrower.get("name", ""), EVENT_LABELS[case["event_type"]],
+                     case["texts"] if "texts" in case.keys() and case["texts"] else ""))
+    return query.casefold() in text.casefold()
+
+
+def home(cases, borrowers, scenarios, tab, query=""):
     counts = {"queue": 0, "archive": 0, "assessed": 0}
     visible = []
     for c in cases:
         key = "assessed" if c["state"] == "assessed" else ("archive" if c["route"] == "dismiss" else "queue")
         counts[key] += 1
-        if key == tab:
+        if key == tab and (not query or matches(c, borrowers.get(c["borrower_id"], {}), query)):
             visible.append(c)
     body = title("Analyst queue", "Public signals for the credit risk team")
     labels = {"queue": "Open cases", "archive": "Intake archive", "assessed": "Signed assessments"}
     tabs = "".join(f'<a href="/replay?view={key}" class="tab {"selected" if key == tab else ""}">{label} <span>{counts[key]}</span></a>'
                    for key, label in labels.items())
+    tabs += (f'<form class="search" role="search" action="/replay"><input type="hidden" name="view" value="{h(tab)}">'
+             f'<input name="q" value="{h(query)}" maxlength="160" aria-label="Search cases" '
+             f'placeholder="Search borrower, event or source text"></form>')
     cards = []
     for c in visible:
         b = borrowers.get(c["borrower_id"], {})
@@ -60,6 +71,8 @@ def home(cases, borrowers, scenarios, tab):
     empty = {"queue": "Process a source packet to open the first case.",
              "archive": "Mentions screened out by the rules appear here for retrospective review.",
              "assessed": "Signed decisions appear here with the analyst’s note and audit history."}
+    if query and not cards:
+        empty[tab] = f"Nothing in {labels[tab].lower()} matches “{h(query)}”."
     case_list = "".join(cards) or f'<div class="empty"><h3>No {labels[tab].lower()}</h3><p>{empty[tab]}</p></div>'
     cards = []
     for key, s in scenarios.items():
@@ -87,7 +100,7 @@ def intake(scenario, rows, borrower, token):
     n = len(rows)
     body = '<a class="back" href="/replay">← Demo replay</a>' + title(scenario["label"], "Incoming source packet")
     body += f'''<div class="workgrid"><section class="stack"><h2>Source evidence</h2>
-       {''.join(card_source(r) for r in rows)}</section><aside class="panel"><h2>Candidate borrower</h2>
+       {''.join(card_source(r) for r in rows)}</section><aside class="panel"><h2>Feed candidate · not yet confirmed</h2>
        {registry_card(borrower)}<form method="post" action="/run/{h(scenario['id'])}">
        <input type="hidden" name="token" value="{h(token)}"><button>Process {n} source{'s' if n != 1 else ''} →</button></form></aside></div>'''
     return surface("Incoming source packet", body)
@@ -102,6 +115,24 @@ def registry_card(b):
              ("Location", ", ".join(filter(None, (b.get("city"), b.get("region")))) or "—"),
              ("Exposure", f"${float(exposure):,.0f}" if exposure else "—"), ("Owner", b.get("analyst_id", "—"))]
     return f'<h3>{h(name)}</h3><dl class="facts">{"".join(pair(k,v) for k,v in facts)}</dl>'
+
+
+def identity_panel(c, rows, b):
+    """Registry card, or, for a post archived because namesakes share the name, the open identity question."""
+    open_namesake = (c["state"] != "assessed" and c["route"] == "dismiss"
+                     and any("share this name" in r["identity"] for r in rows))
+    if not open_namesake:
+        return "<h2>Borrower registry</h2>" + registry_card(b)
+    day = c["opened_at"][:10]
+    registry = engine.default_registry()
+    names = [x for x in registry.by_core.get(engine.core_name(b), [b])
+             if engine.active(x, day) and x.get("industry") == b.get("industry")]
+    items = "".join(f'<li><strong>{h(x["name"])}</strong> · {h(x["borrower_id"])} · {h(x.get("city", ""))}, '
+                    f'{h(x.get("region", ""))}{" · feed candidate" if x["borrower_id"] == b.get("borrower_id") else ""}</li>'
+                    for x in names)
+    return (f'<h2>Identity not confirmed</h2><p>{len(names)} registry borrowers in this industry share this name, '
+            'and the source gives no tax ID or site. Confirm a borrower only when a tax ID or site identifies it.</p>'
+            f'<ul class="namesakes">{items}</ul><details><summary>Feed candidate</summary>{registry_card(b)}</details>')
 
 
 def audit(rows):
@@ -129,6 +160,8 @@ def case_detail(c, rows, logs, b, s, token, error="", flag=None):
         handoff = f'''<details class="handoff"><summary>Open inspector follow-up</summary>
           <p>{h(s["analyst_note"])}</p></details>'''
     form = ''
+    # In the recovery case the inspector's reply is the evidence, so it becomes the draft note.
+    followup_note = s["analyst_note"] if s and s["id"] == "failure" else ""
     if not signed:
         options = ''.join(f'<option value="{h(k)}" {"selected" if k == c["event_type"] else ""}>{h(v)}</option>' for k,v in EVENT_LABELS.items())
         acts = ''.join(f'<option value="{h(k)}">{h(v)}</option>' for k,v in ACTIONS.items())
@@ -146,7 +179,7 @@ def case_detail(c, rows, logs, b, s, token, error="", flag=None):
           <div class="form-grid"><label>Action<select required name="action"><option value="">Select an action</option>{acts}</select></label>
           <label>Assessment time · replay clock<input type="datetime-local" step="1" name="replay_time" value="{h(replay)}" required></label></div>
           <label>Assessment note<textarea name="note" required minlength="3" maxlength="2000" rows="2"
-             placeholder="Record the evidence behind your decision"></textarea></label>
+             placeholder="Record the evidence behind your decision">{h(followup_note)}</textarea></label>
           <label class="check"><input type="checkbox" name="confirmed" value="yes"> I verified the borrower's identity.</label>
           <button>Sign assessment</button></form></section>'''
     receipt = ""
@@ -167,7 +200,7 @@ def case_detail(c, rows, logs, b, s, token, error="", flag=None):
         receipt += (f'<p>{h(initial["actor"])} signed the <strong>initial assessment</strong> '
                     f'({h(initial["action"])}) on {date(initial["event_at"])}, {timing}.</p>')
     body += f'''<div class="workgrid"><div>{evidence}{handoff}{form}{receipt}{audit(logs)}</div>
-       <aside class="panel"><h2>Borrower registry</h2>{registry_card(b)}
+       <aside class="panel">{identity_panel(c, rows, b)}
        <div class="clock"><span class="eyebrow">48-hour clock</span><strong>First public source</strong>
        <span>{date(c["opened_at"])}</span><strong>Assessment deadline</strong><span>{date(c["deadline"])}</span>
        <small>Historical replay in source-local time.</small></div></aside></div>'''

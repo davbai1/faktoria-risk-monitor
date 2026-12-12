@@ -32,7 +32,7 @@ EVENTS = (
                       r"|\bowes?\s+(?:\w+\s+)?(?:wages|salaries)|\bowed\s+(?:\w+\s+)?(?:wages|salaries)"
                       r"|\b(?:advance|wages?|salar(?:y|ies)|pay)\b.{0,20}\b(?:had|has|have) not (?:arrived|been paid|come)"
                       r"|\bwithout (?:a cent|pay|wages|salary)\b"),
-    ("contract_loss", r"(lost|loses|loss of|cancel|terminat|not renew|non.?renewal|ended|ending).{0,42}(contract|suppl|purchas)|contract.{0,38}(cancel|terminat|not renew|ended)|drop.{0,48}supplier|deliveries (stop|halt|end)|halt.{0,22}purchases|stop.{0,22}purchases"
+    ("contract_loss", r"\b(lost|loses|loss of|cancel|terminat|not renew|non.?renewal|ended|ending).{0,42}(contract|suppl|purchas)|\bcontract.{0,38}\b(cancel|terminat|not renew|ended)|drop.{0,48}supplier|deliveries (stop|halt|end)|halt.{0,22}purchases|stop.{0,22}purchases"
                       r"|\b(?:lose|loses|lost|losing)\s+(?:its\s+|a\s+|the\s+|their\s+)?(?:largest|biggest|main|key|major|anchor)\s+(?:customer|client|buyer)"
                       r"|\bstop(?:s|ped)?\s+buying\b"),
     ("owner_change", r"change.{0,9}(ownership|owner|control)|chang.{0,12} hands|new (controlling )?owner|acqui[rs]|takeover|stake|controlling shareholder|buyout|sold.{0,28}shares"
@@ -66,12 +66,28 @@ DIRECT_EFFECT = re.compile(
     r"|customers? (?:are |is )?(?:already )?(?:switching|moving|leaving)"
     r"|(?:removing|remove|pulled|pulling)\b.{0,40}\bfrom (?:the )?shelves"
     r"|working capital deficit|overdue (?:debts?|payments?)|unpaid suppliers|going concern")
+NEGATED = re.compile(r"\b(?:no|not|never|without|denie[sd]|den(?:y|ies)|ruled out|removed|lifted|dropped)\b[^.;]*$")
+
+
+def direct_effect(event, raw):
+    """Interim general test: a stated, non-negated effect on operations or solvency."""
+    for match in DIRECT_EFFECT.finditer(raw):
+        if NEGATED.search(raw[max(0, match.start() - 40):match.start()]):
+            continue
+        if event == "audit" and match[0] == "going concern" and not re.search(r"material uncertainty|significant doubt", raw):
+            continue
+        return True
+    return False
+
+
 FILING_REF = re.compile(r"\b(?:[a-z]{1,3}\d{1,3}-\d{2,}/(?:\d{2}|\d{4})\b|(?:case|docket|file)\s*(?:no\.?|number|#|:)\s*([a-z0-9][a-z0-9/-]{3,}))", re.I)
 CURRENCY = re.compile(r"(?:\$|usd\s*)\s*(\d[\d, ]*(?:\.\d+)?)\s*(million|thousand|m\b|k\b)?|\b(\d[\d, ]*(?:\.\d+)?)\s*(million|thousand|m\b|k\b)?\s*usd\b", re.I)
 OTHER_TIN = re.compile(r"(?:tax\s*id|taxpayer id|\btin|\binn)\s*[:#]?\s*(\d{10})\b")
 # Party fields in court filings, in both registry layouts.
-CLAIMANT = re.compile(r"\b(?:claimant|plaintiff|applicant|creditor)\s*[:\-]\s*([^|.;(\n]+)")
-DEFENDANT = re.compile(r"\b(?:defendant|respondent|debtor)\s*[:\-]\s*([^|.;(\n]+)")
+CLAIMANT = re.compile(r"(?<![\w-])(?:claimant|plaintiff|applicant|creditor)\s*[:\-]\s*([^|.;(\n]+)")
+DEFENDANT = re.compile(r"(?<![\w-])(?:defendant|respondent|debtor)\s*[:\-]\s*([^|.;(\n]+)")
+PARTY_LABEL = re.compile(r"(?<![\w-])(claimant|plaintiff|applicant|creditor|defendant|respondent|debtor)\b")
+SHORT_SKIP = {"trading", "house", "trade"}
 LEGAL_FORMS = {"llc", "ltd", "jsc", "pjsc", "inc", "plc"}
 GENERIC = {"company", "co", "group", "the", "of"}
 ANONYMOUS = {"industry_channel"}
@@ -116,6 +132,12 @@ def core_name(borrower):
     return " ".join(w for w in words(borrower.get("name", "")).split() if w not in LEGAL_FORMS | GENERIC)
 
 
+def short_name(core):
+    """The distinctive word of a name: the first one that is not a generic prefix such as 'Trading House'."""
+    parts = core.split()
+    return next((w for w in parts if w not in SHORT_SKIP), parts[0] if parts else "")
+
+
 class Registry:
     """Name index used to keep namesakes apart."""
 
@@ -127,8 +149,15 @@ class Registry:
             if not core:
                 continue
             self.by_core.setdefault(core, []).append(row)
-            self.by_short.setdefault(core.split()[0], []).append(row)
+            self.by_short.setdefault(short_name(core), []).append(row)
             self.by_legal.setdefault(words(row["name"]), []).append(row)
+        # Longer registry names that contain a shorter one ("Trading House Optima" contains "Optima").
+        self.longer = {}
+        cores = list(self.by_core)
+        for core in cores:
+            for other in cores:
+                if other != core and contains(other, core):
+                    self.longer.setdefault(core, []).append(other)
 
 
 _DEFAULT = None
@@ -168,13 +197,20 @@ def resolve(mention, borrower, raw, content, registry, day):
     outlet = words(mention.get("source_name", ""))
     anonymous = mention.get("source_type") in ANONYMOUS
     core = core_name(borrower)
-    if core and contains(content, core):
+    named = bool(core) and contains(content, core)
+    short = bool(core) and contains(content, short_name(core))
+    me = borrower.get("borrower_id")
+    if named:
         pool = registry.by_core.get(core, [borrower])
-    elif core and contains(content, core.split()[0]):
-        pool = registry.by_short.get(core.split()[0], [borrower])
+    elif short:
+        pool = registry.by_short.get(short_name(core), [borrower])
     else:
         pool = [borrower]
-    me = borrower.get("borrower_id")
+    # A longer registry name in the text ("Trading House Optima") points to that borrower, not "Optima".
+    longer = [name for name in registry.longer.get(core, ()) if contains(content, name)]
+    if longer and not evidence(borrower, raw, content, "", anonymous)["tax_id"]:
+        other = registry.by_core[longer[0]][0]
+        return "namesake", evidence(borrower, raw, content, "", anonymous), other["borrower_id"]
     pool = [b for b in pool if active(b, day) and b.get("borrower_id") != me]
     pool = [borrower, *pool]
     found = {b["borrower_id"]: evidence(b, raw, content, outlet, anonymous) for b in pool}
@@ -182,24 +218,32 @@ def resolve(mention, borrower, raw, content, registry, day):
     if len(pool) > 1:
         # Namesakes: a tax ID, then the exact legal name, then a site, then an industry must
         # single one out. The system does not choose between namesakes on a similarity score.
+        narrowed_by = ""
         for test in ("tax_id", "legal", "place", "outlet", "industry"):
             narrowed = [b for b in remaining if found[b["borrower_id"]][test]]
             if narrowed:
+                if len(narrowed) < len(remaining):
+                    narrowed_by = test
                 remaining = narrowed
             if len(remaining) == 1:
                 break
         if len(remaining) > 1:
-            return "ambiguous", found[borrower["borrower_id"]], len(remaining)
+            scope = " in this industry" if narrowed_by == "industry" else ""
+            return "ambiguous", found[borrower["borrower_id"]], f"{len(remaining)} registry borrowers{scope} share this name"
         if remaining[0].get("borrower_id") != me:
             return "namesake", found[borrower["borrower_id"]], remaining[0]["borrower_id"]
     proof = found[borrower["borrower_id"]]
     unique_legal = proof["legal"] and len(registry.by_legal.get(words(borrower["name"]), [])) <= 1
     if proof["tax_id"]:
         return "verified", proof, "Tax ID matched the registry."
+    if not (named or short):
+        return "unverified", proof, "The source does not name this borrower."
     if unique_legal and not anonymous:
         return "verified", proof, "The exact registered legal name appears in the source; no namesake in the registry."
     if proof["place"]:
         return "verified", proof, "Name and registered location match."
+    if not named:
+        return "unverified", proof, "Only the short name matches; the source gives no tax ID or registered location."
     if proof["outlet"]:
         return "verified", proof, "Name matches and the publishing outlet covers the registered region."
     if proof["industry"] and not anonymous:
@@ -217,9 +261,24 @@ def resolve(mention, borrower, raw, content, registry, day):
     return "unverified", proof, "The source does not establish the borrower's identity."
 
 
-def party(pattern, raw):
+def parties(pattern, raw):
+    """Core names in a party field of a court filing, compared exactly, never as substrings."""
     match = pattern.search(raw)
-    return words(match[1]) if match else ""
+    if not match:
+        return set()
+    return {core_name({"name": p}) for p in re.split(r",|\band\b", match[1])} - {""}
+
+
+def foreign_tin(raw, tax_id):
+    """A labelled tax ID of another entity on the defendant side (a claimant's own tax ID does not count)."""
+    for match in OTHER_TIN.finditer(raw):
+        if match[1] == tax_id:
+            continue
+        labels = PARTY_LABEL.findall(raw[:match.end()])
+        if labels and labels[-1] in ("claimant", "plaintiff", "applicant", "creditor"):
+            continue
+        return True
+    return False
 
 
 def assess(mention, borrower, registry=None, event_hint=None):
@@ -257,28 +316,28 @@ def assess(mention, borrower, registry=None, event_hint=None):
         return result("dismiss", "No monitored risk signal was recognised. The source remains in the intake register.")
     state, proof, detail = resolve(mention, borrower, raw, content, registry, day)
     if state == "ambiguous":
-        identity = f"{detail} registry borrowers share this name; the source gives no tax ID, site or industry that singles one out."
+        identity = f"{detail}; the source gives no tax ID, site or industry that singles one out."
         return result("dismiss", "Several registry borrowers share this name. The system does not guess: "
                                  "the source stays in the searchable archive until a tax ID or site identifies one.")
     if state == "namesake":
         identity = f"The source's details match registry borrower {detail}, a namesake."
         return result("dismiss", f"The source refers to namesake {detail}, not this borrower.")
     identity = detail
-    if not proof["tax_id"] and OTHER_TIN.search(raw):
+    if not proof["tax_id"] and foreign_tin(raw, str(borrower.get("tax_id", "")).strip()):
         return result("dismiss", "The published tax ID belongs to another entity.")
     name = core_name(borrower)
     if event == "court_claim":
         if re.search(r"hearings? (scheduled|postponed|adjourned)|(?:postponed|adjourned) hearing", raw):
             return result("dismiss", "Procedural follow-up with no substantive change identified.")
-        claimant, defendant = party(CLAIMANT, raw), party(DEFENDANT, raw)
-        if claimant and contains(claimant, name) and not contains(defendant, name):
+        claimants, defendants = parties(CLAIMANT, raw), parties(DEFENDANT, raw)
+        if name in claimants and name not in defendants:
             return result("dismiss", "The borrower is listed as the claimant.")
-        if defendant and not proof["tax_id"] and name and not contains(defendant, name):
+        if defendants and not proof["tax_id"] and name and name not in defendants:
             return result("dismiss", "The defendant is a different entity.")
     if state != "verified":
         return result("review", "A risk signal was found, but the name alone cannot identify the borrower. Verify the source.")
     if event in OPEN_TYPES:
-        if DIRECT_EFFECT.search(raw):
+        if direct_effect(event, raw):
             return result("alert", f"{EVENT_LABELS[event]}: the source states a direct effect on operations or solvency "
                                    "(interim general test until the committee approves a definition).")
         return result("review", "The committee has not approved a materiality rule for this event type.")
@@ -294,10 +353,11 @@ def assess(mention, borrower, registry=None, event_hint=None):
         return result("dismiss", "The source describes a planned management transition.")
     if event == "contract_loss":
         shares = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)\s*(?:%|percent|per cent)", raw)]
-        disruption = re.search(r"deliveries (stopped|halted)|looking for new buyers|(?:largest|biggest|main) customer"
-                               r"|stop(?:s|ped)? buying|shorter working week|short(?:ened)? working week"
-                               r"|built (?:largely |mainly )?to serve", raw)
-        if (not shares and not disruption) or (shares and max(shares) < 33 and not disruption):
+        # A stated share decides; without one, a stated disruption or the loss of the main customer does.
+        disruption = re.search(r"deliveries (stopped|halted)|looking for new buyers|shorter working week"
+                               r"|short(?:ened)? working week|built (?:largely |mainly )?to serve", raw)
+        main_customer = re.search(r"(?:largest|biggest|main) customer|stop(?:s|ped)? buying", raw)
+        if (shares and max(shares) < 33 and not disruption) or (not shares and not (disruption or main_customer)):
             return result("review", "Confirm the customer's share of sales and the impact on the facility.")
     if event == "delayed_wages" and re.search(
         r"inspector|prosecutor|stop.{0,12}work|work stoppage|strike|walkout|refus\w* to (?:go out|work|drive)|"

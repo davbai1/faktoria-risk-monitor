@@ -11,11 +11,11 @@
   "releases": {
     "1.1": {
       "engine_v1.py": "7a6a9d1ad5ad6079359da254fd308fd41a67b82219c3c1dea696b8b090d099fb",
-      "store.py": "5758ace352044328cde4a261d157613c1ec9514efa12b612230721a82e5ab9ea"
+      "store.py": "8182b2244f89d09c82175e9b1f006ebbc03f6b26dd138fb5b72727f725dc4197"
     },
     "2.0": {
-      "engine.py": "aaffd619b8c3ad876d6806d06c41a54482871d950b4f34f5af6837be281fa599",
-      "store.py": "5758ace352044328cde4a261d157613c1ec9514efa12b612230721a82e5ab9ea"
+      "engine.py": "52113bff7a3070debb1664c851c2a321912116de9c721f92cd074c44bda7031e",
+      "store.py": "8182b2244f89d09c82175e9b1f006ebbc03f6b26dd138fb5b72727f725dc4197"
     }
   }
 }

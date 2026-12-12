@@ -1,7 +1,7 @@
 {
   "model_version": "risk-rules/2.0.0",
   "data_version": "faktoria-evidence-2026-12-02-v1",
-  "engine_sha256": "aaffd619b8c3ad876d6806d06c41a54482871d950b4f34f5af6837be281fa599",
+  "engine_sha256": "52113bff7a3070debb1664c851c2a321912116de9c721f92cd074c44bda7031e",
   "frozen": {
     "period_start": "2026-06-01",
     "period_end": "2026-07-26",
@@ -210,21 +210,21 @@
       "release_2_0": {
         "model": "risk-rules/2.0.0",
         "unique_reports": 13953,
-        "actionable_cases": 371,
-        "alert_cases": 97,
-        "review_cases": 274,
-        "notifications": 371,
+        "actionable_cases": 325,
+        "alert_cases": 82,
+        "review_cases": 243,
+        "notifications": 325,
         "review_to_alert_promotions": 0,
         "working_analyst_days": 120,
         "calendar_analyst_days": 168,
-        "lookups_per_analyst_workday": 3.09,
-        "upper_bound_if_cases_scale": 15.5,
-        "noise_reduction_ratio": 37.6,
+        "lookups_per_analyst_workday": 2.71,
+        "upper_bound_if_cases_scale": 13.5,
+        "noise_reduction_ratio": 42.9,
         "economics": {
-          "lookups_per_analyst_day": 3.09,
-          "annual_value_usd": 11130.0,
-          "above_running_cost_usd": -17670.0,
-          "first_year_with_setup_usd": -37670.0
+          "lookups_per_analyst_day": 2.71,
+          "annual_value_usd": 9750.0,
+          "above_running_cost_usd": -19050.0,
+          "first_year_with_setup_usd": -39050.0
         }
       }
     },
@@ -239,7 +239,7 @@
         "annual_value_usd": 15420.0,
         "above_running_cost_usd": -13380.0,
         "first_year_with_setup_usd": -33380.0,
-        "basis": "thin replay, release 1.1, one lookup per case"
+        "basis": "thin replay, release 1.1: 514 cases / 120 analyst-workdays"
       },
       {
         "lookups_per_analyst_day": 8,

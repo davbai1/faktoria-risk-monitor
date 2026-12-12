@@ -209,7 +209,7 @@ means no model. `FAKTORIA_LLM_MODEL` selects the model and defaults to `qwen3:4b
 
 Cost and speed. Qwen3 4B needs about 8 GB of memory and fits inside the $3,600 a year infrastructure
 line. It runs in the background. At 2,500 articles a day there are more than 30 seconds available per
-article, which is more than the model needs on one machine.
+article. That is arithmetic; the recorded run will measure the real speed.
 
 What it does. When the release 2.0 rules find no event in a source, the model reads the headline and
 snippet and may propose one monitored event type with an exact supporting quote. It answers in strict

@@ -25,8 +25,9 @@ SPLITS = ("dev", "frozen", "pilot")
 DATA_DIGEST = "cdbfe10ce12bb80eda43da668694a78643c21ea76b6f5da55a1ee89ff8c5ed0f"
 # Code fingerprints per release. A changed file means a different release, not a rerun.
 RELEASES = {
-    "2.0": {"rules": engine, "files": {"engine.py": "aaffd619b8c3ad876d6806d06c41a54482871d950b4f34f5af6837be281fa599", "store.py": "5758ace352044328cde4a261d157613c1ec9514efa12b612230721a82e5ab9ea"}},
-    "1.1": {"rules": engine_v1, "files": {"engine_v1.py": "7a6a9d1ad5ad6079359da254fd308fd41a67b82219c3c1dea696b8b090d099fb"}},
+    "2.0": {"rules": engine, "files": {"engine.py": "52113bff7a3070debb1664c851c2a321912116de9c721f92cd074c44bda7031e", "store.py": "8182b2244f89d09c82175e9b1f006ebbc03f6b26dd138fb5b72727f725dc4197"}},
+    "1.1": {"rules": engine_v1, "files": {"engine_v1.py": "7a6a9d1ad5ad6079359da254fd308fd41a67b82219c3c1dea696b8b090d099fb",
+                                          "store.py": "8182b2244f89d09c82175e9b1f006ebbc03f6b26dd138fb5b72727f725dc4197"}},
 }
 
 
@@ -151,18 +152,23 @@ def main():
         if args.release != "2.0":
             raise SystemExit("The model layer applies to release 2.0 only.")
         import model_layer
-        model = model_layer.load(args.model)
+        try:
+            model = model_layer.load(args.model)
+        except (FileNotFoundError, ValueError) as error:
+            raise SystemExit(str(error)) from None
     engine_file = next(iter(spec["files"]))
     stats = {"model_version": spec["rules"].MODEL_VERSION, "data_version": manifest["version"],
              "engine_sha256": hashlib.sha256((ROOT / engine_file).read_bytes()).hexdigest()}
-    if model is not None:
-        stats["model_layer"] = model.describe()
     for split in (["frozen", "pilot"] if args.split == "both" else [args.split]):
         stats[split] = evaluate(split, args.out, manifest["cohorts"][split], spec["rules"], model)
         result = stats[split]
         print(f"{split}: {result['detected']}/{result['material_events']} = {result['recall']:.1%} (target {TARGET:.0%})")
     if model is not None:
+        stats["model_layer"] = {**model.describe(), "model_layer_sha256": digest(ROOT / "model_layer.py")}
+        if model.mode == "ollama" and model.counts["errors"]:
+            raise SystemExit(f"Ollama did not answer {model.counts['errors']} request(s); no model result was recorded.")
         model.save(args.out / "model-proposals.jsonl")
+        stats["model_layer"]["proposals_sha256"] = digest(args.out / "model-proposals.jsonl")
     (args.out / "scores.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
 
 

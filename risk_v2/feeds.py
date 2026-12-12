@@ -50,11 +50,13 @@ def quiet_hours(value):
     return integer(value, 1, 8760, "quiet_after_hours")
 
 
-def is_quiet(last_delivered, first_success, hours, now):
-    """True when nothing new arrived for longer than `hours` since the last delivery.
+def is_quiet(newest_item, first_success, hours, now):
+    """True when the feed has published nothing newer than `hours` ago.
 
-    A source that never delivered is measured from its first successful check."""
-    baseline = last_delivered or first_success
+    `newest_item` is the newest publication time seen in any check, whether or not it matched a
+    borrower, so a healthy feed full of unrelated news is not quiet while a feed that keeps serving
+    the same old items is. A feed with no dated item is measured from its first successful check."""
+    baseline = newest_item or first_success
     if not baseline:
         return False
     return now - datetime.fromisoformat(baseline) > timedelta(hours=hours)
@@ -172,7 +174,7 @@ class FeedPoller:
                 skipped INTEGER DEFAULT 0, duplicates INTEGER DEFAULT 0, invalid INTEGER DEFAULT 0,
                 truncated INTEGER DEFAULT 0)""")
             columns = {r[1] for r in db.execute("PRAGMA table_info(sources)")}
-            for column in ("last_delivered", "first_success"):
+            for column in ("last_delivered", "first_success", "newest_item"):
                 if column not in columns:
                     db.execute(f"ALTER TABLE sources ADD COLUMN {column} TEXT")
             db.execute("CREATE TABLE IF NOT EXISTS receipts(fingerprint TEXT PRIMARY KEY, run_id TEXT, received TEXT NOT NULL)")
@@ -188,7 +190,7 @@ class FeedPoller:
         lease_active = False
         if self.sources:
             with closing(self._connect()) as db:
-                rows = {r["id"]: dict(r) for r in db.execute("""SELECT id,last_checked,last_success,last_delivered,first_success,
+                rows = {r["id"]: dict(r) for r in db.execute("""SELECT id,last_checked,last_success,last_delivered,first_success,newest_item,
                             next_check,error,processed,skipped,duplicates,invalid,truncated,lease_until FROM sources""")}
             stamp = self.clock().isoformat()
             for source in self.sources:
@@ -199,7 +201,7 @@ class FeedPoller:
         sources = []
         for s in self.sources:
             row = rows[s.id]
-            quiet = is_quiet(row["last_delivered"], row.pop("first_success"), s.quiet_after_hours, now)
+            quiet = is_quiet(row["newest_item"], row.pop("first_success"), s.quiet_after_hours, now)
             sources.append({**row, "name": s.name, "kind": s.kind, "interval_minutes": s.interval,
                             "owner": s.owner, "quiet_after_hours": s.quiet_after_hours, "quiet": quiet})
         return {"enabled": bool(sources), "running": self._gate.locked() or lease_active, "interval_minutes": self.interval_minutes,
@@ -228,9 +230,11 @@ class FeedPoller:
     def _process_source(self, source, claim):
         counts = dict(processed=0, skipped=0, duplicates=0, invalid=0, truncated=0)
         error = None
+        newest = None
         try:
             renew_at = self.clock() + timedelta(minutes=10)
             articles, counts["invalid"], counts["truncated"] = self._items(source)
+            newest = max((a.published_at_utc for a in articles), default=None)
             for article in articles:
                 if self._stop.is_set():
                     raise FeedError("Source check interrupted; remaining items will be retried.")
@@ -278,9 +282,11 @@ class FeedPoller:
             with closing(self._connect()) as db, db:
                 db.execute("""UPDATE sources SET lease_until=NULL,lease_id=NULL,error=?,
                              last_success=COALESCE(?,last_success),first_success=COALESCE(first_success,?),
-                             last_delivered=COALESCE(?,last_delivered),processed=?,skipped=?,duplicates=?,invalid=?,truncated=?
+                             last_delivered=COALESCE(?,last_delivered),
+                             newest_item=CASE WHEN ? IS NOT NULL AND ? > COALESCE(newest_item,'') THEN ? ELSE newest_item END,
+                             processed=?,skipped=?,duplicates=?,invalid=?,truncated=?
                              WHERE id=? AND lease_id=?""", (error, end if not error else None, end if not error else None,
-                             end if counts["processed"] else None, counts["processed"],
+                             end if counts["processed"] else None, newest, newest, newest, counts["processed"],
                              counts["skipped"], counts["duplicates"], counts["invalid"], counts["truncated"], source.id, claim))
 
     def _cycle(self, force):

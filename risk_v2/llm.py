@@ -117,7 +117,7 @@ class NoRedirect(HTTPRedirectHandler):
 def post_json(url, payload, headers, timeout):
     request = Request(url, data=canonical(payload).encode(),
                       headers={"Content-Type": "application/json", **headers}, method="POST")
-    handlers = [NoRedirect()] if url.startswith("https://") else [ProxyHandler({}), NoRedirect()]
+    handlers = [ProxyHandler({}), NoRedirect()]  # loopback only: never through a proxy, never redirected
     with build_opener(*handlers).open(request, timeout=timeout) as response:
         raw = response.read(MAX_OUTPUT + 1)
     if len(raw) > MAX_OUTPUT:

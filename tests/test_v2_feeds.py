@@ -243,31 +243,43 @@ class FeedPollerTests(unittest.TestCase):
         demo = self.poller({"demo": True, "demo_owner": "AN-01"}).status()["sources"][0]
         self.assertEqual((demo["owner"], demo["quiet_after_hours"]), ("AN-01", 48))
 
-    def test_quiet_detection_uses_the_last_delivery_and_the_injected_clock(self):
+    def test_quiet_detection_uses_the_newest_publication_and_the_injected_clock(self):
+        # STAMP is 5 Aug 2026 07:00 UTC; the clock starts on 6 Aug 12:00 UTC (29 hours later).
         poller = self.poller({"feeds": [{**RSS_CONFIG["feeds"][0], "owner": "AN-01", "quiet_after_hours": 48}]})
         row = poller.run_once()["sources"][0]
-        self.assertEqual(row["last_delivered"], self.clock.isoformat())
+        self.assertEqual((row["last_delivered"], row["newest_item"]), (self.clock.isoformat(), "2026-08-05T07:00:00+00:00"))
         self.assertFalse(row["quiet"])
-        self.clock += timedelta(hours=48)
+        self.clock += timedelta(hours=19)
         self.assertFalse(poller.status()["sources"][0]["quiet"])
         self.clock += timedelta(minutes=1)
         self.assertTrue(poller.status()["sources"][0]["quiet"])
-        # A new publication resets the quiet period.
-        self.payload = rss(item(link="https://news.example.com/second", body="Another report."))
+        # A newer publication resets the quiet period, matched or not.
+        self.payload = rss(item(title="Unrelated supplier", link="https://news.example.com/second",
+                                date="Fri, 07 Aug 2026 18:00:00 +0000"))
         row = poller.run_once()["sources"][0]
-        self.assertEqual((row["processed"], row["last_delivered"], row["quiet"]), (1, self.clock.isoformat(), False))
-        # Checks that bring nothing new do not move the last delivery.
-        delivered = row["last_delivered"]
-        self.clock += timedelta(hours=49)
+        self.assertEqual((row["processed"], row["newest_item"], row["quiet"]), (0, "2026-08-07T18:00:00+00:00", False))
+        # A feed that keeps serving the same old items becomes quiet again (49 hours after 7 Aug 18:00).
+        self.clock = datetime(2026, 8, 9, 19, 1, tzinfo=timezone.utc)
         row = poller.run_once()["sources"][0]
-        self.assertEqual((row["processed"], row["last_delivered"], row["quiet"]), (0, delivered, True))
+        self.assertEqual((row["newest_item"], row["quiet"]), ("2026-08-07T18:00:00+00:00", True))
 
-    def test_source_that_never_delivered_is_measured_from_its_first_successful_check(self):
-        self.payload = rss(item(title="Unrelated supplier"))
+    def test_healthy_feed_with_only_unrelated_news_is_not_quiet(self):
+        def fresh(url, headers):
+            return rss(item(title="Unrelated supplier", link=f"https://news.example.com/{self.clock.timestamp()}",
+                            date=self.clock.strftime("%a, %d %b %Y %H:%M:%S +0000")))
+        poller = self.poller({"feeds": [{**RSS_CONFIG["feeds"][0], "owner": "AN-01", "quiet_after_hours": 24}]},
+                             fetcher=fresh)
+        for _ in range(4):
+            row = poller.run_once()["sources"][0]
+            self.assertEqual((row["last_delivered"], row["quiet"]), (None, False))
+            self.clock += timedelta(hours=20)
+
+    def test_feed_without_dated_items_is_measured_from_its_first_successful_check(self):
+        self.payload = rss()
         poller = self.poller({"feeds": [{**RSS_CONFIG["feeds"][0], "owner": "AN-01", "quiet_after_hours": 24}]})
         first = self.clock
         row = poller.run_once()["sources"][0]
-        self.assertEqual((row["last_delivered"], row["last_success"], row["quiet"]), (None, first.isoformat(), False))
+        self.assertEqual((row["newest_item"], row["last_success"], row["quiet"]), (None, first.isoformat(), False))
         self.clock += timedelta(hours=25)
         self.assertTrue(poller.status()["sources"][0]["quiet"])
         # A failure afterwards must not reset the baseline.

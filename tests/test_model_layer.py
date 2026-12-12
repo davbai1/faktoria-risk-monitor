@@ -200,14 +200,31 @@ class IngestTest(unittest.TestCase):
         transport.assert_not_called()
 
     def test_identity_rules_still_apply_to_an_accepted_proposal(self):
-        demo = {r["mention_id"]: r for r in store.read_csv(store.SOURCES / "demo" / "mentions.csv")}
-        anon = demo["DEMO-ANON-01"]
-        model, transport = reviewer(reply("delayed_wages", "Four Fridays have gone by without a cent for the night shift"))
-        row, case_id = self.route(anon, model)
-        self.assertTrue(model.review(anon)["accepted"])
-        self.assertEqual(row["route"], "dismiss")
-        reason = self.db.execute("SELECT reason FROM mentions WHERE mention_id='DEMO-ANON-01'").fetchone()[0]
+        # No rule event in this text, so the model is really asked; two bakeries named Express stay apart.
+        anon = {"mention_id": "T-ANON", "timestamp": "2026-07-30 09:20:00", "source_type": "industry_channel",
+                "source_name": "Bakery Workers Channel", "headline": "",
+                "snippet": "At Express the night shift has been sent home and nobody knows when pay day is.",
+                "matched_borrower_id": "B48430", "match_confidence": "0.76"}
+        model, transport = reviewer(reply("delayed_wages", "nobody knows when pay day is"))
+        row, _ = self.route(anon, model)
+        transport.assert_called_once()
+        self.assertEqual((row["event_type"], row["route"]), ("delayed_wages", "dismiss"))
+        reason = self.db.execute("SELECT reason FROM mentions WHERE mention_id='T-ANON'").fetchone()[0]
         self.assertIn("Several registry borrowers share this name", reason)
+
+    def test_a_model_addition_never_raises_an_automatic_alert(self):
+        mention = dict(MENTION, snippet="Wespelard Fresh LLC (TIN 5760323889) told suppliers that " + QUOTE + ".")
+        model, _ = reviewer(reply("bankruptcy", "told suppliers that " + QUOTE))
+        row, case_id = self.route(mention, model)
+        self.assertEqual((row["event_type"], row["route"]), ("bankruptcy", "review"))
+        reason = self.db.execute("SELECT reason FROM mentions WHERE case_id=?", (case_id,)).fetchone()[0]
+        self.assertIn("Model additions go to review", reason)
+
+    def test_a_quote_that_only_names_the_company_is_rejected(self):
+        model, _ = reviewer(reply("bankruptcy", "Wespelard Fresh LLC"))
+        row, _ = self.route(MENTION, model)
+        self.assertEqual((row["event_type"], row["route"]), ("unknown", "dismiss"))
+        self.assertEqual(model.counts["rejected"], 1)
 
     def test_batch_passes_the_model_through(self):
         with tempfile.TemporaryDirectory() as scope:

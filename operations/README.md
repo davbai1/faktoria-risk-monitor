@@ -14,18 +14,18 @@ Each output has `summary.json`, `daily-load.csv` and `historical-timing.csv`.
 | Measure | Release 1.1 | Release 2.0 |
 |---|---:|---:|
 | Unique reports | 13,953 | 13,953 |
-| Actionable cases | 514 | 371 |
-| Alert cases | 45 | 97 |
-| Review cases | 469 | 274 |
-| Notifications | 515 | 371 |
+| Actionable cases | 514 | 325 |
+| Alert cases | 45 | 82 |
+| Review cases | 469 | 243 |
+| Notifications | 515 | 325 |
 | Review-to-alert promotions | 1 | 0 |
 | Busiest analyst-day | 11 | 7 |
 | Analyst-days above the cap of 30 | 0 | 0 |
 | Calendar analyst-days / workdays | 168 / 120 | 168 / 120 |
 
-Release 1.1 is the workload figure on deck slide 11: 13,953 reports become 514 cases (45 alert + 469 review) and 515 notices, with one review-to-alert promotion. The busiest analyst-day had 11 cases, well under the cap of 30 per analyst per day. Release 2.0 gives 371 cases (97 alert + 274 review) and a busiest day of 7.
+Release 1.1 is the workload figure on deck slide 11: 13,953 reports become 514 cases (45 alert + 469 review) and 515 notices, with one review-to-alert promotion. The busiest analyst-day had 11 cases, well under the cap of 30 per analyst per day. Release 2.0 gives 325 cases (82 alert + 243 review) and a busiest day of 7.
 
-Planning uses release 1.1 as the conservative upper bound, because release 2.0 routes fewer cases to analysts. The economics in `business/model.md` show both.
+Workload planning uses release 1.1 because it sends more cases to analysts, which is the cautious choice for the 30-alert cap. For the economics it is the higher bound: five times the replay gives about 21 lookups per analyst per day with release 1.1 and about 13.5 with release 2.0. `business/model.md` shows both.
 
 ## Work reaching the six analysts (release 1.1)
 
@@ -40,7 +40,7 @@ A case that went from review to alert counts once. One notice is sent on first e
 
 The denominator is 168 calendar analyst-days, including zero-work days. On the 120 Monday-to-Friday analyst-days, mean notifications were 3.41. AN-03 had four new alerts on 25 August. AN-04 received 11 notifications on 24 August. At the mention level, release 1.1 assigned 51 alerts, 551 reviews and 13,351 dismissals. A final total of 11,211 cards were dismissed.
 
-Release 2.0 mention routes: 118 alerts, 317 reviews, 13,518 dismissals. Final cards: 97 alert, 274 review, 11,354 dismissed. The mean per analyst per calendar day is 2.21 for all new cases, and 4 analyst-days are above 6.
+Release 2.0 mention routes: 102 alerts, 276 reviews, 13,575 dismissals. Final cards: 82 alert, 243 review, 11,399 dismissed. The mean per analyst per calendar day is 1.93 for all new cases, and 3 analyst-days are above 6. Four release 1.1 alerts are archived by release 2.0: in two the borrower is the claimant, and in two the defendant is a different company.
 
 The case sets the cap at about 30 alerts per analyst per day and supplies a raw feed thinned to roughly one fifth of production. Every observed analyst-day was below 30 in both releases. The feed thinned routine traffic and repeats unevenly, so multiplying these counts by five does not prove compliance at production volume. Observations count arrivals when published, including weekends. The replay does not move weekend arrivals to the next shift or measure backlog clearance.
 

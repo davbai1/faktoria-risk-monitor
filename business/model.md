@@ -39,6 +39,8 @@ Time value = 6 x 15 x 250 x (3 / 60) x $48 = **$54,000 per year**.
 | **Year-one cost (of the $120,000 budget)** | **48,800** |
 | First full year with setup (54,000 - 28,800 - 20,000) | +5,200 |
 
+2027 itself is the test year, next to manual monitoring, so it is an investment of $48,800. A full year at 15 checks frees $25,200 more than the running cost; +$5,200 is such a year if it also carries the one-off setup.
+
 About 45 minutes per analyst per day (15 x 3) goes back to monitoring. The case says 40% of workdays go without monitoring today.
 
 ## Break-even
@@ -68,9 +70,9 @@ The August replay used about one fifth of production: 13,953 reports in 28 days 
 | Release | Reports | Cases | Lookups per analyst-workday (cases / 120) | If cases scale 5x | Reports per case |
 |---|---:|---:|---:|---:|---:|
 | 1.1 (`operations/results`) | 13,953 | 514 | 4.28 | about 21 (21.4) | 27x less noise |
-| 2.0 (`operations/results-2.0`) | 13,953 | 371 | 3.09 | about 15 (15.5) | about 38x less noise |
+| 2.0 (`operations/results-2.0`) | 13,953 | 325 | 2.71 | about 13.5 | about 43x less noise |
 
-At 4.28 the case does not pay. The real count on the full feed decides it, so March 2027 measures it. The 5x figure is an upper bound, because the feed thinned routine and repeated mentions unevenly.
+At 4.28 the case does not pay. The real count on the full feed decides it, so March 2027 measures it. The 5x figure is an upper bound, because the feed thinned routine and repeated mentions unevenly. With release 2.0's routing, five times the replay gives about 13.5 cases a day, below the plan of 15; lookups also come from manual checks and review work, and only the March count settles it.
 
 Alert cap: 30 per analyst per day. The busiest analyst-day in the replay had 11 cases (release 1.1) and 7 (release 2.0).
 

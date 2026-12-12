@@ -19,15 +19,15 @@ Release 2.0 recovered 16 events that release 1.1 missed: 7 on the frozen test an
 
 | Change in release 2.0 | Frozen / pilot events recovered | Example |
 |---|---:|---|
-| The extractor reads plain-language events and who is the defendant, the debtor or the contract party | 3 / 3 | F004: "loses its largest customer", 48% of sales. P002: "owes wages to 200 employees", per the labour inspectorate. P001: the director is detained and an interim head is named. |
+| The extractor reads plain-language events and who is the defendant, the debtor or the contract party | 2 / 3 | F004: "loses its largest customer", 48% of sales. F012: the advance for May "had not arrived", per a complaint to the labour inspectorate. P001, P002, P013: the director is detained; "owes wages to 200 employees"; "owes wages to 500 employees". |
 | Severity wording for defined risk types | 2 / 0 | F014: the warehouse built for the contract moves to a shorter working week. F021: control passes to a company registered this year. |
-| Borrower matching by exact legal name and tax ID, with namesakes kept apart | 2 / 2 | P005: the court filing prints the exact legal name with no tax ID. P021: two borrowers are called Perspectiva-Trade; the article says "bakery", which singles out one. |
-| Interim test for the four undefined risk types: alert only when the source states a direct effect on operations or solvency | 1 / 3 | F020: licence lost, 60 days to sell remaining stock. P008: production at the only plant stopped for at least three weeks after an inspection. P018: the auditor resigns and the report shows a working capital deficit. |
-| Repeat rule: a second distinct creditor claim within seven days | 0 / 1 | P007: a second claim from a different creditor follows a bank claim on the previous day. |
+| Borrower matching by exact legal name and tax ID, with namesakes kept apart | 2 / 2 | F005: name plus "logistics company". F023 and P005: the exact registered legal name, with no tax ID. P021: two borrowers are called Perspectiva-Trade; the article says "bakery", which singles out one. |
+| Interim test for the four undefined risk types: alert only when the source states a direct effect on operations or solvency | 1 / 3 | F020: licence lost, 60 days to sell remaining stock. P008: production at the only plant stopped for at least three weeks after an inspection. P010: licence revoked, customers already switching. P018: the auditor resigns and the report shows a working capital deficit. |
+| Repeat rule: a second court filing from a different creditor within seven days | 0 / 1 | P007: a supplier's claim follows a bank's claim published the previous day. |
 
 The same changes also removed alerts that release 1.1 raised for the wrong reason. On the August workload replay, four release 1.1 alerts are dismissed in release 2.0: in two the borrower is the claimant, not the defendant, and in two the defendant is a different company. See [operations](../operations/README.md).
 
-The local model (Qwen3 4B through Ollama) is a separate, optional layer. It reads only reports where the rules found no event, and its proposal counts only if its quote is found in the source. The scores above are the rules alone and reproduce offline without the model. `python3 evaluation/score.py --model cache` adds a recorded model run once one exists in `results/model-proposals.jsonl`.
+The local model (Qwen3 4B through Ollama) is a separate, optional layer. It reads only reports where the rules found no event, its proposal counts only if its quote is found in the source, and a kept proposal opens a case for review, never an automatic alert. The scores above are the rules alone and reproduce offline without the model. `python3 evaluation/score.py --model cache` adds a recorded model run once one exists in `results/model-proposals.jsonl`.
 
 ## Where the missed events went
 

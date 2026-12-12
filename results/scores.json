@@ -1,7 +1,7 @@
 {
   "model_version": "risk-rules/2.0.0",
   "data_version": "faktoria-evidence-2026-12-02-v1",
-  "engine_sha256": "aaffd619b8c3ad876d6806d06c41a54482871d950b4f34f5af6837be281fa599",
+  "engine_sha256": "52113bff7a3070debb1664c851c2a321912116de9c721f92cd074c44bda7031e",
   "frozen": {
     "period_start": "2026-06-01",
     "period_end": "2026-07-26",

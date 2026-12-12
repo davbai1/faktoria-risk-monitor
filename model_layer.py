@@ -67,17 +67,24 @@ def text_hash(mention):
     return hashlib.sha256(source_text(mention).encode("utf-8")).hexdigest()
 
 
-def cache_key(mention, model, prompt_version=PROMPT_VERSION):
-    return "|".join((mention["mention_id"], text_hash(mention), model, prompt_version))
+PROMPT_SHA = hashlib.sha256((INSTRUCTIONS + json.dumps(SCHEMA, sort_keys=True)).encode("utf-8")).hexdigest()[:12]
 
 
-def check(mention, answer, quote):
+def cache_key(mention, model, prompt_version=PROMPT_VERSION, company=""):
+    """Changed text, model, prompt wording, schema or company name invalidates a recorded answer."""
+    company_sha = hashlib.sha256(company.encode("utf-8")).hexdigest()[:12]
+    return "|".join((mention["mention_id"], text_hash(mention), model, prompt_version, PROMPT_SHA, company_sha))
+
+
+def check(mention, answer, quote, company=""):
     """Return (accepted, rejection). A proposal stands only if its type is allowed and its quote is in the source."""
     if answer not in EVENT_TYPES:
         return False, f"event type {answer!r} is not a monitored type"
     needle = squash(quote)
     if len(needle) < MIN_QUOTE:
         return False, f"quote is shorter than {MIN_QUOTE} characters"
+    if not set(engine.words(quote).split()) - set(engine.words(company).split()) - engine.LEGAL_FORMS:
+        return False, "quote only names the company"
     haystack = squash(mention.get("headline", "")) + " " + squash(mention.get("snippet", ""))
     if needle not in haystack:
         return False, "quote not found in the source text"
@@ -142,7 +149,8 @@ class Reviewer:
 
     def review(self, mention):
         """Return None when there is no proposal; otherwise a dict with the checked outcome."""
-        key = cache_key(mention, self.model)
+        company = self._name(mention)
+        key = cache_key(mention, self.model, company=company)
         record = self.records.get(key)
         if record is None:
             if self.mode == "cache":
@@ -151,7 +159,7 @@ class Reviewer:
                     "Run the scorer with --model ollama to record it again.")
             try:
                 answer, quote = self._ask(mention)
-            except (OSError, HTTPException, ValueError, KeyError, TypeError, AttributeError):
+            except (OSError, HTTPException, ValueError, KeyError, TypeError, AttributeError, RecursionError):
                 self.counts["errors"] += 1   # do not store provider text; the rules result stands
                 return None
             record = {"mention_id": mention["mention_id"], "cache_key": key, "text_sha256": text_hash(mention),
@@ -165,7 +173,7 @@ class Reviewer:
             record.update(accepted=False, event_type=None, rejection="")
             self.counts["none"] += 1
             return None
-        accepted, rejection = check(mention, record["answer"], record["quote"])
+        accepted, rejection = check(mention, record["answer"], record["quote"], company)
         record.update(accepted=accepted, event_type=record["answer"], rejection=rejection)
         self.counts["accepted" if accepted else "rejected"] += 1
         return {"accepted": accepted, "event_type": record["answer"], "quote": record["quote"],

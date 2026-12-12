@@ -88,10 +88,12 @@ class Monitor(BaseHTTPRequestHandler):
             tab = parse_qs(target.query).get("view", ["queue"])[0]
             if tab not in ("queue", "archive", "assessed"):
                 tab = "queue"
+            query = parse_qs(target.query).get("q", [""])[0].strip()[:160]
             with closing(store.connect(self.server.db_path)) as db:
-                rows = db.execute("""SELECT c.*, count(m.mention_id) sources FROM cases c
+                rows = db.execute("""SELECT c.*, count(m.mention_id) sources,
+                    group_concat(m.headline || ' ' || m.snippet || ' ' || m.source_name, ' ') texts FROM cases c
                     LEFT JOIN mentions m ON m.case_id=c.id GROUP BY c.id ORDER BY c.deadline, c.id""").fetchall()
-            return self.send(200, views.home(rows, self.server.borrowers, self.server.scenarios, tab))
+            return self.send(200, views.home(rows, self.server.borrowers, self.server.scenarios, tab, query))
         if m := re.fullmatch(r"/case/(\d+)", target.path):
             return self.case_page(int(m[1]))
         if m := re.fullmatch(r"/input/([a-z]+)", target.path):

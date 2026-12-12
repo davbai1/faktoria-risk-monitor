@@ -1,7 +1,8 @@
 """Generate every number of the business case and the evidence summary.
 
-Inputs: business/assumptions.json, business/lookup-times.csv, business/feedback.csv
-and the result files under results/ and operations/. Nothing is hard-coded.
+Planning inputs come from business/assumptions.json (including the case's one-fifth feed scale);
+timings and ratings from business/lookup-times.csv and business/feedback.csv; every measured figure
+from the result files under results/ and operations/. No result is typed in.
 """
 import argparse
 import csv
@@ -141,12 +142,14 @@ def report():
                            "replay_mentions_per_calendar_day": round(replay_per_day),
                            "replay_scale_to_production": a["replay_scale_to_production"]},
             # Round planning values from assumptions.json plus three computed points, kept unrounded:
-            # the thin replay (514 cases / 120 workdays), its 5x upper bound and the year-one break-even.
+            # the thin replay (cases / analyst-workdays), its scaled upper bound and the year-one break-even.
             "sensitivity": sorted(
                 [at(x) | {"basis": "planning value"} for x in a["sensitivity_lookups_per_analyst_day"]]
-                + [at(t11_per_day) | {"basis": "thin replay, release 1.1, one lookup per case"},
+                + [at(t11_per_day) | {"basis": f"thin replay, release 1.1: {t11['actionable_cases']} cases / "
+                                                f"{t11['working_analyst_days']} analyst-workdays"},
                    at(be_y1) | {"basis": "break-even, first year with setup"},
-                   at(t11_per_day * a["replay_scale_to_production"]) | {"basis": "thin replay scaled 5x (upper bound)"}],
+                   at(t11_per_day * a["replay_scale_to_production"])
+                   | {"basis": f"thin replay scaled {a['replay_scale_to_production']}x (upper bound)"}],
                 key=lambda row: row["lookups_per_analyst_day"]),
             "workload_vs_cap": {"release_1_1": workload(ops_11), "release_2_0": workload(ops_20)},
             "assumptions": a,

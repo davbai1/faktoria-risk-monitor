@@ -17,7 +17,9 @@ ALPHA = borrower("T1", "Alpharen Foods LLC", "1111111111", "Dairy", "Nordmark", 
 BAKERY = borrower("T2", "Corvex LLC", "2222222222", "Bakery and confectionery", "Westra", "Ostby")
 DAIRY = borrower("T3", "Corvex LLC", "3333333333", "Dairy", "Eastra", "Penholm")
 SHORT = borrower("T4", "Molvenka Trade LLC", "4444444444", "Grocery distribution", "Kesmark", "Rivby")
-REGISTRY = engine.Registry([ALPHA, BAKERY, DAIRY, SHORT])
+OPTIMA = borrower("T5", "Optima JSC", "5555555555", "Meat and poultry", "Kesmark", "Rivby")
+HOUSE = borrower("T6", "Trading House Optima LLC", "6666666666", "Meat and poultry", "Westra", "Ostby")
+REGISTRY = engine.Registry([ALPHA, BAKERY, DAIRY, SHORT, OPTIMA, HOUSE])
 
 
 def mention(headline, snippet, source_type="regional_news", source_name="Interlink Newswire",
@@ -45,6 +47,19 @@ class RolesAndLegalNames(unittest.TestCase):
                        "PLAINTIFF: ALPHAREN FOODS LLC | RESPONDENT: Brenn Oil LLC | CLAIM USD 90000",
                        source_type="court_registry", source_name="Commercial courts registry")
         self.assertEqual(route(item, ALPHA)["reason"], "The borrower is listed as the claimant.")
+
+    def test_a_longer_company_name_in_the_defendant_field_is_a_different_entity(self):
+        item = mention("A10-4/2026 | ALPHAREN FOODS CONSTRUCTION LLC",
+                       "PLAINTIFF: Brenn Oil LLC | RESPONDENT: ALPHAREN FOODS CONSTRUCTION LLC | CLAIM USD 90000",
+                       source_type="court_registry", source_name="Commercial courts registry")
+        self.assertEqual(route(item, ALPHA)["reason"], "The defendant is a different entity.")
+
+    def test_a_claimants_tax_id_does_not_dismiss_the_defendant(self):
+        item = mention("Case A10-5/2026: Brenn Oil LLC v. Alpharen Foods LLC",
+                       "Claimant: Brenn Oil LLC (TIN 9999999999). Defendant: Alpharen Foods LLC. Claim $90,000.",
+                       source_type="court_registry", source_name="Commercial courts registry")
+        self.assertEqual(route(item, ALPHA)["route"], "alert")
+        self.assertEqual(engine_v1.assess(item, ALPHA)["route"], "dismiss")
 
     def test_a_different_defendant_is_dismissed(self):
         item = mention("A10-3/2026 | GRAND PLUS LLC",
@@ -83,6 +98,27 @@ class Namesakes(unittest.TestCase):
         self.assertEqual(result["route"], "review")
         self.assertIn("name alone cannot identify", result["reason"])
 
+    def test_a_source_that_does_not_name_the_borrower_is_not_verified(self):
+        item = mention("Employees of dairy company Atlas Group report delayed wages",
+                       "Staff say pay is two months late. The plant is in Helby.")
+        result = route(item, ALPHA)
+        self.assertEqual(result["route"], "review")
+        self.assertEqual(result["identity"], "The source does not name this borrower.")
+
+    def test_short_name_cannot_borrow_identity_from_the_outlet_or_industry(self):
+        item = mention("Molvenka loses its largest customer", "The wholesale chain accounted for 51% of sales.",
+                       source_name="Kesmark Daily", candidate="T4")
+        result = route(item, SHORT)
+        self.assertEqual(result["route"], "review")
+        self.assertIn("Only the short name matches", result["identity"])
+
+    def test_a_longer_registry_name_in_the_text_points_to_that_borrower(self):
+        item = mention("Trading House Optima LLC loses licence",
+                       "Customers are already switching to other suppliers. The firm is based in Rivby.", candidate="T5")
+        result = route(item, OPTIMA)
+        self.assertEqual(result["route"], "dismiss")
+        self.assertIn("namesake T6", result["reason"])
+
     def test_regional_outlet_supplies_the_location(self):
         item = mention("Molvenka Trade loses its largest customer",
                        "The chain accounted for 51% of the company's sales.", source_name="Kesmark Daily", candidate="T4")
@@ -113,6 +149,23 @@ class PlainLanguageAndOpenTypes(unittest.TestCase):
                                "Customers are already switching to other suppliers. The firm is based in Helby."), ALPHA)
         self.assertEqual(result["route"], "alert")
 
+    def test_a_negated_effect_does_not_pass_the_interim_test(self):
+        result = route(mention("Regulator suspends licence of Alpharen Foods LLC",
+                               "The company says there will be no stoppage. The firm is based in Helby."), ALPHA)
+        self.assertEqual((result["event_type"], result["route"]), ("licence", "review"))
+
+    def test_going_concern_alone_is_not_a_direct_effect(self):
+        plain = route(mention("Alpharen Foods LLC auditor adds going concern note", "The firm is based in Helby."), ALPHA)
+        self.assertEqual((plain["event_type"], plain["route"]), ("audit", "review"))
+        doubt = route(mention("Alpharen Foods LLC auditor adds going concern note",
+                              "The auditor cites a material uncertainty. The firm is based in Helby."), ALPHA)
+        self.assertEqual(doubt["route"], "alert")
+
+    def test_a_stated_small_share_outweighs_largest_customer(self):
+        result = route(mention("Alpharen Foods LLC loses its largest customer",
+                               "The chain accounted for 12% of sales. The firm is based in Helby."), ALPHA)
+        self.assertEqual((result["event_type"], result["route"]), ("contract_loss", "review"))
+
     def test_model_hint_is_used_only_when_the_rules_find_nothing(self):
         quiet = mention("Alpharen Foods LLC holds staff meeting", "The company is based in Helby.")
         self.assertEqual(route(quiet, ALPHA)["event_type"], "unknown")
@@ -127,17 +180,36 @@ class RepeatRule(unittest.TestCase):
                        f"PLAINTIFF: Supplier {mid} LLC | RESPONDENT: ALPHAREN FOODS LLC | RESPONDENT TAX ID: 1111111111 | CLAIM USD 900",
                        source_type="court_registry", source_name="Commercial courts registry", ts=ts, mid=mid)
 
-    def run_claims(self, *items):
+    def run_claims(self, *items, close_first=False):
         db = sqlite3.connect(":memory:")
         db.row_factory = sqlite3.Row
         db.executescript(store.SCHEMA)
         original, engine.default_registry = engine.default_registry, lambda: REGISTRY
         try:
-            for item in items:
+            for index, item in enumerate(items):
                 store.ingest(db, item, ALPHA)
+                if close_first and index == 0:
+                    db.execute("UPDATE cases SET state='assessed', action='close'")
+            return [r["route"] for r in db.execute("SELECT route FROM mentions ORDER BY rowid")]
         finally:
             engine.default_registry = original
-        return [r["route"] for r in db.execute("SELECT route FROM mentions ORDER BY rowid")]
+            db.close()
+
+    def test_a_news_story_and_the_filing_it_reports_are_one_claim(self):
+        story = mention("Supplier sues Alpharen Foods LLC", "Brenn Oil LLC filed a claim for $900. Helby.",
+                        ts="2026-08-10 09:00:00", mid="N1")
+        routes = self.run_claims(story, self.claim("A2-20/2026", "2026-08-11 09:00:00", "C2"))
+        self.assertEqual(routes, ["review", "review"])
+
+    def test_the_same_creditor_twice_is_not_a_repeat(self):
+        first = self.claim("A1-10/2026", "2026-08-10 09:00:00", "C1")
+        second = dict(self.claim("A2-20/2026", "2026-08-12 09:00:00", "C1"), mention_id="C1b")
+        self.assertEqual(self.run_claims(first, second), ["review", "review"])
+
+    def test_a_case_the_analyst_closed_does_not_count(self):
+        routes = self.run_claims(self.claim("A1-10/2026", "2026-08-10 09:00:00", "C1"),
+                                 self.claim("A2-20/2026", "2026-08-12 09:00:00", "C2"), close_first=True)
+        self.assertEqual(routes, ["review", "review"])
 
     def test_second_distinct_claim_within_seven_days_alerts(self):
         routes = self.run_claims(self.claim("A1-10/2026", "2026-08-10 09:00:00", "C1"),

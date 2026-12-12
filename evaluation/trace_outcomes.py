@@ -99,7 +99,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True, help="Directory for the two diagnostic tables")
     parser.add_argument("--results", type=Path, default=REPO / "results",
                         help="Scored tables to trace (results for release 2.0, results/release-1.1 for 1.1)")
-    parser.add_argument("--operations", type=Path, default=REPO / "operations" / "results",
+    parser.add_argument("--operations", type=Path, default=REPO / "operations" / "results-2.0",
                         help="Folder with historical-timing.csv from operations/replay.py")
     args = parser.parse_args()
     destination = args.out
