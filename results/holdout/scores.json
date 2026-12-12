@@ -1,0 +1,25 @@
+{
+  "model_version": "risk-rules/2.0.0",
+  "data_version": "faktoria-evidence-2026-12-02-v1",
+  "engine_sha256": "52113bff7a3070debb1664c851c2a321912116de9c721f92cd074c44bda7031e",
+  "holdout": {
+    "period_start": "2026-05-11",
+    "period_end": "2026-05-31",
+    "mentions": 69,
+    "material_events": 24,
+    "detected": 16,
+    "missed": 8,
+    "recall": 0.6666666666666666,
+    "threshold": 1.0,
+    "target_met": false,
+    "alert_cases": 17,
+    "first_alerts_per_analyst_day_max_in_sample": 2,
+    "mentions_by_route": {
+      "review": 17,
+      "dismiss": 35,
+      "alert": 17
+    },
+    "nonmaterial_mentions": 42,
+    "alerts_on_nonmaterial_mentions": 1
+  }
+}

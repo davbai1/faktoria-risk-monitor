@@ -64,7 +64,7 @@ Today 15 of these 20 events were assessed within 48 hours. Release 2.0 raised an
 
 The frozen inputs and labels did not change. `evaluation/score.py` checks every evidence file against the SHA-256 digests in `evidence/manifest.json` before scoring, and both releases score the same 26 and 21 events. Release 1.1 still reproduces its published tables byte for byte from `engine_v1.py`.
 
-Release 2.0 was written after the release 1.1 error review below, which names every missed event and its cause. The frozen test and the pilot are therefore no longer blind for release 2.0. The blind check is the March 2027 audit of a full quarter of new data, with a zero-miss target. Until then we do not promise 95% in production.
+Release 2.0 was written after the release 1.1 error review below, which names every missed event and its cause. The frozen test and the pilot are therefore no longer blind for release 2.0. **On a blind May holdout of 24 events, selected and labelled after release 2.0 was committed, it alerted for 16 (66.7%); release 1.1 alerted for 13 (54.2%).** That is the number to plan with: [blind check](holdout/README.md). The decisive test is the March 2027 audit of a full quarter of new data, with a zero-miss target.
 
 ## Release 1.1 error review (kept for reference)
 

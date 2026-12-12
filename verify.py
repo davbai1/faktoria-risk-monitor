@@ -47,6 +47,17 @@ def main():
          "results", traced),
         (["evaluation/trace_outcomes.py", "--results", "results/release-1.1", "--operations", "operations/results"],
          "results/release-1.1", traced),
+        (["evaluation/score.py", "--release", "2.0", "--split", "holdout"], "results/holdout",
+         ["scores.json", "holdout-mentions.csv", "holdout-events.csv"]),
+        (["evaluation/score.py", "--release", "1.1", "--split", "holdout"], "results/holdout/release-1.1",
+         ["scores.json", "holdout-mentions.csv", "holdout-events.csv"]),
+        (["evaluation/trace_outcomes.py", "--results", "results/holdout", "--cohorts", "holdout"], "results/holdout",
+         ["routing-breakdown.csv"]),
+        (["evaluation/trace_outcomes.py", "--results", "results/holdout/release-1.1", "--cohorts", "holdout"],
+         "results/holdout/release-1.1", ["routing-breakdown.csv"]),
+        (["evaluation/holdout/sensitivity.py", "--results", "results/holdout"], "results/holdout", ["sensitivity.json"]),
+        (["evaluation/holdout/sensitivity.py", "--results", "results/holdout/release-1.1"], "results/holdout/release-1.1",
+         ["sensitivity.json"]),
     ]
     run("app.py", "--check")
     print("PASS  Three demo cases, duplicate sources and a signed recovery")

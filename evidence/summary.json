@@ -100,6 +100,20 @@
     "pilot_minus_frozen_points_2_0": 2.9,
     "pilot_minus_frozen_points_1_1": -13.0
   },
+  "holdout_blind_check": {
+    "window": [
+      "2026-05-11",
+      "2026-05-31"
+    ],
+    "reports": 69,
+    "release_2_0": "16/24",
+    "recall_2_0": 0.6666666666666666,
+    "release_1_1": "13/24",
+    "recall_1_1": 0.5416666666666666,
+    "alerts_on_nonmaterial_2_0": "1/42",
+    "sensitivity_2_0": "16/21",
+    "sensitivity_1_1": "13/21"
+  },
   "pilot_design": {
     "simulated": true,
     "analysts": 6,

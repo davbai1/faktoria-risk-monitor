@@ -20,7 +20,7 @@ Our metric is strict: a material event counts only if the right borrower got an 
 
 | Release | Frozen test, 1 Jun – 26 Jul 2026, 49 reports | August pilot replay, 3–30 Aug 2026, 48 reports | Alerts on non-material reports |
 |---|---:|---:|---:|
-| **risk-rules/2.0.0 (current)** | **24 of 26 events = 92.3%** | **20 of 21 events = 95.2%** | 0 of 20 · 0 of 22 |
+| **risk-rules/2.0.0 (current)** | **24 of 26 events = 92.3%** (95% CI 76–98%) | **20 of 21 events = 95.2%** (77–99%) | 0 of 20 · 0 of 22 |
 | risk-rules/1.0.0 (release 1.1, first published score) | 17 of 26 = 65.4% | 11 of 21 = 52.4% | 0 of 20 · 0 of 22 |
 
 The pilot replayed four weeks of the course feed across all six analyst portfolios and 37 borrowers. It scored 2.9 points above the frozen test. The samples are small (21 and 26 events), so we do not promise 95% in production, and the control groups are small too.
@@ -29,7 +29,9 @@ The pilot replayed four weeks of the course feed across all six analyst portfoli
 
 **What changed from release 1.1 to 2.0.** A wider extractor that reads who is the defendant, the debtor or the contract party, and recognises plain-language events ("loses its largest customer", "owes wages to 200 employees"). Borrower matching by exact legal name and tax ID, with namesakes kept apart. An interim test for the four risk types without an approved definition: alert only when the source states a direct effect on operations or solvency. And a repeat rule for a second creditor claim within seven days. The scores above are these rules alone; they reproduce offline without the model. The model can only add events to reports where the rules found none; its quote must be in the source, and its additions go to review, never to an automatic alert.
 
-The inputs and labels are frozen and unchanged: the scorer checks every evidence file against `evidence/manifest.json` before it runs. Release 2.0 was written after the release 1.1 error review, which lists every missed event, so these two sets are not blind for release 2.0. The blind test is the March 2027 audit.
+The inputs and labels are frozen and unchanged: the scorer checks every evidence file against `evidence/manifest.json` before it runs. Release 2.0 was written after the release 1.1 error review, which lists every missed event, so these two sets are not blind for release 2.0.
+
+**Blind check.** After release 2.0 was committed, we selected every assessment-backed report from 11–31 May 2026 (dates no split had used), had it labelled by two independent labellers who never saw the rules, froze the labels by hash, and scored it once. On those 24 material events release 2.0 alerted for **16 (66.7%, 95% CI 47–82%)** and release 1.1 for 13 (54.2%). So release 2.0 is better on new data, but 92–95% does not carry over yet: two misses needed borrower history the sample lacks, three used risk wording the rules do not know, one was a registry record without a tax ID. This is why the March 2027 audit has a zero-miss target before any rollout. [Blind check](results/holdout/README.md)
 
 [Results, misses and the change log](results/README.md) · [Evaluation protocol](evaluation/protocol.md) · [Evidence and sampling](evidence/README.md)
 
@@ -117,6 +119,8 @@ python3 operations/replay.py --release 1.1 --out reproduced/operations
 python3 operations/replay.py --release 2.0 --out reproduced/operations-2.0
 python3 evaluation/trace_outcomes.py --results results --operations operations/results-2.0 --out reproduced/diagnostics
 python3 business/calculate.py --out reproduced/summary.json
+python3 evaluation/score.py --release 2.0 --split holdout --out reproduced/holdout
+python3 evaluation/holdout/sensitivity.py --results reproduced/holdout --out reproduced/holdout
 ```
 
 `python3 evaluation/score.py --release 2.0 --model ollama --out <dir>` scores the rules plus the model's checked additions on a machine with Ollama and records every proposal; `--model cache` replays a recorded run from `results/model-proposals.jsonl` (none is recorded yet).

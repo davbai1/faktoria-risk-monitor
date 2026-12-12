@@ -82,6 +82,6 @@ One avoided loss like the $11,000,000 case would pay for the system for more tha
 
 ## Other evidence
 
-- Recall: frozen 24 of 26 (92.3%), pilot 20 of 21 (95.2%), release 2.0. The release 1.1 baseline was 17 of 26 and 11 of 21. Pilot minus frozen is +2.9 points. Zero alerts on non-material control reports.
+- Recall: frozen 24 of 26 (92.3%), pilot 20 of 21 (95.2%), release 2.0. On the blind May holdout, 16 of 24 (66.7%). Time saved per check does not depend on recall, but the case for rollout does, so March 2027 decides it. The release 1.1 baseline was 17 of 26 and 11 of 21. Pilot minus frozen is +2.9 points. Zero alerts on non-material control reports.
 - Historical timing: 15 of 20 unambiguous events were assessed within 48 hours.
 - Survey (simulated): mean 4.0 of 5 from six analysts.

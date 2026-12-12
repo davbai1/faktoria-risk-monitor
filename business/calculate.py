@@ -33,6 +33,8 @@ def report():
     feedback = rows(HERE / "feedback.csv")
     scores = load("results/scores.json")
     baseline = load("results/release-1.1/scores.json")
+    holdout, holdout_11 = load("results/holdout/scores.json")["holdout"], load("results/holdout/release-1.1/scores.json")["holdout"]
+    sensitivity, sensitivity_11 = load("results/holdout/sensitivity.json"), load("results/holdout/release-1.1/sensitivity.json")
     ops_11 = load("operations/results/summary.json")
     ops_20 = load("operations/results-2.0/summary.json")
     raw_pilot = rows(REPO / "evidence/pilot/mentions.csv")
@@ -105,6 +107,14 @@ def report():
                       "recall_2_0": scores["pilot"]["recall"]},
             "pilot_minus_frozen_points_2_0": points(scores["pilot"]["recall"], scores["frozen"]["recall"]),
             "pilot_minus_frozen_points_1_1": points(baseline["pilot"]["recall"], baseline["frozen"]["recall"]),
+        },
+        "holdout_blind_check": {
+            "window": [holdout["period_start"], holdout["period_end"]], "reports": holdout["mentions"],
+            "release_2_0": f"{holdout['detected']}/{holdout['material_events']}", "recall_2_0": holdout["recall"],
+            "release_1_1": f"{holdout_11['detected']}/{holdout_11['material_events']}", "recall_1_1": holdout_11["recall"],
+            "alerts_on_nonmaterial_2_0": f"{holdout['alerts_on_nonmaterial_mentions']}/{holdout['nonmaterial_mentions']}",
+            "sensitivity_2_0": f"{sensitivity['detected']}/{sensitivity['material_events']}",
+            "sensitivity_1_1": f"{sensitivity_11['detected']}/{sensitivity_11['material_events']}",
         },
         "pilot_design": {"simulated": True, "analysts": analysts,
                          "borrowers": len({r["matched_borrower_id"] for r in raw_pilot}), "weeks": 4},
