@@ -1,11 +1,21 @@
 {
-  "engine.py": "7a6a9d1ad5ad6079359da254fd308fd41a67b82219c3c1dea696b8b090d099fb",
-  "store.py": "329a0fb1bf36c6f46666377337e1dfebeac13645b349194dff9b9267d7f82605",
-  "evidence/borrowers.csv": "31cb213e0061952aec4f2e773c3c9c097e2e3f9e118751d6c529216c44e6e5a9",
-  "operations/august-raw.csv.gz": "2bce6f082d730ce04a5764242d60d6ca139d00fbbc07a02dfa6a821e0d345239",
-  "operations/historical-actors.csv": "39201da40edb7cb6762e02a1a2ae6f0e94c70225c967cda170548ab4a09bbe37",
-  "operations/source-counts.json": "31414a72df520ba8d729cc1b7bf763cd3582d36b11966a3d63dcf9450edc1714",
-  "evidence/pilot/gold.csv": "fe7d7b0bed28cd2b22395024a98fbe6dbde26d9778f5456730427bf15e08ea0c",
-  "evidence/pilot/provenance.csv": "910e235f2c057ee8d25761367224ee46f089ce4f4ff951a1c12edec4cc66d80a",
-  "evidence/pilot/mentions.csv": "4e42fd8031ad8e8e8ac7b3712d849fdf9a53914a5253b58d93710e75b2ed3572"
+  "inputs": {
+    "evidence/borrowers.csv": "31cb213e0061952aec4f2e773c3c9c097e2e3f9e118751d6c529216c44e6e5a9",
+    "operations/august-raw.csv.gz": "2bce6f082d730ce04a5764242d60d6ca139d00fbbc07a02dfa6a821e0d345239",
+    "operations/historical-actors.csv": "39201da40edb7cb6762e02a1a2ae6f0e94c70225c967cda170548ab4a09bbe37",
+    "operations/source-counts.json": "31414a72df520ba8d729cc1b7bf763cd3582d36b11966a3d63dcf9450edc1714",
+    "evidence/pilot/gold.csv": "fe7d7b0bed28cd2b22395024a98fbe6dbde26d9778f5456730427bf15e08ea0c",
+    "evidence/pilot/provenance.csv": "910e235f2c057ee8d25761367224ee46f089ce4f4ff951a1c12edec4cc66d80a",
+    "evidence/pilot/mentions.csv": "4e42fd8031ad8e8e8ac7b3712d849fdf9a53914a5253b58d93710e75b2ed3572"
+  },
+  "releases": {
+    "1.1": {
+      "engine_v1.py": "7a6a9d1ad5ad6079359da254fd308fd41a67b82219c3c1dea696b8b090d099fb",
+      "store.py": "8182b2244f89d09c82175e9b1f006ebbc03f6b26dd138fb5b72727f725dc4197"
+    },
+    "2.0": {
+      "engine.py": "52113bff7a3070debb1664c851c2a321912116de9c721f92cd074c44bda7031e",
+      "store.py": "8182b2244f89d09c82175e9b1f006ebbc03f6b26dd138fb5b72727f725dc4197"
+    }
+  }
 }

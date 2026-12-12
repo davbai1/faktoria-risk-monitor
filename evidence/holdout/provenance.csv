@@ -1,0 +1,70 @@
+mention_id,case_assessment_id,logged_borrower_id,logged_analyst_id,logged_at,logged_material,logged_type,logged_action,logged_note
+M1007619,E01314,B11975,AN-01,2026-06-01 12:09:17,yes,Change of owner,none,
+M1595881,E01320,B75378,AN-01,2026-06-01 14:51:28,no,Court claim against the borrower,watch,small amount
+M1641196,E01315,B66139,AN-05,2026-06-01 12:33:52,no,Court claim against the borrower,none,
+M1720328,E01306,B20453,AN-03,2026-05-27 17:13:32,yes,Asset arrest,escalation,
+M1817983,E01322,B12255,AN-02,2026-06-01 16:03:46,yes,court claim,none,
+M1868323,E01324,B63739,AN-06,2026-06-01 16:10:35,no,,none,
+M1991664,E01300,B62434,AN-05,2026-05-27 12:09:40,yes,Court claim against the borrower,watch,
+M2069558,E01286,B38505,AN-03,2026-05-22 18:11:20,yes,Court claim against the borrower,escalation,
+M2119079,E01301,B87090,AN-01,2026-05-27 14:42:57,yes,Court claim against the borrower,watch,limit under review
+M2218706,E01290,B86232,AN-01,2026-05-25 10:37:13,yes,Court claim against the borrower,escalation,
+M2312663,E01298,B77512,AN-01,2026-05-27 11:11:10,no,Licence problems,none,
+M2496891,E01293,B41533,AN-01,2026-05-25 17:02:31,no,Change of owner,none,
+M2598443,E01271,B33130,AN-01,2026-05-14 18:00:57,yes,Court claim against the borrower,limit cut,
+M2744354,E01302,B20453,AN-03,2026-05-27 15:19:56,yes,Asset arrest,watch,
+M2987308,E01299,B76036,AN-02,2026-05-27 11:32:18,Y,Asset arrest,limit cut,limit under review
+M2995277,E01283,B82019,AN-03,2026-05-22 13:05:47,no,Negative media coverage,watch,"borrower explained, docs received"
+M3364233,E01284,B94304,AN-05,2026-05-22 14:09:41,no,Court claim against the borrower,none,
+M4105801,E01267,B13129,AN-01,2026-05-12 16:27:01,no,Regulator,none,
+M4543423,E01250,B18906,AN-03,2026-05-11 12:44:22,yes,Delayed wages,watch,second signal this month
+M4600317,E01309,B99016,AN-01,2026-06-01 09:31:42,no,,none,fyi only
+M4600884,E01262,B39847,AN-06,2026-05-12 11:22:56,no,Claim,none,
+M4647342,E01276,B31216,AN-05,2026-05-18 14:08:24,yes,Court claim against the borrower,escalation,second signal this month
+M4662181,E01325,B20391,AN-01,2026-06-01 16:15:43,yes,Court claim against the borrower,watch,
+M4858763,E01292,B11975,AN-01,2026-05-25 13:31:58,no,Change of management,watch,
+M4896897,E01274,B88124,AN-05,2026-05-18 12:24:48,no,Negative media coverage,none,technical
+M4990647,E01307,B83776,AN-01,2026-05-27 17:17:11,no,Court claim against the borrower,none,
+M5008452,E01277,B87090,AN-01,2026-05-18 14:25:12,yes,Licence problems,escalation,see previous entry
+M5549875,E01280,B63981,AN-02,2026-05-22 09:53:11,yes,Regulatory restriction,watch,requested explanation from borrower
+M5648705,E01273,B67224,AN-01,2026-05-15 14:58:44,yes,Asset arrest,limit cut,
+M5713666,E01296,B69038,AN-01,2026-05-25 17:59:30,yes,Bankruptcy filing,escalation,
+M5779243,E01310,B21126,AN-03,2026-06-01 10:39:42,Y,Negative media coverage,watch,limit under review
+M5886761,E01264,B99016,AN-01,2026-05-12 16:03:42,yes,Asset arrest,watch,
+M6214495,E01312,B21126,AN-03,2026-06-01 11:29:16,yes,Regulatory restriction,watch,
+M6229147,E01254,B62332,AN-02,2026-05-11 14:15:23,yes,Bankruptcy filing,watch,
+M6250353,E01270,B46872,AN-01,2026-05-14 16:45:46,no,,none,fyi only
+M6296897,E01326,B19332,AN-03,2026-06-01 16:49:19,yes,Delayed wages,watch,see previous entry
+M6330801,E01266,B95520,AN-02,2026-05-12 16:17:36,yes,Negative media coverage,escalation,limit under review
+M6491304,E01308,B10263,AN-05,2026-05-27 17:48:12,no,court claim,none,planned change
+M6609947,E01297,B64443,AN-04,2026-05-25 18:24:33,yes,Court claim against the borrower,watch,
+M6705660,E01268,B54520,AN-01,2026-05-14 14:11:32,yes,Regulatory restriction,escalation,
+M6773255,E01282,B31455,AN-05,2026-05-22 11:58:26,no,Change of owner,none,technical
+M6869173,E01289,B51863,AN-04,2026-05-25 10:08:38,no,Change of management,watch,technical
+M6889919,E01319,B46947,AN-04,2026-06-01 14:26:55,no,Licence problems,none,
+M6958693,E01255,B60237,AN-02,2026-05-11 15:09:20,no,,none,not our borrower
+M7028202,E01303,B69416,AN-02,2026-05-27 15:52:40,yes,Change of management,watch,see previous entry
+M7155334,E01295,B87090,AN-01,2026-05-25 17:47:55,yes,Court claim against the borrower,limit cut,
+M7181271,E01328,B12255,AN-02,2026-06-02 15:43:41,yes,Court claim against the borrower,watch,called the client
+M7726344,E01281,B29121,AN-03,2026-05-22 11:14:18,no,,none,routine
+M7855037,E01279,B78384,AN-02,2026-05-22 09:33:07,no,Court claim against the borrower,none,
+M7861627,E01269,B20391,AN-01,2026-05-14 15:07:29,no,regulatory,none,
+M7976007,E01311,B80583,AN-04,2026-06-01 11:10:47,yes,Court claim against the borrower,none,check suppliers
+M8057050,E01305,B26451,AN-01,2026-05-27 16:46:05,yes,Court claim against the borrower,watch,
+M8159310,E01261,B54520,AN-01,2026-05-12 10:46:32,yes,Court claim against the borrower,limit cut,
+M8204809,E01318,B10263,AN-05,2026-06-01 13:53:41,yes,Court claim against the borrower,watch,requested explanation from borrower
+M8236222,E01285,B46947,AN-04,2026-05-22 15:09:02,yes,Court claim against the borrower,escalation,check suppliers
+M8297320,E01272,B46498,AN-05,2026-05-14 18:01:28,no,Licence problems,none,
+M8589165,E01275,B43266,AN-02,2026-05-18 12:55:19,yes,,escalation,
+M8637330,E01265,B48096,AN-01,2026-05-12 16:06:20,yes,Court claim against the borrower,none,to discuss at committee
+M8792623,E01294,B69416,AN-02,2026-05-25 17:30:05,yes,Change of management,escalation,
+M8980417,E01287,B53649,AN-03,2026-05-22 18:14:24,yes,Loss of a major contract,limit cut,to discuss at committee
+M9087543,E01248,B22097,AN-04,2026-05-11 10:49:10,no,Court claim against the borrower,none,already known
+M9114143,E01291,B19332,AN-03,2026-05-25 12:24:56,yes,Delayed wages ,escalation,limit under review
+M9361147,E01316,B66540,AN-02,2026-06-01 12:40:21,yes,Other,escalation,see previous entry
+M9492306,E01288,B80583,AN-04,2026-05-25 09:55:23,yes,Delayed wages,watch,
+M9727310,E01317,B10263,AN-05,2026-06-01 12:52:44,no,Loss of a major contract,none,small amount
+M9820465,E01263,B13129,AN-01,2026-05-12 15:47:33,no,Court claim against the borrower,none,already known
+M9941761,E01323,B91105,AN-02,2026-06-01 16:08:41,no,Bankruptcy filing,none,
+M9952217,E01278,B60713,AN-04,2026-05-18 16:26:49,yes,Negative media coverage,watch,called the client
+M9968601,E01304,B62147,AN-04,2026-05-27 16:28:25,no,,watch,"PR, nothing"

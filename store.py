@@ -7,7 +7,8 @@ from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from engine import EVENT_LABELS, assess, same_event_window
+import engine
+from engine import EVENT_LABELS, same_event_window
 
 BASE = Path(__file__).resolve().parent
 SOURCES = BASE / "evidence"
@@ -93,12 +94,75 @@ def needs_reassessment(db, case, item, route):
     return True
 
 
-def ingest(db, item, borrower):
+REPEAT_WINDOW = timedelta(days=7)
+ROUTE_WORDS = {"alert": "alert", "review": "review", "dismiss": "archived"}
+
+
+def wants_model(prediction, item, borrower):
+    """The model reads a source only when the rules found no event for an active borrower."""
+    return (prediction["event_type"] == "unknown" and bool(borrower)
+            and engine.active(borrower, str(item.get("timestamp", ""))[:10]))
+
+
+def claimants(item):
+    return engine.parties(engine.CLAIMANT, f"{item['headline']}. {item['snippet']}".lower())
+
+
+def repeat_claim(db, prediction, item, ts):
+    """Repeat rule: a second court filing (another docket) from a different creditor within seven days.
+
+    Both filings must carry a docket, so a news story and the filing it reports are never counted
+    as two claims. A case the analyst closed does not count, and a known same claimant does not count.
+    """
+    if not prediction.get("repeat_rule") or prediction["route"] != "review" or "/docket/" not in prediction["event_key"]:
+        return False
+    when = datetime.fromisoformat(ts)
+    mine = claimants(item)
+    for other in db.execute("""SELECT id,opened_at FROM cases WHERE borrower_id=? AND event_type='court_claim'
+                               AND route!='dismiss' AND event_key!=? AND event_key LIKE '%/docket/%'
+                               AND NOT (state='assessed' AND action='close')""",
+                            (prediction["borrower_id"], prediction["event_key"])):
+        if abs(datetime.fromisoformat(other["opened_at"]) - when) > REPEAT_WINDOW:
+            continue
+        theirs = set()
+        for source in db.execute("SELECT headline,snippet FROM mentions WHERE case_id=?", (other["id"],)):
+            theirs |= claimants(source)
+        if mine and theirs and mine & theirs:
+            continue
+        return True
+    return False
+
+
+def ingest(db, item, borrower, rules=None, model=None):
+    """Route one source.
+
+    `rules` defaults to the current release; the scorer can pass engine_v1 for the baseline.
+    `model` is an optional model_layer reviewer. It reads a source only when the rules found
+    no event, and its proposal counts only if its quote is found in the source text.
+    """
     existing = db.execute("SELECT case_id FROM mentions WHERE mention_id=?", (item["mention_id"],)).fetchone()
     if existing:
         return existing[0]
-    prediction = assess(item, borrower)
+    rules = rules or engine
+    prediction = rules.assess(item, borrower)
+    model_note, model_added = None, False
+    if model is not None and rules is engine and wants_model(prediction, item, borrower):
+        proposal = model.review(item)
+        if proposal and proposal.get("accepted"):
+            hinted = rules.assess(item, borrower, event_hint=proposal["event_type"])
+            prediction = {**hinted, "reason": f"Local model addition, quote checked against the source. {hinted['reason']}"}
+            model_added = hinted["event_type"] != "unknown"
+            model_note = f"Model {proposal.get('model', '')} proposed {proposal['event_type']}: “{proposal.get('quote', '')}”. Quote found in the source."
+        elif proposal:
+            model_note = f"Model {proposal.get('model', '')} proposal rejected: {proposal.get('rejection', 'not supported by the source')}."
     ts = timeless(item["timestamp"])
+    if repeat_claim(db, prediction, item, ts):
+        prediction = {**prediction, "route": "alert",
+                      "reason": "A second court filing from a different creditor within seven days (repeat rule)."}
+    if model_added and prediction["route"] == "alert":
+        # A model addition only opens a case for review; it never raises an automatic alert.
+        prediction = {**prediction, "route": "review",
+                      "reason": prediction["reason"] + " Model additions go to review, not to an automatic alert."}
     event_key = prediction["event_key"]
     candidates = db.execute("SELECT * FROM cases WHERE event_key=? ORDER BY id DESC", (event_key,))
     case = next((c for c in candidates if same_event_window(event_key, c["opened_at"], ts)), None)
@@ -123,7 +187,9 @@ def ingest(db, item, borrower):
                 item["headline"], item["snippet"], item["matched_borrower_id"],
                 prediction["identity"], prediction["route"], prediction["reason"]))
     journal(db, case_id, ts, "Risk Monitor", "Source linked" if case else "Source routed",
-            f"{item['mention_id']} · {item['source_name']} · {prediction['route']}. {prediction['reason']}")
+            f"{item['mention_id']} · {item['source_name']} · {ROUTE_WORDS[prediction['route']]}. {prediction['reason']}")
+    if model_note:
+        journal(db, case_id, ts, "Local model", "Model proposal", model_note)
     if reopen:
         journal(db, case_id, ts, "Risk Monitor", "Reassessment requested",
                 f"{item['mention_id']} from {item['source_name']} requires another assessment. "
@@ -131,10 +197,27 @@ def ingest(db, item, borrower):
     return case_id
 
 
-def ingest_batch(path, rows, borrowers):
+class _Answered:
+    """Model answers fetched before the write transaction, so a slow model never holds the database lock."""
+
+    def __init__(self, answers):
+        self.answers = answers
+
+    def review(self, item):
+        return self.answers.get(item["mention_id"])
+
+
+def ingest_batch(path, rows, borrowers, model=None):
+    if model is not None:
+        answers = {}
+        for row in rows:
+            borrower = borrowers.get(row["matched_borrower_id"], {})
+            if wants_model(engine.assess(row, borrower), row, borrower):
+                answers[row["mention_id"]] = model.review(row)
+        model = _Answered(answers)
     with closing(connect(path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
-        return [ingest(db, row, borrowers.get(row["matched_borrower_id"], {})) for row in rows]
+        return [ingest(db, row, borrowers.get(row["matched_borrower_id"], {}), model=model) for row in rows]
 
 
 def scenario_rows(scenario):

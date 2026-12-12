@@ -1,0 +1,43 @@
+{
+  "version": "faktoria-holdout-2026-05-v1",
+  "algorithm": "SHA-256",
+  "frozen_before_evaluation": true,
+  "cohort": {
+    "start": "2026-05-11",
+    "end": "2026-05-31"
+  },
+  "files": {
+    "mentions.csv": {
+      "bytes": 21590,
+      "sha256": "389692066f4dfe89acd9f6d2fdc6ce05102442af632c4264e2faff6992517c9d"
+    },
+    "gold.csv": {
+      "bytes": 15273,
+      "sha256": "f6ad2e8fb9b925f0587ca4bd9f56ad32c8f47bb18f5652de391575d99cf82ac9"
+    },
+    "provenance.csv": {
+      "bytes": 6307,
+      "sha256": "45a014ac8a096ec0c58f0a62decd9372412f59a1f5c01391fe98fd237c870db4"
+    },
+    "selection.json": {
+      "bytes": 1137,
+      "sha256": "6165508913315c0c6f03bac212a3873d7f83753d8f983e047fa7124ad8291e64"
+    },
+    "labelling-protocol.md": {
+      "bytes": 4043,
+      "sha256": "49820c06a4a92542a157024ea4c00ae1601156a12c6f087267bc337f17d668fc"
+    },
+    "labels-independent.csv": {
+      "bytes": 9310,
+      "sha256": "ef9610dad849d9568e31032aa9ffd97ff32ef901668040992b52b1193ef585c9"
+    },
+    "sensitivity.json": {
+      "bytes": 797,
+      "sha256": "7b71f3389d2196bd8bc34d6fb1e07ba7fffba88c735c6ab22af4315b149d7d2d"
+    },
+    "README.md": {
+      "bytes": 3674,
+      "sha256": "c09ecb2d555aeb2b114e18975668a260e83c1b41afe40ff0b308b1efd78ab6fb"
+    }
+  }
+}

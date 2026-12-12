@@ -1,0 +1,12 @@
+{
+  "release": "risk-rules/2.0.0",
+  "window": [
+    "2026-08-03",
+    "2026-08-30"
+  ],
+  "seed": "archive-audit-v1",
+  "alert_cases": 82,
+  "archived_reports_with_text": 13554,
+  "archive_sample": 60,
+  "total": 142
+}

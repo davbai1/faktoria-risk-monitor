@@ -4,16 +4,16 @@
     {
       "id": "bank-of-russia",
       "name": "Bank of Russia press releases",
-      "url": "https://www.cbr.ru/rss/RssPress"
+      "url": "https://www.cbr.ru/rss/RssPress",
+      "owner": "AN-01 · backup AN-02",
+      "quiet_after_hours": 48
     },
     {
       "id": "federal-reserve-enforcement",
       "name": "Federal Reserve enforcement releases",
-      "url": "https://www.federalreserve.gov/feeds/press_enforcement.xml"
+      "url": "https://www.federalreserve.gov/feeds/press_enforcement.xml",
+      "owner": "AN-02 · backup AN-01",
+      "quiet_after_hours": 48
     }
-  ],
-  "search": {
-    "enabled": false,
-    "interval_minutes": 360
-  }
+  ]
 }

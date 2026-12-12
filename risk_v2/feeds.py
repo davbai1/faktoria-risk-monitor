@@ -1,6 +1,5 @@
 """Opt-in public-source monitor. Source receipts and health live outside product databases."""
 import json
-import os
 import re
 import sqlite3
 import threading
@@ -9,14 +8,14 @@ from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlencode
 
 from .contracts import Article, digest
-from .feed_sources import BRAVE_ENDPOINT, FeedError, checked_url, fetch, parse_feed, parse_search
+from .feed_sources import FeedError, checked_url, fetch, parse_feed
 from .resolver import terms
 
 APP_ID = 0x464B4644
 MAX_SOURCES = 16
+DEFAULT_QUIET_HOURS = 48
 
 
 @dataclass(frozen=True)
@@ -26,13 +25,41 @@ class Source:
     kind: str
     interval: int
     url: str = ""
-    borrower: str = ""
+    owner: str = ""
+    quiet_after_hours: int = DEFAULT_QUIET_HOURS
 
 
 def integer(value, low, high, field):
     if type(value) is not int or not low <= value <= high:
         raise ValueError(f"{field} must be an integer from {low} to {high}.")
     return value
+
+
+def parse_owner(value):
+    """Return the owner label for a source. Empty means nobody is responsible yet."""
+    if value is None:
+        return ""
+    if not isinstance(value, str) or len(value) > 120 or not value.isprintable():
+        raise ValueError("owner must be a short readable text.")
+    return value.strip()
+
+
+def quiet_hours(value):
+    if value is None:
+        return DEFAULT_QUIET_HOURS
+    return integer(value, 1, 8760, "quiet_after_hours")
+
+
+def is_quiet(newest_item, first_success, hours, now):
+    """True when the feed has published nothing newer than `hours` ago.
+
+    `newest_item` is the newest publication time seen in any check, whether or not it matched a
+    borrower, so a healthy feed full of unrelated news is not quiet while a feed that keeps serving
+    the same old items is. A feed with no dated item is measured from its first successful check."""
+    baseline = newest_item or first_success
+    if not baseline:
+        return False
+    return now - datetime.fromisoformat(baseline) > timedelta(hours=hours)
 
 
 def config_fields(value, allowed, location):
@@ -42,7 +69,7 @@ def config_fields(value, allowed, location):
 
 def read_config(path, registry):
     if path is None:
-        return [], set(), 30, ""
+        return [], set(), 30
     try:
         with Path(path).open("rb") as file:
             body = file.read(65537)
@@ -51,21 +78,22 @@ def read_config(path, registry):
         data = json.loads(body)
     except (OSError, ValueError, UnicodeError, RecursionError):
         raise ValueError("Cannot read the feed configuration as a bounded JSON file.") from None
-    config_fields(data, {"feeds", "watchlist", "interval_minutes", "search", "demo"}, "feed configuration")
+    config_fields(data, {"feeds", "watchlist", "interval_minutes", "demo", "demo_owner", "demo_quiet_after_hours"}, "feed configuration")
     interval = integer(data.get("interval_minutes", 30), 5, 1440, "interval_minutes")
     feed_list = data.get("feeds", [])
     if not isinstance(feed_list, list) or len(feed_list) > MAX_SOURCES:
         raise ValueError(f"Configure at most {MAX_SOURCES} RSS/Atom feeds.")
     ids, sources = set(), []
     for entry in feed_list:
-        config_fields(entry, {"id", "name", "url"}, "feed")
+        config_fields(entry, {"id", "name", "url", "owner", "quiet_after_hours"}, "feed")
         sid, name, url = (entry.get(field) for field in ("id", "name", "url"))
         if not isinstance(sid, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,62}", sid) or sid in ids:
             raise ValueError("Each feed requires a unique short alphanumeric id.")
         if not isinstance(name, str) or not name.strip() or len(name) > 120 or not name.isprintable():
             raise ValueError("Each feed requires a readable publisher name.")
         checked_url(url, fetching=True)
-        sources.append(Source(sid, name.strip(), "rss", interval, url))
+        sources.append(Source(sid, name.strip(), "rss", interval, url, parse_owner(entry.get("owner")),
+                              quiet_hours(entry.get("quiet_after_hours"))))
         ids.add(sid)
     watch = data.get("watchlist", [])
     if not isinstance(watch, list) or len(watch) > 500 or any(
@@ -78,25 +106,9 @@ def read_config(path, registry):
     if type(demo) is not bool:
         raise ValueError("demo must be true or false.")
     if demo:
-        sources.append(Source("example:offline", "Offline filing, denial and payroll reports", "demo", interval))
-    search = data.get("search", {})
-    config_fields(search, {"enabled", "key_env", "interval_minutes", "storage_allowed"}, "news search")
-    enabled = search.get("enabled", False)
-    if type(enabled) is not bool:
-        raise ValueError("search.enabled must be true or false.")
-    if type(search.get("storage_allowed", False)) is not bool or (enabled and not search.get("storage_allowed")):
-        raise ValueError("Brave News intake requires storage_allowed=true and a plan permitting result retention.")
-    key_env = search.get("key_env", "BRAVE_SEARCH_API_KEY")
-    if not isinstance(key_env, str) or not re.fullmatch(r"[A-Z][A-Z_0-9]{1,79}", key_env):
-        raise ValueError("search.key_env must be an environment variable name.")
-    search_interval = integer(search.get("interval_minutes", 360), 60, 10080, "search.interval_minutes")
-    if enabled:
-        if not 1 <= len(watch) <= 10:
-            raise ValueError("News search requires an explicit watchlist of 1–10 borrowers.")
-        for key in watch:
-            sources.append(Source("brave:" + key, "Brave News · " + registry.records[key]["name"],
-                                  "search", search_interval, borrower=key))
-    return sources, set(watch), interval, key_env
+        sources.append(Source("example:offline", "Offline filing, denial and payroll reports", "demo", interval, "",
+                              parse_owner(data.get("demo_owner")), quiet_hours(data.get("demo_quiet_after_hours"))))
+    return sources, set(watch), interval
 
 
 def demo_articles():
@@ -128,7 +140,7 @@ def matches_watchlist(registry, article, watched):
 
 class FeedPoller:
     def __init__(self, config_path, state_path, registry, ingest, *, fetcher=None, clock=None):
-        self.sources, self.watchlist, self.interval_minutes, self.key_env = read_config(config_path, registry)
+        self.sources, self.watchlist, self.interval_minutes = read_config(config_path, registry)
         self.path = Path(state_path)
         self.registry = registry
         self.ingest = ingest
@@ -161,9 +173,13 @@ class FeedPoller:
                 next_check TEXT, lease_until TEXT, lease_id TEXT, error TEXT, processed INTEGER DEFAULT 0,
                 skipped INTEGER DEFAULT 0, duplicates INTEGER DEFAULT 0, invalid INTEGER DEFAULT 0,
                 truncated INTEGER DEFAULT 0)""")
+            columns = {r[1] for r in db.execute("PRAGMA table_info(sources)")}
+            for column in ("last_delivered", "first_success", "newest_item"):
+                if column not in columns:
+                    db.execute(f"ALTER TABLE sources ADD COLUMN {column} TEXT")
             db.execute("CREATE TABLE IF NOT EXISTS receipts(fingerprint TEXT PRIMARY KEY, run_id TEXT, received TEXT NOT NULL)")
             for source in self.sources:
-                config = digest([source.url, source.interval, source.borrower, source.name,
+                config = digest([source.url, source.interval, source.name,
                                  sorted(self.watchlist), self.registry.snapshot_hash])
                 db.execute("""INSERT INTO sources(id,config) VALUES(?,?)
                     ON CONFLICT(id) DO UPDATE SET config=excluded.config,next_check=NULL,error=NULL
@@ -174,14 +190,21 @@ class FeedPoller:
         lease_active = False
         if self.sources:
             with closing(self._connect()) as db:
-                rows = {r["id"]: dict(r) for r in db.execute("""SELECT id,last_checked,last_success,next_check,error,
-                            processed,skipped,duplicates,invalid,truncated,lease_until FROM sources""")}
-            now = self.clock().isoformat()
+                rows = {r["id"]: dict(r) for r in db.execute("""SELECT id,last_checked,last_success,last_delivered,first_success,newest_item,
+                            next_check,error,processed,skipped,duplicates,invalid,truncated,lease_until FROM sources""")}
+            stamp = self.clock().isoformat()
             for source in self.sources:
                 until = rows[source.id].pop("lease_until")
-                if until and until > now:
+                if until and until > stamp:
                     lease_active = True
-        sources = [{**rows[s.id], "name": s.name, "kind": s.kind, "interval_minutes": s.interval} for s in self.sources]
+        now = self.clock()
+        sources = []
+        for s in self.sources:
+            row = rows[s.id]
+            # The fictional example source replays fixed August reports, so silence means nothing there.
+            quiet = s.kind != "demo" and is_quiet(row["newest_item"], row.pop("first_success"), s.quiet_after_hours, now)
+            sources.append({**row, "name": s.name, "kind": s.kind, "interval_minutes": s.interval,
+                            "owner": s.owner, "quiet_after_hours": s.quiet_after_hours, "quiet": quiet})
         return {"enabled": bool(sources), "running": self._gate.locked() or lease_active, "interval_minutes": self.interval_minutes,
                 "next_check": min((s["next_check"] for s in sources if s["next_check"]), default=None),
                 "sources": sources}
@@ -195,7 +218,7 @@ class FeedPoller:
                 AND (? OR next_check IS NULL OR next_check<=?)""",
                 ((now + timedelta(minutes=30)).isoformat(), claim, now.isoformat(),
                  (now + timedelta(minutes=source.interval)).isoformat(), source.id, now.isoformat(),
-                 force and source.kind != "search", now.isoformat()))
+                 force, now.isoformat()))
             return claim if cursor.rowcount else None
 
     def _items(self, source):
@@ -204,19 +227,15 @@ class FeedPoller:
         if source.kind == "rss":
             return parse_feed(self.fetch(source.url, {"Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"}),
                               source.name, source.id, source.url)
-        key = os.environ.get(self.key_env)
-        if not key:
-            raise FeedError("Brave News key is missing from its configured environment variable.")
-        name = self.registry.records[source.borrower]["name"].replace('"', " ")[:180]
-        url = BRAVE_ENDPOINT + "?" + urlencode({"q": '"' + name + '"', "count": 20, "freshness": "pw", "spellcheck": "false"})
-        return parse_search(self.fetch(url, {"Accept": "application/json", "X-Subscription-Token": key}))
 
     def _process_source(self, source, claim):
         counts = dict(processed=0, skipped=0, duplicates=0, invalid=0, truncated=0)
         error = None
+        newest = None
         try:
             renew_at = self.clock() + timedelta(minutes=10)
             articles, counts["invalid"], counts["truncated"] = self._items(source)
+            newest = max((a.published_at_utc for a in articles), default=None)
             for article in articles:
                 if self._stop.is_set():
                     raise FeedError("Source check interrupted; remaining items will be retried.")
@@ -263,8 +282,12 @@ class FeedPoller:
             end = self.clock().isoformat()
             with closing(self._connect()) as db, db:
                 db.execute("""UPDATE sources SET lease_until=NULL,lease_id=NULL,error=?,
-                             last_success=COALESCE(?,last_success),processed=?,skipped=?,duplicates=?,invalid=?,truncated=?
-                             WHERE id=? AND lease_id=?""", (error, end if not error else None, counts["processed"],
+                             last_success=COALESCE(?,last_success),first_success=COALESCE(first_success,?),
+                             last_delivered=COALESCE(?,last_delivered),
+                             newest_item=CASE WHEN ? IS NOT NULL AND ? > COALESCE(newest_item,'') THEN ? ELSE newest_item END,
+                             processed=?,skipped=?,duplicates=?,invalid=?,truncated=?
+                             WHERE id=? AND lease_id=?""", (error, end if not error else None, end if not error else None,
+                             end if counts["processed"] else None, newest, newest, newest, counts["processed"],
                              counts["skipped"], counts["duplicates"], counts["invalid"], counts["truncated"], source.id, claim))
 
     def _cycle(self, force):

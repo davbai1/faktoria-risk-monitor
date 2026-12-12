@@ -1,0 +1,143 @@
+mention_id,borrower_id,about_candidate,material,event_type,reason
+M1014506,B14492,yes,1,Court claim against the borrower,"Dordun Commercial Bank claims $171.8k of loan debt from Balnorgri Dairy (tax ID matches), 8.4% of exposure."
+M1074193,B54796,yes,0,none,The Norbalsten packaging plant in Quillon matches the candidate; an equipment investment is positive.
+M1219545,B37571,yes,0,none,Olymp-Cargo is the exact name and the cross-docking operator matches the candidate's logistics industry; a market interview is not an event.
+M1238520,B14492,yes,1,Court claim against the borrower,"Zeltam Sugar claims $63.1k from Balnorgri Dairy (tax ID matches), the second claim within days of a $172k bank claim."
+M1313843,B58000,no,0,none,"Coach of the Sokol hockey club; a sports club, not Sokol LLC."
+M1357305,B46152,yes,1,Court claim against the borrower,"A $324 claim against Monmirkor Bakery (tax ID matches) is tiny, but it is the second claim within a week, after Ravlin Bank's loan claim registered on 13 August."
+M1477458,B10552,unclear,0,none,"Three namesakes share the bare name Kristall, and the cereals and Mirtorenz details match neither the frozen-food candidate in Ardsarholm nor any namesake; sponsorship is not an event."
+M1746331,B95993,no,0,none,"The text places Trading House Impulse LLC in Lumdunium, Ravik, which is the namesake B41174, not the candidate in Lumpelmont, Quillon."
+M1795065,B70023,no,0,none,"Cafe Optima in Kestwick is a cafe, not Optima-Opt JSC."
+M1870312,B89728,no,0,none,"Continent Group, covered by Ravik Daily, has a different name from Trading House Continent LLC (Dornfeld) and matches no registry entry; electronic invoicing is not an event anyway."
+M1902256,B18971,yes,0,none,"Solzorsol JSC (tax ID matches) is the plaintiff against Kestwes Milk, so this is not a claim against the borrower."
+M1917113,B31839,yes,1,Court claim against the borrower,"Talzelpel (tax ID matches) is respondent in a $2,961 claim, only 2.7% of $110k exposure, but it is at least the third claim within two months, after the auditor refused an opinion, so the repeat-claim rule applies."
+M1984289,B96492,yes,0,none,"VOLYARFEN JSC, the exact legal name before the Halvern court in the borrower's region, is the plaintiff, so this is not an event."
+M2000479,B84385,yes,1,Delayed wages,"Tirravmar Milk (Sarbrenenz, Dornfeld matches) owes wages to 800 employees with supplies disrupted; these are the same arrears the prosecutor began investigating on 4 August."
+M2010394,B90303,yes,1,Court claim against the borrower,"Korzor Commercial Bank sues Dunmon Bakery (tax ID matches) for loan debt, and a bank claimant makes it material."
+M2030258,B61101,yes,1,Negative audit opinion,"The auditor of Ardost (Zorstad matches) resigned citing lack of information, with a $418k working-capital deficit and overdue supplier debts, which is the committee's own example of a material case."
+M2070675,B40944,unclear,0,none,"Two registry namesakes share the bare name Sphere and the tree planting is in Zormonuna, not the candidate's Yartammont; a staff event is not a taxonomy event anyway."
+M2176587,B96481,yes,1,Change of owner,"Control of Osttamver (the Tammonuna bakery matches) passes to YarnorMarket LLC, a newly registered buyer with no track record; NewsHub reprint of M8457974."
+M2278471,B80984,yes,1,Bankruptcy filing,"A bankruptcy petition against FORWARD LLC, the candidate's exact legal name, was accepted by the court with a hearing scheduled, which is material by definition."
+M2313024,B84385,yes,1,Court claim against the borrower,"A $256k claim against Tirravmar Milk (tax ID matches) was granted in full; it is 2.6% of exposure from a non-bank claimant, but it is a judgment against a borrower whose wage arrears drew a prosecutor inquiry a week earlier."
+M2321165,B25475,yes,1,Licence problems,"The regulator revoked the licence of Quilvolkest Myaso JSC (the Rennorico plant matches) for repeated violations, and customers are leaving."
+M2342766,B12715,yes,0,none,Vikantulv in Torulvara with frozen vegetables matches the candidate; sponsorship is positive news.
+M2461487,B99664,yes,1,Asset arrest,"Verara Herald reports the court freeze of Toresk Distribution's accounts and equipment in Talenz, partly lifted after a part payment but otherwise still in force; the same arrest as M3461069."
+M2544541,B20391,yes,1,Licence problems,NewsHub reprint of the Gribalenz Herald report that Balardsten Aqua loses its licence; same event as M8958244.
+M2649235,B22341,yes,0,none,"A channel post asks whether vikfenbren poultry (poultry matches the borrower, no namesakes) still ships to Helmar Stores; a question with no event."
+M2697833,B77714,yes,0,none,"Cortalbal (unique name) is listed among Helmar Stores suppliers, but the stopped deliveries concern pasta and no loss or default for the meat borrower is reported."
+M2701358,B51171,unclear,0,none,"An unverified channel post uses the bare name 'express', which several registry namesakes share; expansion news is not an event anyway."
+M2766617,B80190,yes,1,Loss of a major contract,"Helmar Stores, over 75% of Phoenix-Trade's sales, terminated the contract (Weswesby, Zelmira matches); later coverage of the event first reported on 13 August."
+M2776501,B97324,yes,1,Court claim against the borrower,"The respondent is ELEMENT LLC, the candidate's exact legal name and no namesake's, and the $74.3k claim exceeds the $48k exposure."
+M2866576,B70614,yes,1,Court claim against the borrower,"Lingri Bank sues Trading House Status JSC (tax ID matches) for loan debt, and a bank claimant is material whatever the $3.7k amount."
+M3037414,B42795,yes,1,Bankruptcy filing,"The bankruptcy case against Pramontir (tax ID matches) has reached the supervision procedure, so the court has accepted it, which is material even though the petitioner is a small creditor with $3.9k."
+M3355880,B11796,yes,1,Regulatory restriction,"Production at Cormirhal Poultry's only plant is stopped for at least three weeks after a safety inspection and chains are delisting its products, which is the committee's own example of an enforced shutdown, on top of resignations, an audit refusal and claims."
+M3461069,B99664,yes,1,Asset arrest,"Interim arrest of the funds and property of Toresk Distribution (tax ID matches) for $14.6k, 1.8% of exposure, which is above the negligible level."
+M3475639,B89345,yes,1,Court claim against the borrower,"Brenkest Farm claims $421.9k from Weslumyar Opt (tax ID matches), the third claim in three weeks."
+M3509192,B26434,yes,1,Delayed wages,"Dornfeld Daily reports that Sokol owes wages to 800 employees and the prosecutor is involved; the Dornfeld region and the wholesale warehouse match the grocery-distribution candidate, not the meat namesake in Sarnova."
+M3577924,B55650,yes,0,Delayed wages,Compass LLC (exact legal name) paid seasonal staff seven days late because the bank rejected a payroll file and the salaries have since been received: a one-off technical delay.
+M3633230,B75187,no,0,none,"Korfen is based in Jorverara, Eskerfield, while Korfen Harvest LLC is in Wesara, Volanta; an employer ranking is not an event anyway."
+M3683199,B46802,yes,0,none,"Antkorlin juice from Doruna, Lumeria matches the beverage borrower's name, city and industry; a quality award is positive."
+M3718258,B11796,yes,1,Court claim against the borrower,"WesdorAgro claims $62.6k from Cormirhal Poultry (tax ID matches), 4.8% of exposure and one of several claims within two months."
+M3719387,B15125,yes,0,none,"Kristall-Plus LLC (tax ID matches) is the plaintiff against Jorzel Pack, and a case the borrower brings is not an event."
+M3816008,B20391,yes,1,Licence problems,NewsHub reprint of the Supply Chain Review report that Balardsten Aqua lost its licence.
+M3834443,B26434,yes,1,Delayed wages,NewsHub reprint of the Dornfeld Daily report that Sokol owes wages to 800 employees with the prosecutor involved; same event as M3509192.
+M3970112,B31839,yes,1,Court claim against the borrower,"Talzelpel (tax ID matches) faces a further $4,211 claim, at least its fourth within two months, alongside the auditor's refusal of opinion."
+M4029647,B39765,yes,1,Bankruptcy filing,The court accepted Dordun Commercial Bank's petition to declare Torbaldor Opt (tax ID matches) bankrupt and scheduled a hearing.
+M4081070,B82583,yes,1,Loss of a major contract,"NewsHub reprint of the Sarmonico Herald report that Zelvel lost its largest customer (Helmar Stores, over 61% of sales per M7352864)."
+M4153940,B96596,yes,1,Court claim against the borrower,"VoldunMilk claims $15.2k from Praravulv (tax ID matches), 5.1% of $297k exposure, which reaches the committee's working threshold."
+M4175827,B80984,no,0,none,"Forward youth academy is a sports club, not Forward LLC."
+M4180066,B20391,yes,0,Court claim against the borrower,"Case A51-45246/2026 against Balardsten Aqua was already registered on 23 July, and 'granted in part' is a follow-up outcome that does not worsen the picture."
+M4207584,B54549,no,0,none,Break-in at a beauty salon called Hestirulv; the beverage borrower Hestirulv Aqua LLC is not involved.
+M4342879,B31839,yes,1,Court claim against the borrower,"UlvmarOil claims $2,825 from Talzelpel (tax ID matches); the claim is small, but it is the second within about five weeks and follows the auditor's refusal of opinion."
+M4367853,B92799,yes,1,Asset arrest,"Interim arrest of the funds and property of Esktorvik (tax ID matches) for $61.9k, about 14% of exposure, in line with the blocked account reported three days earlier."
+M4448137,B99664,yes,1,Asset arrest,NewsHub reprint of the report that the court froze Toresk Distribution's accounts within the $14.6k claim and bailiffs listed its equipment in Talenz; the same arrest as M3461069.
+M4501038,B63933,no,0,none,"Bastion Auto is a car-service company in Quilium, not Trading House Bastion LLC."
+M4569615,B53649,yes,1,Court claim against the borrower,"Volanta Daily reports the Lumtal Credit Bank suit against Favorit-Invest (the Wesara distribution centre matches); a bank claimant, and the same case as M5826471."
+M4592582,B62535,yes,1,Loss of a major contract,"Helmar Stores, over 55% of Zelant Beverage's sales, dropped it; the Eskkestara bottling plant matches."
+M4600124,B86232,yes,1,Court claim against the borrower,"RavostMarket claims $12.1k from Yarsolbren Moloko (tax ID matches), its third claim within two months, after a lost supplier contract and reports of frozen accounts."
+M4667816,B76036,yes,1,Court claim against the borrower,"Kesthal Paper claims $19.8k from Stenzorvik (tax ID matches), the second claim within four weeks, after two regulator halts on shipments and a minority shareholder's exit."
+M4672180,B39801,no,0,none,"A meat company with a plant in Corvane matches the registry namesake Soyuz-Opt LLC (meat and poultry, Corvane), not the frozen-food candidate in Ostrel."
+M4675084,B80190,yes,1,Loss of a major contract,NewsHub reprint of the Nortamby Herald report that Helmar Stores (over 75% of sales) terminated Phoenix-Trade's contract.
+M4723798,B27308,yes,1,Change of management,"A second Halnov Frost chief executive leaves within three weeks with no explanation given, after a licence loss, a contract loss and a prosecutor inquiry into wages."
+M4749789,B62114,no,0,none,Break-in at a beauty salon named Favorit; nothing links it to the dairy borrower Favorit Moloko LLC or its namesakes.
+M4755564,B61687,yes,1,Change of management,NewsHub reprint of the Ostrel Daily report on the detention of Kordun Frost's director; same event as M7363589.
+M4876556,B98820,yes,1,Court claim against the borrower,"Korulv-Sugar claims $157.9k from Ulvulv Beverage (tax ID matches), about 7.9% of $2M exposure."
+M4936690,B31216,unclear,0,Negative media coverage,"The exact name Atlas LLC appears, but the project is in Ulvravby (Brennholt), far from the Nortamby dairy, and a later report on the same project says the firm is registered in Ulvravby; residents' opposition with no financial consequence would not be material in any case."
+M4947796,B31661,yes,1,Bankruptcy filing,The court accepted Velquil Bank's petition to declare Ravravdun Opt (tax ID matches) bankrupt; the petitioner is a bank.
+M5003799,B55230,no,0,none,"Congratulations to a person, dr. verulvfen, not the packaging company."
+M5123702,B46152,yes,1,Court claim against the borrower,"Ravlin Bank sues Monmirkor Bakery (tax ID matches) for loan debt, and a bank claimant is material despite the $1.5k amount."
+M5291469,B35794,no,0,none,A person called coach Ulvfenquil is elected to a council; this is not the packaging company.
+M5347918,B38758,yes,1,Loss of a major contract,"Helmar Stores, over 60% of Torravnor Meat's sales, dropped it as a supplier; the Hesstad plant was built for this contract."
+M5383802,B39336,yes,0,none,"Linzelren Agro (no namesakes) is named among suppliers exposed to Helmar Stores, but no contract loss or default of the borrower is reported."
+M5442501,B29384,yes,1,Court claim against the borrower,"Kestbalyar (tax ID matches) settled a $4,355 claim, 7.9% of its $55k exposure, and it is at least the second registry claim within a week; the settlement softens the signal but does not remove it."
+M5473714,B69416,yes,1,Loss of a major contract,"A retail chain confirmed it ended its contract with Vollinren Dairy LLC (Korwick matches), which is now looking for new buyers; the share of sales is not stated, but this comes within two months of a $161k claim (6.8% of exposure), so a credit officer would review it."
+M5475490,B48430,no,0,none,"The plaintiff Express LLC has tax ID 8272691035, which matches neither the candidate (5170233933) nor any registry namesake, and it is the claimant anyway."
+M5513698,B91959,yes,1,Court claim against the borrower,Dordun Commercial Bank claims $190k of loan debt from Yarardkor Pack (tax ID matches); a bank claimant.
+M5559367,B31661,yes,1,Court claim against the borrower,"A $7.5k lease-arrears claim against Ravravdun Opt (tax ID matches) is small but is the third court entry in three weeks, after a bank's bankruptcy petition."
+M5592896,B43266,yes,1,Loss of a major contract,"Quilkestpra Meat LLC (Gribalenz matches) loses its largest customer, as the chain confirmed, after an arrest of its assets and a court claim in July."
+M5632719,B26434,yes,1,Delayed wages,Sokol staff stopped work over salary arrears and the prosecutor is involved; the Verium outlet and the wholesale warehouse match the candidate.
+M5666676,B86232,yes,0,Court claim against the borrower,"A postponed hearing in case A30-99243/2026 against Yarsolbren Moloko (tax ID matches), already registered on 20 July, is a follow-up entry that does not change the picture."
+M5702620,B53790,yes,1,Court claim against the borrower,"UlvquilMarket claims $16.7k from ZENIT LLC (tax ID matches), about 12.5% of $133k exposure."
+M5787591,B96481,yes,1,Change of owner,"The founder exits Osttamver to the newly registered YarnorMarket LLC, which has already replaced the CEO and chief accountant: the same takeover as M8457974, now with a management change."
+M5826471,B53649,yes,1,Court claim against the borrower,"Lumtal Credit Bank sues Favorit-Invest (tax ID matches) for $76.7k of loan debt: a bank claimant, after an inspectorate order and the loss of Norda Hyper as a customer."
+M6009316,B77714,yes,0,none,"Cortalbal is a unique name with no registry namesakes, reported by Corvane Daily in the borrower's region; a new supply contract is not a taxonomy event."
+M6043249,B84385,yes,1,Delayed wages,"The prosecutor opened an inquiry into wage arrears at Tirravmar Milk (the dairy plant in Dornfeld matches), and prosecutor involvement makes delayed wages material."
+M6296671,B89345,yes,1,Court claim against the borrower,"ArdlumTrade claims $1.24M from Weslumyar Opt (tax ID matches), about 12.6% of exposure."
+M6327683,B66000,yes,1,Change of management,"The director of Trading House Absolut LLC (exact name, the Griholm facility matches) was detained and replaced by an interim head with under three months at the firm: an abrupt departure."
+M6362851,B20391,yes,1,Licence problems,Balardsten Aqua LLC loses its licence and has 80 days to sell its stock; same event as M8958244.
+M6380796,B80190,yes,1,Loss of a major contract,"Helmar Stores, over 75% of Phoenix-Trade's sales, terminated its contract and the supplier moved to a shorter working week; the Weswesby dairy plant matches and this is the first report of the event."
+M6470212,B31216,no,0,none,"The text says the Atlas behind the Ulvravby project is registered in Ulvravby, while the candidate Atlas LLC is a dairy registered in Nortamby, Grishaw."
+M6506356,B57182,yes,0,none,"Mirhalnor Drinks (beverage name, no namesakes) is listed among Helmar Stores creditors, but no loss or default of the borrower is reported."
+M6568964,B10113,yes,1,Loss of a major contract,"A chain ended its contract with Verulv Meat, whose Veltirstad plant (the city matches) was built largely to serve it, which implies a major share of sales."
+M6615001,B85758,yes,1,Loss of a major contract,"Helmar Stores, over 74% of Brennovdun's sales, dropped it and the Talverby warehouse matches; a reprint of M7138346."
+M6626609,B27308,yes,1,Delayed wages,"The prosecutor opened an inquiry into wage arrears at Halnov Frost (Veskara matches) and drivers refused routes, after a licence loss, a contract loss and a CEO exit."
+M6667878,B12911,unclear,0,none,"The bare name Meridian appears in a Helmar creditor list, three registry namesakes share it and nothing tells them apart; no consequence is reported anyway."
+M6812666,B25475,yes,1,Licence problems,"The regulator revoked the licence of Quilvolkest (Rennorico, Quillon matches), so it cannot lawfully run its main business; same event as M2321165."
+M6856675,B96069,yes,0,none,Fenost Poultry LLC becomes a private-label supplier; positive news.
+M6906764,B52106,unclear,0,none,"The bare name Bastion JSC fits both the closed candidate and the active namesake Bastion JSC, and Hesmiruna matches neither; sponsorship is not an event anyway."
+M6912295,B58440,no,0,none,This Express is a residential developer registered in Vikara; the candidate Express LLC is a packaging firm in Kestium.
+M6958889,B17941,yes,0,none,The Stentamard LLC director discusses deferred payments and factoring in an interview; no event for the borrower.
+M6959050,B49066,no,0,none,"Orbita Development is a developer registered in Nordorwick, not Orbita-Trade LLC."
+M7133852,B11796,yes,1,Court claim against the borrower,"Antgri Agro claims $45.5k (3.5% of exposure) from Cormirhal Poultry (tax ID matches) after the finance director and chief accountant resigned together and the auditor refused an opinion, so whether or not this is the $43k claim reported on 3 August, it is a further signal within two months."
+M7138346,B85758,yes,1,Loss of a major contract,"Helmar Stores, over 74% of Brennovdun's sales, dropped it and the supplier moved to a shorter working week; the Talverby warehouse matches."
+M7166727,B27308,yes,1,Change of management,"The head of Halnov Frost leaves by agreement with no successor named yet, five weeks after the company lost its licence and a retail contract; on its own this exit is explained, but it is material as a further signal within two months."
+M7202302,B59874,yes,0,none,"An unconfirmed channel post names viksar (no registry namesakes) in a rumoured Helmar creditor list but reports no verified consequence for Viksar, so it is 0."
+M7223988,B11796,yes,1,Court claim against the borrower,"HesverSupply claims $12.3k from CORMIRHAL POULTRY LLC, an exact and unique legal name; it is one of several claims within days, after management resignations and an audit refusal."
+M7240762,B38865,yes,0,none,"Hessar (distinctive name, no registry namesakes) is named only in the Helmar Stores creditor list, and no loss, termination or default for Hessar is reported."
+M7282883,B98820,yes,0,none,"Ulvulv Beverage in Yartammont matches the candidate's name, industry and city; a quality award is positive news."
+M7313433,B72720,no,0,none,Generic market overview in which 'working capital' has its ordinary meaning; Capital-Plus is not mentioned.
+M7352864,B82583,yes,1,Loss of a major contract,"Zelvel loses Helmar Stores, over 61% of its sales, and the Sarmonico warehouse matches."
+M7363589,B61687,yes,1,Change of management,"The director of Kordun Frost (Weswesby, Zelmira matches) was detained amid a shareholder dispute and an investigation, and an interim head was named."
+M7410339,B75187,yes,0,none,Korfen Harvest LLC (exact legal name) wins a six-year private-label supply contract; positive news.
+M7449006,B40437,no,0,none,"Zenit Tour is a travel firm in Solmere, not the meat borrower Zenit Myaso LLC."
+M7567829,B35120,yes,0,none,"Corprafen Myaso (a meat name, matching the meat borrower, no namesakes) is listed among Helmar Stores suppliers, but no termination, unpaid amount or other consequence for it is reported."
+M7964219,B31216,unclear,0,none,"A bare Atlas buys land near Ulvravby, the registry has Atlas namesakes and no city or industry ties it to the Nortamby dairy; a land purchase is not an event anyway."
+M8000286,B11530,unclear,0,none,"Harvest LLC is the exact name of both the candidate and a meat namesake, and the Soluna (Corvane) details fit neither; a vacancy is not an event."
+M8004681,B88017,yes,1,Change of management,"The director of Express-Food (the Lumpelmont outlet matches the candidate) was detained amid an investigation of related-party deals, days after the finance director and chief accountant resigned on the same day."
+M8027815,B40390,yes,0,none,"Brenvikkest LLC (tax ID matches) is the plaintiff against Tirlum Service, so this is not an event."
+M8081261,B51960,yes,1,Court claim against the borrower,"Versol Credit Bank sues Arddormon (tax ID matches) for loan debt, and a bank claimant is material even though the claim is small and was left without movement."
+M8138819,B65163,yes,0,Court claim against the borrower,"A $625 supply claim (0.9% of $73k exposure) by a non-bank, granted in full, is the borrower's first claim in the window and negligible, even after the CEO was dismissed amid a shareholder conflict on 18 July."
+M8170111,B49066,yes,0,none,"Orbita-Trade (unique name) is listed among Helmar Stores suppliers, but the suspended shipments refer to other suppliers and no loss for this borrower is reported."
+M8197053,B31661,yes,1,Court claim against the borrower,"Eskulv-Oil claims $144.9k (7.6% of exposure) from RAVRAVDUN OPT LLC, an exact and unique legal name, three days after a bank's bankruptcy petition."
+M8328155,B50201,no,0,none,"A chess player called coach Peldorren, not Peldorren Trade LLC."
+M8342381,B22820,yes,1,Loss of a major contract,"Oktava Market, about 49% of Soldorpra's sales, terminated its contract and the supplier moved to a shorter working week; Yartammont matches, and a further claim was reported days earlier."
+M8358228,B24665,no,0,none,"Painting exhibition by a person called coach Kestvolard, not the meat company."
+M8452312,B58075,no,0,none,"Granit Taxi is a taxi firm in Kestium, not the fresh-produce borrower Granit LLC."
+M8457974,B96481,yes,1,Change of owner,"Control of Osttamver passes to YarnorMarket LLC, a little-known, newly registered company; the Tammonuna bakery matches."
+M8490001,B54549,no,0,none,Break-in at a beauty salon named Hestirulv in Tammonuna; not Hestirulv Aqua LLC.
+M8564214,B86494,yes,1,Delayed wages,"Grinovren Household LLC (Renwick, Sarnova matches) owes $66k in wages to 200 employees, according to the labour inspectorate."
+M8753903,B53649,yes,1,Court claim against the borrower,NewsHub reprint of the Volanta Daily report on the Lumtal Credit Bank suit against Favorit-Invest; same case as M5826471.
+M8768318,B68935,yes,1,Court claim against the borrower,"TamardMilk claims $12.5k from Quilyar (tax ID matches), 9.5% of exposure and its second claim since 24 July."
+M8925304,B84385,yes,1,Asset arrest,"Interim arrest of TIRRAVMAR MILK LLC's funds and property for $3.05M, about 31% of exposure; the exact, unique name and the Dornfeld court match."
+M8958244,B20391,yes,1,Licence problems,"Balardsten Aqua (Lumpelmont, Quillon matches) loses its licence and customers are switching: a documented loss of an operating licence."
+M9108421,B92493,yes,1,Asset arrest,"Interim arrest of Veljorlin Beverage's funds and property for $50.7k (tax ID matches), now under appeal, after a licence loss, a bailiff arrest and a school-supply ban in July."
+M9117940,B99712,yes,1,Regulatory restriction,"Talmirmon Dairy (dairy plant in Veskara) is banned from supplying schools and hospitals and chains are delisting its yogurt, two days after a regulator halted its yogurt shipments: a documented restriction with commercial effect and a second signal."
+M9162070,B32661,yes,0,none,"Tirmartam is a unique name with no registry namesakes, reported via the Renwick Herald in the candidate's region Sarnova, and a goods distributor adding pet-food lines does not contradict the household-goods industry; a vacancy is not an event."
+M9308220,B41206,yes,0,none,Solwesvik expanding a bakery in Ardsarholm matches the candidate's industry and city; an investment is positive news.
+M9452718,B59630,no,0,none,"Painting exhibition by the artist Emil Norvik, not Norvik Harvest LLC."
+M9469120,B89345,yes,1,Court claim against the borrower,"Korzor Commercial Bank sues Weslumyar Opt (tax ID matches) for $403.5k of loan debt: a bank claimant, and at least the second claim this month."
+M9561957,B11011,yes,1,Delayed wages,"The prosecutor opened a wage-arrears inquiry at Perspectiva-Trade and drivers stopped work; the bakery and the Monzorby (Tiresk) outlet match the candidate rather than the dairy namesake of the same name, and the CEO left in July."
+M9631517,B18971,yes,1,Delayed wages,"Solzorsol JSC (exact name) owes wages to 500 employees and drivers stopped work, after a retail chain ended its contract in July."
+M9637118,B55650,no,0,none,"Compass Taxi is a taxi company in Eskerfield, not the beverage borrower Compass LLC in Veskara."
+M9950482,B31204,no,0,none,"Formula with a packaging plant in Wesara matches neither the name nor the industry or region of Trading House Formula LLC (fresh produce, Tiresk), and a contract win is not an event anyway."
+M9978619,B68935,yes,1,Change of management,Quilyar's chief executive was dismissed amid a shareholder conflict and an investigation of related-party deals; the Hesstad warehouse matches.

@@ -1,0 +1,4 @@
+cohort,best_route_within_48h,events,known_material_events,event_ids
+holdout,automatic_alert,13,24,H004 H006 H009 H011 H012 H013 H014 H016 H017 H018 H019 H021 H023
+holdout,review_only,4,24,H002 H007 H020 H024
+holdout,archive_only,7,24,H001 H003 H005 H008 H010 H015 H022

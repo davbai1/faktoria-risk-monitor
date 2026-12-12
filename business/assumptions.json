@@ -2,7 +2,7 @@
   "currency": "USD",
   "analysts": 6,
   "workdays_per_year": 250,
-  "comparable_lookups_per_analyst_day": 10,
+  "comparable_lookups_per_analyst_day": 15,
   "analyst_hour_usd": 48,
   "licensed_feed_monthly_usd": 1300,
   "hosting_monitoring_backups_monthly_usd": 300,
@@ -10,5 +10,15 @@
   "maintenance_hour_usd": 48,
   "setup_hours": 400,
   "setup_hour_usd": 50,
-  "annual_budget_usd": 120000
+  "annual_budget_usd": 120000,
+  "production_mentions_per_day": 2500,
+  "replay_scale_to_production": 5,
+  "alert_cap_per_analyst_day": 30,
+  "historical_loss_usd": 11000000,
+  "march_2027_target_lookups_per_analyst_day": 8,
+  "sensitivity_lookups_per_analyst_day": [
+    8,
+    10,
+    15
+  ]
 }

@@ -1,0 +1,27 @@
+{
+  "dropped_reports": [
+    "M1595881",
+    "M1817983",
+    "M5008452",
+    "M5779243",
+    "M6296897",
+    "M7181271",
+    "M8637330"
+  ],
+  "reports": 62,
+  "material_events": 21,
+  "detected": 13,
+  "recall": 0.6190476190476191,
+  "missed_events": [
+    "H001",
+    "H002",
+    "H005",
+    "H008",
+    "H010",
+    "H015",
+    "H020",
+    "H024"
+  ],
+  "nonmaterial_reports": 39,
+  "alerts_on_nonmaterial_reports": 1
+}

@@ -1,9 +1,9 @@
 # V2 backend — intake, event observations and source comparison
 
 Baseline: `024232c7aa3ebc0c0fc3dcd91aaeab1d9d44b802`, model `risk-rules/1.0.0`.
-The V1 replay engine, datasets and published results are preserved. The workspace at / uses the V2 intake and evidence service.
+The Demo replay view (`/replay`, rules in `engine.py`, release 2.0; release 1 kept in `engine_v1.py`), datasets and published results are preserved. The workspace at / uses the V2 intake and evidence service. "V2" here names the workspace backend, not the release 2.0 rules.
 The `risk_v2` package is an opt-in, standard-library-only backend, release `risk-intake/2.1.0`.
-It does not replace V1 classification or create credit flags. Python 3.9+ remains the target.
+It does not replace the Demo replay classification or create credit flags. Python 3.9+ remains the target.
 The intake foundation was committed as `54f4cfc`; the event increment extends it without
 changing the historical results.
 
@@ -198,6 +198,50 @@ evidence. Source names/authority strings are caller-supplied provenance, not aut
 New observations recommend `review`; completed inputs with no recognized event remain `unclassified`.
 Failed/interrupted runs recommend `processing_attention`. These are backend recommendations only;
 the web workspace displays these observations for review. The analyst review journal stores decisions and notes per observation. Materiality-based alert routing and credit decisions are deferred for V2.
+
+## Local language model
+
+The model is Qwen3 4B, served by Ollama on the same machine. Nothing leaves the host: the Ollama
+URL must be a loopback address (`http://127.0.0.1:11434` by default, `FAKTORIA_OLLAMA_URL` to change
+the port), and any other address is refused. There are no API keys and no per-call fees. There is no
+OpenAI, cloud or other outside provider. `FAKTORIA_LLM_PROVIDER` accepts only `ollama`; unset or `off`
+means no model. `FAKTORIA_LLM_MODEL` selects the model and defaults to `qwen3:4b`.
+
+Cost and speed. Qwen3 4B needs about 8 GB of memory and fits inside the $3,600 a year infrastructure
+line. It runs in the background. At 2,500 articles a day there are more than 30 seconds available per
+article. That is arithmetic; the recorded run will measure the real speed.
+
+What it does. When the release 2.0 rules find no event in a source, the model reads the headline and
+snippet and may propose one monitored event type with an exact supporting quote. It answers in strict
+JSON with temperature 0 and a fixed seed.
+
+Checked addition rule. A proposal is kept only if (1) the type is one of the monitored types and (2) the
+quote, after HTML unescaping and case and whitespace normalisation, occurs word for word in the
+headline or snippet and is at least 12 characters long. Otherwise the proposal is rejected and
+logged with the reason in the case journal. A `none` answer, a provider error or a malformed answer
+adds nothing. The model only adds events to sources where the rules found none. It never changes an
+event the rules found, and it never decides identity, materiality or credit flags. A kept proposal is
+passed to the same rules as a hint, so identity and materiality rules still apply: an anonymous post
+that names no registered company stays archived even with an accepted proposal. An analyst signs every
+decision.
+
+`model_layer.py` provides `load("ollama")` for live calls and `load("cache")` for replay of
+`results/model-proposals.jsonl`. The cache key is the mention ID, a SHA-256 of the source text, the
+model name and the prompt version, so changed text, model or prompt is not replayed. A cached quote is
+checked against the source again on every run.
+
+```sh
+python3 evaluation/score.py --release 2.0 --model ollama   # needs a running local Ollama; records the proposals
+python3 evaluation/score.py --release 2.0 --model cache    # replays the recorded proposals offline
+```
+
+Demo replay in the web app uses the model only when `FAKTORIA_LLM_PROVIDER=ollama` is set. The V2
+workspace extractor (`risk_v2/llm.py`) uses the same local Ollama server and the same settings.
+
+Honest status. The scored release 2.0 results (24 of 26 on the frozen test, 20 of 21 on the pilot)
+reproduce offline without the model. A recorded model run is still pending: Ollama and the model are
+not installed on the development machine, so no model result is published. The tests use a fake
+transport.
 
 ## Verification
 

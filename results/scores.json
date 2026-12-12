@@ -1,23 +1,23 @@
 {
-  "model_version": "risk-rules/1.0.0",
+  "model_version": "risk-rules/2.0.0",
   "data_version": "faktoria-evidence-2026-12-02-v1",
-  "engine_sha256": "7a6a9d1ad5ad6079359da254fd308fd41a67b82219c3c1dea696b8b090d099fb",
+  "engine_sha256": "52113bff7a3070debb1664c851c2a321912116de9c721f92cd074c44bda7031e",
   "frozen": {
     "period_start": "2026-06-01",
     "period_end": "2026-07-26",
     "mentions": 49,
     "material_events": 26,
-    "detected": 17,
-    "missed": 9,
-    "recall": 0.6538461538461539,
+    "detected": 24,
+    "missed": 2,
+    "recall": 0.9230769230769231,
     "threshold": 1.0,
     "target_met": false,
-    "alert_cases": 18,
-    "first_alerts_per_analyst_day_max_in_sample": 2,
+    "alert_cases": 25,
+    "first_alerts_per_analyst_day_max_in_sample": 3,
     "mentions_by_route": {
-      "alert": 18,
-      "dismiss": 22,
-      "review": 9
+      "alert": 26,
+      "dismiss": 19,
+      "review": 4
     },
     "nonmaterial_mentions": 20,
     "alerts_on_nonmaterial_mentions": 0
@@ -27,17 +27,17 @@
     "period_end": "2026-08-30",
     "mentions": 48,
     "material_events": 21,
-    "detected": 11,
-    "missed": 10,
-    "recall": 0.5238095238095238,
+    "detected": 20,
+    "missed": 1,
+    "recall": 0.9523809523809523,
     "threshold": 1.0,
     "target_met": false,
-    "alert_cases": 11,
-    "first_alerts_per_analyst_day_max_in_sample": 1,
+    "alert_cases": 22,
+    "first_alerts_per_analyst_day_max_in_sample": 2,
     "mentions_by_route": {
-      "dismiss": 25,
-      "review": 12,
-      "alert": 11
+      "alert": 23,
+      "dismiss": 19,
+      "review": 6
     },
     "nonmaterial_mentions": 22,
     "alerts_on_nonmaterial_mentions": 0
