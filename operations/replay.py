@@ -1,4 +1,8 @@
-"""Run the pilot-window input through the released application and summarise the historical log separately."""
+"""Run the pilot-window input through a released application and summarise the historical log separately.
+
+`--release 1.1` reproduces operations/results (the workload measurement shown on the deck: 514 cases).
+`--release 2.0` replays the same feed with the current rules into operations/results-2.0.
+"""
 
 import argparse
 import csv
@@ -14,9 +18,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
+import engine
+import engine_v1
 import store
-from engine import MODEL_VERSION
 from prepare import END, START, local_time
+
+RELEASES = {"2.0": (engine, "engine.py"), "1.1": (engine_v1, "engine_v1.py")}
 
 
 def digest(path):
@@ -105,7 +112,8 @@ def pilot_rows(borrowers):
     }
 
 
-def volume(out):
+def volume(out, release="2.0"):
+    rules, engine_file = RELEASES[release]
     borrowers = store.registry()
     rows, quality = pilot_rows(borrowers)
     db = sqlite3.connect(":memory:")
@@ -113,7 +121,7 @@ def volume(out):
     db.executescript(store.SCHEMA)
     with db:
         for row in rows:
-            store.ingest(db, row, borrowers.get(row["matched_borrower_id"], {}))
+            store.ingest(db, row, borrowers.get(row["matched_borrower_id"], {}), rules=rules)
     final_routes = dict(db.execute("SELECT route,count(*) FROM cases GROUP BY route"))
     mention_routes = dict(
         db.execute("SELECT route,count(*) FROM mentions GROUP BY route")
@@ -181,8 +189,8 @@ def volume(out):
         "window": [START, END],
         "analyst_days": len(table),
         "working_analyst_days": sum(r["working_day"] for r in table),
-        "model": MODEL_VERSION,
-        "engine_sha256": digest(ROOT / "engine.py"),
+        "model": rules.MODEL_VERSION,
+        "engine_sha256": digest(ROOT / engine_file),
         "input_quality": quality,
         "mention_routes": mention_routes,
         "final_unique_cards_by_route": final_routes,
@@ -264,14 +272,13 @@ def historic(out):
     }
 
 
-def run(out):
-    for path, sha in json.loads(
-        (HERE / "hashes.json").read_text(encoding="utf-8")
-    ).items():
+def run(out, release="2.0"):
+    pins = json.loads((HERE / "hashes.json").read_text(encoding="utf-8"))
+    for path, sha in {**pins["inputs"], **pins["releases"][release]}.items():
         if digest(ROOT / path) != sha:
             raise ValueError(f"Pinned file differs: {path}")
     out.mkdir(parents=True, exist_ok=True)
-    summary = volume(out)
+    summary = volume(out, release)
     summary["historical_assessment"] = historic(out)
     (out / "summary.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8"
@@ -282,4 +289,6 @@ def run(out):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out", type=Path, required=True)
-    run(cli.parse_args().out)
+    cli.add_argument("--release", choices=sorted(RELEASES), default="2.0")
+    args = cli.parse_args()
+    run(args.out, args.release)

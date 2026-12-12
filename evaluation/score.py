@@ -1,4 +1,9 @@
-"""Reproduce the two blind benchmark tables through the product's intake path."""
+"""Score a release on the frozen test and the August pilot through the product's intake path.
+
+Release 2.0 (risk-rules/2.0.0, engine.py) is the current release. Release 1.1 (risk-rules/1.0.0,
+engine_v1.py, byte-identical to the original locked engine) reproduces the first published score.
+Both releases read the same frozen inputs and labels; the manifest digests prove they are unchanged.
+"""
 import argparse
 import csv
 import hashlib
@@ -11,23 +16,31 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+import engine
+import engine_v1
 import store
-from engine import MODEL_VERSION
 
 TARGET = 1.0
 SPLITS = ("dev", "frozen", "pilot")
-MODEL_DIGEST = "7a6a9d1ad5ad6079359da254fd308fd41a67b82219c3c1dea696b8b090d099fb"
 DATA_DIGEST = "cdbfe10ce12bb80eda43da668694a78643c21ea76b6f5da55a1ee89ff8c5ed0f"
+# Code fingerprints per release. A changed file means a different release, not a rerun.
+RELEASES = {
+    "2.0": {"rules": engine, "files": {"engine.py": "aaffd619b8c3ad876d6806d06c41a54482871d950b4f34f5af6837be281fa599", "store.py": "0635c205eb68623747a7afab2b9909cfcd3c17500d8354762e529fe0f3d7be4a"}},
+    "1.1": {"rules": engine_v1, "files": {"engine_v1.py": "7a6a9d1ad5ad6079359da254fd308fd41a67b82219c3c1dea696b8b090d099fb"}},
+}
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verified_manifest():
+def verified_manifest(release):
     path = ROOT / "evidence" / "manifest.json"
-    if digest(path) != DATA_DIGEST or digest(ROOT / "engine.py") != MODEL_DIGEST:
-        raise ValueError("Frozen release fingerprint mismatch.")
+    if digest(path) != DATA_DIGEST:
+        raise ValueError("Frozen evidence fingerprint mismatch.")
+    for name, sha in RELEASES[release]["files"].items():
+        if digest(ROOT / name) != sha:
+            raise ValueError(f"Release {release} fingerprint mismatch: {name}")
     manifest = json.loads(path.read_text(encoding="utf-8"))
     for name, spec in manifest["files"].items():
         if digest(path.parent / name) != spec["sha256"]:
@@ -61,7 +74,7 @@ def unique_credits(eligible):
     return {event: case for case, event in owners.items()}
 
 
-def evaluate(split, destination, window):
+def evaluate(split, destination, window, rules=engine, model=None):
     folder = ROOT / "evidence" / split
     mentions = sorted(store.read_csv(folder / "mentions.csv"), key=lambda row: (row["timestamp"], row["mention_id"]))
     gold = {r["mention_id"]: r for r in store.read_csv(folder / "gold.csv")}
@@ -74,7 +87,7 @@ def evaluate(split, destination, window):
     db.executescript(store.SCHEMA)
     inputs, groups, alert_cases, daily = [], defaultdict(list), set(), Counter()
     for row in mentions:
-        case_id = store.ingest(db, row, borrowers[row["matched_borrower_id"]])
+        case_id = store.ingest(db, row, borrowers[row["matched_borrower_id"]], rules=rules, model=model)
         record = db.execute("""SELECT m.route,m.reason,c.borrower_id FROM mentions m JOIN cases c
                                ON c.id=m.case_id WHERE mention_id=?""", (row["mention_id"],)).fetchone()
         verdict = gold[row["mention_id"]]
@@ -123,16 +136,33 @@ def evaluate(split, destination, window):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=[*SPLITS, "both"], default="both")
+    parser.add_argument("--release", choices=sorted(RELEASES), default="2.0",
+                        help="2.0 is the current release; 1.1 reproduces the first published score")
+    parser.add_argument("--model", choices=("off", "cache", "ollama"), default="off",
+                        help="Release 2.0 only: add the local model's checked proposals "
+                             "(cache replays results/model-proposals.jsonl; ollama calls a local Ollama)")
     parser.add_argument("--out", type=Path, required=True, help="Output directory for reproduced results")
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
-    manifest = verified_manifest()
-    stats = {"model_version": MODEL_VERSION, "data_version": manifest["version"],
-             "engine_sha256": hashlib.sha256((ROOT / "engine.py").read_bytes()).hexdigest()}
+    manifest = verified_manifest(args.release)
+    spec = RELEASES[args.release]
+    model = None
+    if args.model != "off":
+        if args.release != "2.0":
+            raise SystemExit("The model layer applies to release 2.0 only.")
+        import model_layer
+        model = model_layer.load(args.model)
+    engine_file = next(iter(spec["files"]))
+    stats = {"model_version": spec["rules"].MODEL_VERSION, "data_version": manifest["version"],
+             "engine_sha256": hashlib.sha256((ROOT / engine_file).read_bytes()).hexdigest()}
+    if model is not None:
+        stats["model_layer"] = model.describe()
     for split in (["frozen", "pilot"] if args.split == "both" else [args.split]):
-        stats[split] = evaluate(split, args.out, manifest["cohorts"][split])
+        stats[split] = evaluate(split, args.out, manifest["cohorts"][split], spec["rules"], model)
         result = stats[split]
         print(f"{split}: {result['detected']}/{result['material_events']} = {result['recall']:.1%} (target {TARGET:.0%})")
+    if model is not None:
+        model.save(args.out / "model-proposals.jsonl")
     (args.out / "scores.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
 
 

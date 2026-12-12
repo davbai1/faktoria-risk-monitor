@@ -1,0 +1,129 @@
+{
+  "window": [
+    "2026-08-03",
+    "2026-08-30"
+  ],
+  "analyst_days": 168,
+  "working_analyst_days": 120,
+  "model": "risk-rules/2.0.0",
+  "engine_sha256": "aaffd619b8c3ad876d6806d06c41a54482871d950b4f34f5af6837be281fa599",
+  "input_quality": {
+    "all_source_rows": 56116,
+    "outside_window_rows": 42034,
+    "undated_unassignable_rows": 83,
+    "window_raw_rows": 13999,
+    "identical_duplicate_rows": 46,
+    "day_first_dates": 36,
+    "missing_borrower": 14,
+    "unknown_borrower": 0,
+    "inactive_borrower": 0,
+    "empty_headline": 1984,
+    "empty_snippet": 16,
+    "empty_text": 2,
+    "percent_sign_confidence": 34,
+    "bare_percent_scale_confidence": 11,
+    "assignable_with_text": 13937,
+    "all_unique_replayed": 13953
+  },
+  "mention_routes": {
+    "alert": 118,
+    "dismiss": 13518,
+    "review": 317
+  },
+  "final_unique_cards_by_route": {
+    "alert": 97,
+    "dismiss": 11354,
+    "review": 274
+  },
+  "review_cards_promoted_to_alert": 0,
+  "daily": {
+    "first_alert": {
+      "total": 97,
+      "mean_calendar_analyst_day": 0.5773809523809523,
+      "mean_weekday_analyst_day": 0.6666666666666666,
+      "peak": 5,
+      "peak_days": [
+        [
+          "2026-08-25",
+          "AN-03"
+        ]
+      ],
+      "analyst_days_over_30": 0,
+      "analyst_days_over_6": 0
+    },
+    "new_review": {
+      "total": 274,
+      "mean_calendar_analyst_day": 1.630952380952381,
+      "mean_weekday_analyst_day": 1.8166666666666667,
+      "peak": 6,
+      "peak_days": [
+        [
+          "2026-08-06",
+          "AN-02"
+        ]
+      ],
+      "analyst_days_over_30": 0,
+      "analyst_days_over_6": 0
+    },
+    "new_actionable": {
+      "total": 371,
+      "mean_calendar_analyst_day": 2.2083333333333335,
+      "mean_weekday_analyst_day": 2.4833333333333334,
+      "peak": 7,
+      "peak_days": [
+        [
+          "2026-08-11",
+          "AN-01"
+        ],
+        [
+          "2026-08-20",
+          "AN-01"
+        ],
+        [
+          "2026-08-24",
+          "AN-04"
+        ],
+        [
+          "2026-08-25",
+          "AN-03"
+        ]
+      ],
+      "analyst_days_over_30": 0,
+      "analyst_days_over_6": 4
+    },
+    "notifications": {
+      "total": 371,
+      "mean_calendar_analyst_day": 2.2083333333333335,
+      "mean_weekday_analyst_day": 2.4833333333333334,
+      "peak": 7,
+      "peak_days": [
+        [
+          "2026-08-11",
+          "AN-01"
+        ],
+        [
+          "2026-08-20",
+          "AN-01"
+        ],
+        [
+          "2026-08-24",
+          "AN-04"
+        ],
+        [
+          "2026-08-25",
+          "AN-03"
+        ]
+      ],
+      "analyst_days_over_30": 0,
+      "analyst_days_over_6": 4
+    }
+  },
+  "historical_assessment": {
+    "adjudicated_material_events": 21,
+    "unambiguous_historically_logged_events": 20,
+    "timely_48h": 15,
+    "excluded": {
+      "conflicting historical materiality": 1
+    }
+  }
+}

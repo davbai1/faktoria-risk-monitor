@@ -21,10 +21,10 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def trace_routes(cohort):
-    events = read_csv(REPO / "results" / f"{cohort}-events.csv")
+def trace_routes(cohort, results):
+    events = read_csv(results / f"{cohort}-events.csv")
     mentions_by_event = defaultdict(list)
-    for row in read_csv(REPO / "results" / f"{cohort}-mentions.csv"):
+    for row in read_csv(results / f"{cohort}-mentions.csv"):
         if row["gold_material"] == "1":
             mentions_by_event[row["event_id"]].append(row)
 
@@ -67,8 +67,8 @@ def trace_routes(cohort):
     return routes
 
 
-def compare_history(pilot):
-    historical = read_csv(REPO / "operations/results/historical-timing.csv")
+def compare_history(pilot, operations):
+    historical = read_csv(operations / "historical-timing.csv")
     if len(historical) != len(pilot) or {r["event_id"] for r in historical} != pilot.keys():
         raise ValueError("Historical timing must cover every known material pilot event once")
     groups = defaultdict(list)
@@ -97,17 +97,22 @@ def compare_history(pilot):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="Directory for the two diagnostic tables")
-    destination = parser.parse_args().out
+    parser.add_argument("--results", type=Path, default=REPO / "results",
+                        help="Scored tables to trace (results for release 2.0, results/release-1.1 for 1.1)")
+    parser.add_argument("--operations", type=Path, default=REPO / "operations" / "results",
+                        help="Folder with historical-timing.csv from operations/replay.py")
+    args = parser.parse_args()
+    destination = args.out
     destination.mkdir(parents=True, exist_ok=True)
     breakdown = []
-    routes = {cohort: trace_routes(cohort) for cohort in ("frozen", "pilot")}
+    routes = {cohort: trace_routes(cohort, args.results) for cohort in ("frozen", "pilot")}
     for cohort, assignments in routes.items():
         for route in ROUTES:
             ids = sorted(event for event, assigned in assignments.items() if assigned == route)
             breakdown.append({"cohort": cohort, "best_route_within_48h": route, "events": len(ids),
                               "known_material_events": len(assignments), "event_ids": " ".join(ids)})
     write_csv(destination / "routing-breakdown.csv", breakdown)
-    write_csv(destination / "paired-historical.csv", compare_history(routes["pilot"]))
+    write_csv(destination / "paired-historical.csv", compare_history(routes["pilot"], args.operations))
 
 
 if __name__ == "__main__":
