@@ -4,7 +4,25 @@
 
 Case 03 · Team 3 · Product Development · Demo Day
 
-**Reviewing this project?** Start with [REVIEW.md](REVIEW.md): a five-minute tour, one command that reproduces every number, and the [claims ledger](docs/claims.md) that ties each figure from the talk to the file that produces it.
+**Reviewing this project?** Start with [REVIEW.md](REVIEW.md): a five-minute tour, one command that reproduces every number, and the [claims ledger](docs/claims.md) that ties each figure from the talk to the file that produces it. The deliverables the case asks for: the proof of concept (below), the [frozen test sets](evidence/README.md), [architecture](docs/architecture.md) and [running cost](business/model.md), and the [plan for the first twelve months](docs/plan-12-months.md) with metrics, monitoring and roadmap.
+
+## Quick start for the evaluating team
+
+Python 3.9 or later, no installation, no internet (on Windows use `py -3` instead of `python3`). From the repository root:
+
+```sh
+python3 verify.py
+```
+
+Expected: 19 lines starting with `PASS`, the last one `PASS  Claims ledger: every Demo Day number matches the file that produces it (docs/claims.md)`. It regenerates every published table in a temporary folder and stops at the first difference. To see the main numbers yourself:
+
+```sh
+python3 evaluation/score.py --release 2.0 --out /tmp/faktoria-quality
+python3 evaluation/score.py --release 2.0 --split holdout --out /tmp/faktoria-holdout
+python3 evaluation/audit/score.py --out /tmp/faktoria-audit
+```
+
+Expected output, line by line: `frozen: 24/26 = 92.3% (target 100%)`, `pilot: 20/21 = 95.2% (target 100%)`, then `holdout: 16/24 = 66.7% (target 100%)`, then `alert precision: 80/82 = 97.6% (95% CI 92%-99%)` and `archive: 2/60 material = 3.3%; about 452 of 13554 archived reports (range 125-1540)`. Then `python3 app.py`, open http://127.0.0.1:8765 and select **Demo replay** for the three demo cases.
 
 Risk Monitor is a workspace for Faktoria Capital's credit analysts. The risk committee wants every serious event about a borrower checked within 48 hours. Risk Monitor links each public report to the right borrower and helps the analyst make a decision on time. An optional local language model, Qwen3 4B running through Ollama (implemented and tested, not yet evaluated), reads articles for events the rules might miss. It only adds what the source text supports: a proposal needs a word-for-word quote from the source and then goes to review. An analyst still signs every decision.
 

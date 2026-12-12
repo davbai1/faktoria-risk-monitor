@@ -26,7 +26,7 @@ The workflow in [.github/workflows/verify.yml](.github/workflows/verify.yml) run
 | 2 | [Blind May holdout](results/holdout/README.md) | How it was selected, labelled, frozen and scored once; every miss explained |
 | 3 | [August audit](results/audit/README.md) | 80 of 82 alerts are right (97.6%); what the archive hides |
 | 4 | [Where the rules came from](results/README.md#where-the-release-20-rules-came-from) and the [claims ledger](docs/claims.md) | Which miss each new rule was written from; each number from the talk and the value the code computes today |
-| 5 | `python3 app.py`, then **Demo replay** | The three demo cases exactly as presented, with the audit history |
+| 5 | `python3 app.py`, then **Demo replay**; then the [12-month plan](docs/plan-12-months.md) | The three demo cases exactly as presented, with the audit history; metrics with today's values, monitoring thresholds and the 2027 roadmap with its gates |
 
 ## How we kept ourselves honest
 

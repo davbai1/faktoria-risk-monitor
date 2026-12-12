@@ -2,6 +2,11 @@
 
 Newest first. Every release keeps its predecessors reproducible: `python3 verify.py` regenerates the published tables of each one byte for byte.
 
+## Plan for the first twelve months
+
+- `docs/plan-12-months.md`: metrics with definitions, today's measured values and targets; monitoring signals, thresholds, owners and actions; the 2027 roadmap month by month with its gates and stop criteria.
+- README quick start for the evaluating team, with the expected output of each command.
+
 ## Review package
 
 - `evaluation/intervals.py` writes Wilson intervals, labeller kappas and the exact McNemar test to `results/intervals.json`.

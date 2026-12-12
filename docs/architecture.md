@@ -24,4 +24,4 @@ The risk committee wants every material event about a borrower checked within 48
 
 The main operational risk is a silent feed. Every source has an owner, and the Monitoring page flags a source that stops delivering reports. When coverage, staffing or recall is uncertain, keep manual checks active. Track automatic event recall, the analyst assessment time, work arriving in both queues, backlog age, source freshness and registry freshness separately.
 
-[Cost model and break-even](../business/model.md) · [Results and misses](../results/README.md) · [Workload replay](../operations/README.md) · [Stand-ins](stand-ins.md)
+[Plan for the first twelve months](plan-12-months.md) · [Cost model and break-even](../business/model.md) · [Results and misses](../results/README.md) · [Workload replay](../operations/README.md) · [Stand-ins](stand-ins.md)
