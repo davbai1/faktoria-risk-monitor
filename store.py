@@ -169,10 +169,10 @@ def ingest(db, item, borrower, rules=None, model=None):
     return case_id
 
 
-def ingest_batch(path, rows, borrowers):
+def ingest_batch(path, rows, borrowers, model=None):
     with closing(connect(path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
-        return [ingest(db, row, borrowers.get(row["matched_borrower_id"], {})) for row in rows]
+        return [ingest(db, row, borrowers.get(row["matched_borrower_id"], {}), model=model) for row in rows]
 
 
 def scenario_rows(scenario):

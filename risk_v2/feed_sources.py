@@ -1,9 +1,8 @@
-"""Bounded ingestion of public RSS/Atom feeds and Brave News result snippets."""
+"""Bounded ingestion of public RSS/Atom feeds."""
 import gzip
 import http.client
 import io
 import ipaddress
-import json
 import re
 import socket
 import ssl
@@ -19,7 +18,6 @@ from .contracts import Article
 MAX_BYTES = 1_048_576
 MAX_ENTRIES = 100
 MAX_XML_NODES = 8000
-BRAVE_ENDPOINT = "https://api.search.brave.com/res/v1/news/search"
 
 
 class FeedError(ValueError):
@@ -283,24 +281,3 @@ def parse_feed(payload, name, feed_id, feed_url):
             skipped += 1
     return articles, skipped, max(0, len(entries) - MAX_ENTRIES)
 
-
-def parse_search(payload):
-    if len(payload) > MAX_BYTES:
-        raise FeedError("Search response exceeds the size limit.")
-    try:
-        result = json.loads(payload)
-        rows = result.get("results")
-        if not isinstance(rows, list):
-            raise ValueError
-    except (ValueError, UnicodeError, AttributeError, RecursionError):
-        raise FeedError("Invalid news search response.") from None
-    articles, skipped = [], 0
-    for row in rows[:20]:
-        try:
-            url = canonical_url(row["url"])
-            source = urlsplit(url).hostname
-            articles.append(article_from_item(source, "brave-news", row["title"], row.get("description") or "",
-                                              row.get("page_age"), url))
-        except (KeyError, ValueError, TypeError, OverflowError):
-            skipped += 1
-    return articles, skipped, max(0, len(rows) - 20)

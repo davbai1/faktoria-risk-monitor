@@ -3,6 +3,7 @@
 import argparse
 import hmac
 import json
+import os
 import re
 import secrets
 import tempfile
@@ -11,6 +12,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+import model_layer
 import store
 import views
 from workspace import get_page, post_page
@@ -21,6 +23,13 @@ from risk_v2.storage import IntakeStore, process_article
 from engine import MODEL_VERSION
 
 DEFAULT_DB = Path.home() / ".faktoria-risk-monitor" / "monitor-v1.sqlite3"
+
+
+def replay_model():
+    """The local model for V1 replay intake, only when FAKTORIA_LLM_PROVIDER=ollama. Otherwise none."""
+    if os.getenv("FAKTORIA_LLM_PROVIDER", "off").lower().strip() == "ollama":
+        return model_layer.load("ollama")
+    return None
 
 
 class Monitor(BaseHTTPRequestHandler):
@@ -116,7 +125,8 @@ class Monitor(BaseHTTPRequestHandler):
             return response
         if m := re.fullmatch(r"/run/([a-z]+)", path):
             if s := self.server.scenarios.get(m[1]):
-                ids = store.ingest_batch(self.server.db_path, store.scenario_rows(s), self.server.borrowers)
+                ids = store.ingest_batch(self.server.db_path, store.scenario_rows(s), self.server.borrowers,
+                                         model=replay_model())
                 return self.send(303, "", location=f"/case/{ids[0]}")
         if m := re.fullmatch(r"/case/(\d+)/assess", path):
             case_id = int(m[1])
@@ -186,6 +196,10 @@ def main():
         ids = store.ingest_batch(args.db, rows, borrowers)
         print(f"Processed {len(rows)} mention(s) across {len(set(ids))} case(s).")
         return
+    try:
+        replay_model()  # fail at start-up if the model settings are invalid (non-loopback URL, bad name)
+    except ValueError as error:
+        parser.error(str(error))
     v2_path = args.v2_db or (args.db.with_name("monitor-v2.sqlite3") if args.db == DEFAULT_DB else
                              args.db.with_name(args.db.stem + "-v2.sqlite3"))
     if args.poll_once and not args.sources:

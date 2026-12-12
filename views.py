@@ -63,7 +63,7 @@ def home(cases, borrowers, scenarios, tab):
     case_list = "".join(cards) or f'<div class="empty"><h3>No {labels[tab].lower()}</h3><p>{empty[tab]}</p></div>'
     cards = []
     for key, s in scenarios.items():
-        labels_kind = {"typical": "Typical case", "hard": "Hard case", "failure": "Failure case"}
+        labels_kind = {"typical": "Typical case", "hard": "Hard case", "failure": "Recovery case"}
         cards.append(f'''<a class="packet" href="/input/{h(key)}"><span class="eyebrow">{labels_kind.get(key, h(key))}
           · {len(s["mention_ids"])} source{'s' if len(s["mention_ids"]) != 1 else ''}</span>
           <strong>{h(s['label'])}</strong><span class="packet-link">Inspect input <span aria-hidden="true">→</span></span></a>''')

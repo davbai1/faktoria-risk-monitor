@@ -19,9 +19,8 @@ def proposed(clause_id=1, event_type="delayed_wages", **fields):
     return dict(dict(clause_id=clause_id, event_type=event_type), **fields)
 
 
-def openai_reply(proposals):
-    return {"status": "completed", "output": [{"type": "message", "content": [
-        {"type": "output_text", "text": json.dumps({"events": proposals})}]}]}
+def ollama_reply(proposals):
+    return {"done": True, "done_reason": "stop", "message": {"content": json.dumps({"events": proposals})}}
 
 
 class GroundedModelTest(unittest.TestCase):
@@ -31,11 +30,11 @@ class GroundedModelTest(unittest.TestCase):
         self.path = Path(scope.name) / "v2.sqlite3"
         self.registry = Registry([borrower()])
         self.transport = Mock()
-        self.model = ModelExtractor("openai", "test-model", "test-key", transport=self.transport)
+        self.model = ModelExtractor("ollama", "test-model", transport=self.transport)
         self.store = IntakeStore(self.path, llm=self.model)
 
     def process(self, body, proposals):
-        self.transport.return_value = openai_reply(proposals)
+        self.transport.return_value = ollama_reply(proposals)
         return process_article(self.store, self.registry, article(body), reprocess=True)
 
     def test_retains_exact_quote_and_provenance_after_database_reopen(self):
@@ -53,30 +52,30 @@ class GroundedModelTest(unittest.TestCase):
         with patch.dict(os.environ, {"FAKTORIA_LLM_PROVIDER": "off"}):
             self.assertEqual(IntakeStore(self.path).result(result["id"])["llm"], result["llm"])
         url, request, headers, _ = self.transport.call_args.args
-        self.assertEqual(url, "https://api.openai.com/v1/responses")
-        self.assertFalse(request["store"])
-        self.assertEqual(headers["Authorization"], "Bearer test-key")
-        self.assertEqual(request["text"]["format"]["schema"], SCHEMA)
-        payload = json.loads(request["input"])
+        self.assertEqual(url, "http://127.0.0.1:11434/api/chat")
+        self.assertFalse(request["stream"])
+        self.assertEqual(request["options"]["temperature"], 0)
+        self.assertEqual(headers, {})
+        self.assertEqual(request["format"], SCHEMA)
+        payload = json.loads(request["messages"][1]["content"])
         self.assertSetEqual(set(payload), {"headline", "body", "clauses"})
         self.assertEqual(payload["clauses"][0]["quote"], PAYROLL)
-        self.assertNotIn("test-key", json.dumps(result))
 
     def test_provider_error_and_invalid_responses_keep_rule_results(self):
         body = ACME + " filed for bankruptcy."
         expected = process_article(IntakeStore(self.path, llm=False), self.registry, article(body))
-        for bad in ({"output": []}, {"status": "incomplete"}, {"status":"completed","output":None},
-                    {"status":"completed","output":[{"type":"message","content":[{"type":"refusal"}]}]},
-                    openai_reply("invalid array")):
+        for bad in ({"message": {}}, {"done": False}, {"done": True, "done_reason": "length", "message": {"content": "{}"}},
+                    {"done": True, "message": {"content": "not json"}},
+                    ollama_reply("invalid array")):
             with self.subTest(bad=bad):
                 self.transport.return_value = bad
                 result = process_article(self.store, self.registry, article(body), reprocess=True)
                 self.assertEqual(result["events"], expected["events"])
                 self.assertEqual((result["status"], result["llm"]["status"]), ("completed", "fallback"))
-        self.transport.side_effect = TimeoutError("test-key")
+        self.transport.side_effect = TimeoutError("secret-detail")
         result = process_article(self.store, self.registry, article(body), reprocess=True)
         self.assertEqual(result["llm"]["status"], "fallback")
-        self.assertNotIn("test-key", json.dumps(result))
+        self.assertNotIn("secret-detail", json.dumps(result))
 
     def test_rule_cannot_be_duplicated_or_upgraded_by_model(self):
         text = ACME + " lost its contract."
@@ -112,19 +111,14 @@ class GroundedModelTest(unittest.TestCase):
         old = process_article(without, self.registry, article(PAYROLL))
         self.assertNotIn("llm", old)
         self.assertEqual(old["events"], [])
-        self.transport.return_value = openai_reply([proposed()])
+        self.transport.return_value = ollama_reply([proposed()])
         enhanced = process_article(self.store, self.registry, article(PAYROLL))
         cached = process_article(self.store, self.registry, article(PAYROLL))
         self.assertNotEqual(old["id"], enhanced["id"])
         self.assertEqual(enhanced["id"], cached["id"])
         self.transport.assert_called_once()
 
-    def test_missing_key_and_large_input(self):
-        self.model.api_key = ""
-        result = self.process(PAYROLL, [])
-        self.assertEqual(result["llm"]["status"], "fallback")
-        self.assertIn("OPENAI_API_KEY", result["llm"]["reason"])
-        self.transport.assert_not_called()
+    def test_large_input_is_not_sent(self):
         result = self.process(PAYROLL + " filler" * 2000, [])
         self.assertEqual(result["llm"]["status"], "abstained")
         self.transport.assert_not_called()
@@ -147,6 +141,28 @@ class GroundedModelTest(unittest.TestCase):
         for url in ("http://example.org", "https://127.0.0.1", "http://127.0.0.1@outside.local", "http://8.8.8.8"):
             with self.assertRaises(ValueError):
                 local_url(url)
+
+    def test_non_loopback_url_is_refused_by_the_extractor_and_the_environment(self):
+        for url in ("http://example.org:11434", "http://10.0.0.5:11434", "http://8.8.8.8"):
+            with self.assertRaises(ValueError):
+                ModelExtractor("ollama", "qwen3:4b", url)
+            with patch.dict(os.environ, {"FAKTORIA_LLM_PROVIDER": "ollama", "FAKTORIA_OLLAMA_URL": url}):
+                with self.assertRaises(ValueError):
+                    ModelExtractor.from_env()
+
+    def test_only_ollama_is_a_provider(self):
+        with self.assertRaises(ValueError):
+            ModelExtractor("openai", "gpt-4.1-mini")
+        for value in ("openai", "brave", "cloud"):
+            with patch.dict(os.environ, {"FAKTORIA_LLM_PROVIDER": value}):
+                with self.assertRaises(ValueError):
+                    ModelExtractor.from_env()
+        for value in ("", "off"):
+            with patch.dict(os.environ, {"FAKTORIA_LLM_PROVIDER": value}):
+                self.assertIsNone(ModelExtractor.from_env())
+        with patch.dict(os.environ, {"FAKTORIA_LLM_PROVIDER": "ollama"}, clear=False):
+            os.environ.pop("FAKTORIA_LLM_MODEL", None)
+            self.assertEqual(ModelExtractor.from_env().model, "qwen3:4b")
 
     def test_russian_verified_registered_company_and_all_five_direct_categories(self):
         self.registry = Registry([borrower("RU", "ООО Север")])
@@ -186,15 +202,14 @@ class GroundedModelTest(unittest.TestCase):
 
     def test_semantic_paraphrase_requires_independent_confirmation(self):
         body = ACME + " left three crews waiting for their June paychecks."
-        verification = {"status": "completed", "output": [{"type":"message", "content":[
-            {"type":"output_text", "text":'{"supported":[0]}'}]}]}
-        self.transport.side_effect = [openai_reply([proposed()]), verification]
+        verification = {"done": True, "done_reason": "stop", "message": {"content": '{"supported":[0]}'}}
+        self.transport.side_effect = [ollama_reply([proposed()]), verification]
         event, = process_article(self.store, self.registry, article(body))["events"]
         self.assertEqual(event["attributes"]["grounding"], "semantic_confirmation")
-        self.assertIn("Independently verify", self.transport.call_args.args[1]["instructions"])
+        self.assertIn("Independently verify", self.transport.call_args.args[1]["messages"][0]["content"])
         healthy = ACME + " gave its workers a payroll calendar while they were waiting for the summer holidays."
-        verification["output"][0]["content"][0]["text"] = '{"supported":[]}'
-        self.transport.side_effect = [openai_reply([proposed()]), verification]
+        verification["message"]["content"] = '{"supported":[]}'
+        self.transport.side_effect = [ollama_reply([proposed()]), verification]
         r = process_article(self.store, self.registry, article(healthy))
         self.assertEqual((r["events"], r["llm"]["status"]), ([], "abstained"))
 
@@ -209,7 +224,7 @@ class GroundedModelTest(unittest.TestCase):
                 self.transport.assert_called_once()
 
     def test_repeat_in_headline_and_body_and_wrong_foreign_subject(self):
-        self.transport.return_value = openai_reply([
+        self.transport.return_value = ollama_reply([
             proposed(1), proposed(2)])
         r = process_article(self.store, self.registry, article(PAYROLL, headline=PAYROLL))
         self.assertEqual(len(r["events"]), 1)

@@ -13,10 +13,9 @@ from risk_v2.storage import process_article
 from workspace_data import ACTIONS, CONFLICTS, observation_key, read_activity
 
 ICONS = {"queue": "☷", "intake": "+", "borrowers": "◇", "monitoring": "▥",
-         "sources": "≋", "rehearsal": "▷", "replay": "↺"}
+         "rehearsal": "▷", "replay": "↺"}
 NAV = (("queue", "/", "Risk Queue"), ("intake", "/intake", "Article Intake"),
-       ("borrowers", "/borrowers", "Borrowers"), ("monitoring", "/monitoring", "Monitoring"),
-       ("sources", "/sources", "News Sources"), ("rehearsal", "/rehearsal", "Defense demo"))
+       ("borrowers", "/borrowers", "Borrowers"), ("monitoring", "/monitoring", "Monitoring"))
 EVENTS = {"court_claim": "Court claim", "bankruptcy": "Bankruptcy / insolvency",
           "asset_arrest": "Asset freeze", "delayed_wages": "Wage arrears",
           "contract_loss": "Contract loss", "publication_notice": "Publication notice"}
@@ -81,7 +80,7 @@ def surface(title, active, body, search=""):
       <div class="shell"><aside class="sidebar">
         <a class="brand" href="/" aria-label="Faktoria home"><span class="brand-mark" aria-hidden="true"></span><span>faktoria</span></a>
         <nav aria-label="Workspace">{''.join(links)}</nav>
-        <div class="sidebar-foot"><a href="/replay"><span class="nav-icon" aria-hidden="true">{ICONS['replay']}</span>Classic replay</a></div>
+        <div class="sidebar-foot"><a href="/replay"><span class="nav-icon" aria-hidden="true">{ICONS['replay']}</span>Demo replay</a></div>
       </aside>
       <main id="main"><header class="topbar"><form action="/" method="get" role="search">
         <label class="sr" for="top-search">Search risk queue</label>
@@ -210,7 +209,7 @@ def queue_page(server, params):
         results = table(heads, rows, views[view][0])
     elif not observations and not runs and not query:
         results = empty("Your queue is clear", "Matched news and articles you add appear here when an event needs review.",
-                        '<a class="button primary" href="/sources">View news sources</a> <a class="button" href="/intake">Add an article</a>')
+                        '<a class="button primary" href="/monitoring">View monitoring</a> <a class="button" href="/intake">Add an article</a>')
     else:
         results = empty("No matching records", "Try another view or clear your filters.", '<a class="button" href="/">Reset filters</a>')
     pager = ""
@@ -262,7 +261,7 @@ def intake_page(server, values=None, error=""):
         <div><button class="button primary" type="submit" data-busy="Processing article…">Process article <span aria-hidden="true">→</span></button></div>
       </form></section><aside class="stack"><section class="panel pad"><h2>What happens next</h2>
       <ol class="steps"><li>Match organizations to the borrower registry.</li><li>Find reported events and retain the original excerpts.</li><li>Open the evidence for analyst review.</li></ol>
-      <a class="quiet-link" href="/sources">Automatic news sources →</a></section>{examples}</aside></div>"""
+      <a class="quiet-link" href="/monitoring">Automatic news sources →</a></section>{examples}</aside></div>"""
     return surface("Article Intake", "intake", body)
 
 
@@ -330,10 +329,10 @@ def evidence_page(server, result, event_id="", back="", error=""):
     event = next((e for e in events if e["observation_id"] == event_id), None)
     if event_id and not event:
         raise ValueError("This event observation could not be found.")
-    return_to_sources = back == "/sources"
+    return_to_sources = back == "/monitoring"
     return_to_rehearsal = REHEARSAL_CASE.fullmatch(back)
     back = back if return_to_sources or return_to_rehearsal or (back.startswith("/?") and len(back) < 1600) else "/"
-    back_label = "Defense demo" if return_to_rehearsal else "News Sources" if return_to_sources else "Risk Queue"
+    back_label = "All three cases" if return_to_rehearsal else "Monitoring" if return_to_sources else "Risk Queue"
     base = f'<a class="back quiet-link" href="{h(back)}">← {back_label}</a>'
     if not event:
         body = base + heading(article["headline"] or "Article evidence", article["source_name"])
@@ -554,10 +553,23 @@ def monitoring_page(server, params):
       <dl>{''.join(meta(k,str(aging[k])) for k in ("0–2 days","3–7 days","8+ days"))}</dl><a class="quiet-link" href="/">View queue →</a></section>
       <section class="panel pad"><h2>Intake outcomes</h2><p class="muted">Publication revisions received in this period</p>
       <dl>{''.join(meta(k,str(outcomes[k])) for k in ("Processed","Processing","Failed"))}</dl><a class="quiet-link" href="/?view=intake">View intake log →</a></section></aside></div>"""
+    body += sources_section(server)
     return surface("Monitoring", "monitoring", body)
 
 
-def sources_page(server):
+def source_health(source):
+    """Return the status badge and an owner note for one configured source."""
+    if not source.get("owner"):
+        return chip("No owner · assign one", "danger"), ""
+    note = f'Owner: {source["owner"]}'
+    if source.get("error"):
+        return chip("Check failed · notify owner", "warning"), note
+    if source.get("quiet"):
+        return chip("Quiet · notify owner", "warning"), note
+    return (chip("Fetched", "good") if source.get("last_success") else chip("Pending")), note
+
+
+def sources_section(server):
     poller = getattr(server, "poller", None)
     status = poller.status() if poller else {"enabled": False, "running": False, "sources": []}
     llm = getattr(server.intake, "llm", None)
@@ -569,30 +581,35 @@ def sources_page(server):
           <input type="hidden" name="token" value="{h(server.token)}">
           <button class="button primary" type="submit" {'disabled' if running else ''}>
             {'Checking…' if running else 'Check sources now'}</button></form>"""
-    body = heading("News Sources", "Check automatic collection, recent results, and article analysis.", action)
     state = ("Checking", "info") if running else ("Scheduled", "good") if status["enabled"] else ("Off", "neutral")
     schedule = f'Next check {date_label(status["next_check"], True)}' if status.get("next_check") else ""
-    refresh = ' <a class="quiet-link" href="/sources">Refresh status</a>' if running else ""
+    refresh = ' <a class="quiet-link" href="/monitoring">Refresh status</a>' if running else ""
     polling = " data-source-polling" if running else ""
-    body += f"""<div class="notice" role="status"{polling}>{chip(*state)}<span>{h(schedule)}</span>{refresh}</div>
+    sources = status["sources"]
+    attention = sum(1 for s in sources if not s.get("owner") or s.get("quiet") or s.get("error"))
+    body = f"""<div class="notice" role="status"{polling}>{chip(*state)}<span>{h(schedule)}</span>{refresh}</div>
       <div class="metrics source-metrics"><section class="metric">
-        <span>Configured sources</span><strong>{len(status["sources"])}</strong>
+        <span>Configured sources</span><strong>{len(sources)}</strong>
         <small>{h(f'Feed interval · {status["interval_minutes"]} min' if status["enabled"] else 'Add a sources configuration at startup')}</small>
+      </section><section class="metric"><span>Need attention</span><strong>{attention}</strong>
+        <small>Quiet, failing or without an owner</small>
       </section><section class="metric"><span>Article analysis</span><strong>{h(model)}</strong>
         <small>{'Review model checks on each article' if llm else 'Enable a model at startup'}</small>
       </section></div>"""
     rows = []
-    kinds = {"feed": "RSS / Atom", "rss": "RSS / Atom", "demo": "Fictional test source",
-             "brave": "Brave News search", "search": "Brave News search"}
-    for source in status["sources"]:
+    kinds = {"feed": "RSS / Atom", "rss": "RSS / Atom", "demo": "Fictional test source"}
+    for source in sources:
         when = date_label(source.get("last_checked"), True) if source.get("last_checked") else "Awaiting first check"
         next_check = "Next " + date_label(source["next_check"], True) if source.get("next_check") else ""
+        health, owner_note = source_health(source)
         if source.get("error"):
-            health = chip("Check failed", "warning") + f'<small>{h(source["error"])}</small>'
+            health += f'<small>{h(source["error"])}</small>'
             if source.get("last_success"):
                 health += f'<small>Last successful {h(date_label(source["last_success"], True))}</small>'
-        else:
-            health = chip("Fetched", "good") if source.get("last_success") else chip("Pending")
+        if owner_note:
+            health += f"<small>{h(owner_note)}</small>"
+        delivered = date_label(source["last_delivered"], True) if source.get("last_delivered") else "Nothing delivered yet"
+        limit = f'Quiet after {source.get("quiet_after_hours")} h'
         metrics = (f'{source.get("processed", 0)} added · {source.get("duplicates", 0)} already seen'
                    f' · {source.get("skipped", 0)} skipped') if source.get("last_checked") else "—"
         count_notes = []
@@ -601,24 +618,26 @@ def sources_page(server):
         if source.get("truncated"):
             count_notes.append(f'{source["truncated"]} beyond check limit')
         metrics_cell = f'{h(metrics)}<small>{h(" · ".join(count_notes))}</small>' if count_notes else h(metrics)
+        owner = h(source["owner"]) if source.get("owner") else '<span class="muted">Not assigned</span>'
         rows.append(f"""<tr><td><strong>{h(source["name"])}</strong><small>{h(kinds.get(source["kind"], pretty(source["kind"])))}</small></td>
-          <td>{health}</td><td>{h(when)}<small>{h(next_check)}</small></td><td>{metrics_cell}</td></tr>""")
+          <td>{owner}</td><td>{h(when)}<small>{h(next_check)}</small></td><td>{metrics_cell}</td>
+          <td>{h(delivered)}<small>{h(limit)}</small></td><td>{health}</td></tr>""")
     if rows:
-        body += f"""<section class="panel"><div class="panel-toolbar"><h2>Source status</h2>
+        body += f"""<section class="panel"><div class="panel-toolbar"><h2>News sources</h2>{action}
           <a class="quiet-link" href="/?view=intake">View intake log →</a></div>
-          {table(("Source", "Last result", "Schedule", "Articles in last check"), rows, "Source status")}</section>"""
+          {table(("Source", "Owner", "Schedule", "Articles in last check", "Last delivered", "Status"), rows, "News sources")}</section>"""
     else:
         placeholder = empty("No automatic sources", "Enable feeds or the example source in the sources configuration.",
                             '<a class="button" href="/intake">Add an article</a>')
         body += f'<section class="panel">{placeholder}</section>'
-    return surface("News Sources", "sources", body)
+    return f'<div class="sources-block">{body}</div>'
 
 
 def rehearsal_index(server):
-    body = heading("Defense demo", "The three course cases, processed in the current workspace.")
+    body = heading("Course cases", "The three course cases, processed in the current workspace.")
     if not getattr(server, "demo_registry", True):
         body += f'<section class="panel">{empty("Course registry required", "Open the demo with the bundled fictional borrower registry.")}</section>'
-        return surface("Defense demo", "rehearsal", body)
+        return surface("Course cases", "rehearsal", body)
     cases = []
     for case_id, description in REHEARSAL.items():
         scenario = server.scenarios[case_id]
@@ -626,7 +645,7 @@ def rehearsal_index(server):
           <h2>{h(scenario["label"])}</h2><p>{h(description)}</p></div>
           <a class="button" href="/rehearsal/{case_id}" aria-label="{h('Open ' + scenario['label'])}">Open case →</a></li>""")
     body += f'<ol class="rehearsal-list">{"".join(cases)}</ol>'
-    return surface("Defense demo", "rehearsal", body)
+    return surface("Course cases", "rehearsal", body)
 
 
 def rehearsal_runs(server, case_id, stage="sources"):
@@ -700,7 +719,7 @@ def get_page(handler, path, params):
     if path == "/monitoring":
         return handler.send(200, monitoring_page(server, params))
     if path == "/sources":
-        return handler.send(200, sources_page(server))
+        return handler.send(303, "", location="/monitoring")
     if path == "/rehearsal":
         return handler.send(200, rehearsal_index(server))
     if rehearsal := REHEARSAL_CASE.fullmatch(path):
@@ -737,7 +756,7 @@ def post_page(handler, path, fields):
     if path == "/sources/check":
         if poller := getattr(server, "poller", None):
             poller.trigger()
-        return handler.send(303, "", location="/sources")
+        return handler.send(303, "", location="/monitoring")
     if path == "/intake":
         data = {k: fields[k] for k in ("headline", "body", "source_name", "source_type", "published_at", "url") if k in fields}
         try:

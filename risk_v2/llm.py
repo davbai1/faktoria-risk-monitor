@@ -137,11 +137,13 @@ def local_url(value):
 
 
 class ModelExtractor:
-    def __init__(self, provider, model, api_key="", ollama_url="http://127.0.0.1:11434", transport=None):
-        if provider not in {"openai", "ollama"} or not re.fullmatch(r"[a-zA-Z0-9._:/-]{1,160}", model):
-            raise ValueError("Unsupported extraction provider or model name.")
-        self.provider, self.model, self.api_key = provider, model, api_key
-        self.ollama_url = local_url(ollama_url) if provider == "ollama" else None
+    """Local-only extractor. The only provider is Ollama on a loopback address."""
+
+    def __init__(self, provider, model, ollama_url="http://127.0.0.1:11434", transport=None):
+        if provider != "ollama" or not re.fullmatch(r"[a-zA-Z0-9._:/-]{1,160}", model):
+            raise ValueError("Unsupported extraction provider or model name. Only a local Ollama model is supported.")
+        self.provider, self.model = provider, model
+        self.ollama_url = local_url(ollama_url)
         self.transport = transport or post_json
 
     @classmethod
@@ -149,8 +151,9 @@ class ModelExtractor:
         provider = os.getenv("FAKTORIA_LLM_PROVIDER", "off").lower().strip()
         if provider in ("", "off"):
             return None
-        default = "gpt-4.1-mini" if provider == "openai" else "qwen3:4b"
-        return cls(provider, os.getenv("FAKTORIA_LLM_MODEL") or default, os.getenv("OPENAI_API_KEY", ""),
+        if provider != "ollama":
+            raise ValueError("FAKTORIA_LLM_PROVIDER accepts only 'ollama' (local) or 'off'.")
+        return cls(provider, os.getenv("FAKTORIA_LLM_MODEL") or "qwen3:4b",
                    os.getenv("FAKTORIA_OLLAMA_URL") or "http://127.0.0.1:11434")
 
     def config(self):
@@ -158,29 +161,15 @@ class ModelExtractor:
 
     def _request(self, instructions, data, schema):
         user = canonical(data)
-        if self.provider == "openai":
-            response = self.transport("https://api.openai.com/v1/responses", {
-                "model": self.model, "store": False, "instructions": instructions, "input": user,
-                "max_output_tokens": 2500, "text": {"format": {"type": "json_schema",
-                    "name": "source_events", "strict": True, "schema": schema}},
-            }, {"Authorization": "Bearer " + self.api_key}, 30)
-            if response.get("status") != "completed":
-                raise ValueError("Incomplete response.")
-            chunks = [c for m in response["output"] if m.get("type") == "message" for c in m["content"]]
-            if len(chunks) != 1 or chunks[0].get("type") != "output_text":
-                raise ValueError("No complete structured message.")
-            text = chunks[0]["text"]
-        else:
-            response = self.transport(self.ollama_url + "/api/chat", {
-                "model": self.model, "stream": False, "think": False, "format": schema,
-                "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 2500},
-                "messages": [{"role": "system", "content": instructions},
-                             {"role": "user", "content": user}],
-            }, {}, 90)
-            if response.get("done") is not True or response.get("done_reason") not in (None, "stop"):
-                raise ValueError("Incomplete response.")
-            text = response["message"]["content"]
-        return json.loads(text)
+        response = self.transport(self.ollama_url + "/api/chat", {
+            "model": self.model, "stream": False, "think": False, "format": schema,
+            "options": {"temperature": 0, "seed": 0, "num_ctx": 8192, "num_predict": 2500},
+            "messages": [{"role": "system", "content": instructions},
+                         {"role": "user", "content": user}],
+        }, {}, 90)
+        if response.get("done") is not True or response.get("done_reason") not in (None, "stop"):
+            raise ValueError("Incomplete response.")
+        return json.loads(response["message"]["content"])
 
     def _generate(self, article, participants):
         catalog = {}
@@ -233,9 +222,6 @@ class ModelExtractor:
             return existing, report
         if len(article.headline) + len(article.body) > MAX_CHARS or len(participants) > 40:
             report["reason"] = "Input exceeds the model extraction limit."
-            return existing, report
-        if self.provider == "openai" and not self.api_key:
-            report.update(status="fallback", reason="OPENAI_API_KEY is missing. Rules completed.")
             return existing, report
         try:
             proposals = self._generate(article, participants.values())

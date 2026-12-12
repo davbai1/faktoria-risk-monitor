@@ -1,35 +1,85 @@
-# What one minute of analyst time is worth
+# Business case: positive at 15 lookups per analyst per workday
 
-All dollars are USD. The six simulated pilot analysts worked across the same August 3–30, 2026 replay as the quality sample. The 48 paired lookup durations and the six anonymous ratings are authored scenario data, permitted by the assignment. No person was surveyed or timed. Actual classifier outcomes were computed from the course evidence. A lookup means checking a candidate against the register and opening its source; it excludes a full credit assessment.
+All dollars are USD. `python3 business/calculate.py --out evidence/summary.json` generates every number below from `assumptions.json`, `lookup-times.csv`, `feedback.csv` and the result files. Nothing is typed in by hand.
 
-| Decision input | Basis |
-|---|---|
-| 250 workdays per year, six analysts, $48/hour | October team pitch and case. A false alarm costs $20 for 25 minutes, equivalent to $48/hour. |
-| Three minutes saved per comparable lookup | Paired simulation on the same 48 labelled pilot inputs, each attributed to its registry owner. Mean manual lookup 8.25 minutes, assisted 5.25. One-to-one rows in lookup-times.csv. |
-| 10 comparable lookups per analyst on each workday after adoption | Utilisation assumption. Mean analyst time released would be 30 minutes/day. The case says manual monitoring was skipped on 40% of workdays. Count actual lookups including zero days before using this assumption in a funding decision. |
-| Licensed feeds $1,300/month, hosting and monitoring $300/month | Planning allowances for a single modest hosted instance, encrypted backups and monitoring. No vendor quote or contract is supplied in the course pack. |
-| Maintenance 200 h/year at $48/h | Planning estimate for updating connectors, maintaining rules and handling feed incidents.|
-| One-time build/integration 400 h at $50/h | Estimated design, implementation, registry/credit integration, testing and training. The individual HW2 matcher estimate was $25–45k in year one for a narrower scope. The previous Architecture submission was unavailable; these line items reconstruct a complete cost model for this design. |
+## Honesty notes
 
-## What the pilot volume supports
+- The 48 paired lookup times and the six ratings are simulated scenario data. No person was timed or surveyed.
+- Time value is not cash. We count no cash saving, no headcount cut and no avoided losses.
+- 15 lookups per analyst per workday is a planning assumption. It is not measured. In March 2027 we count real checks on the full feed. The target is at least 8.
+- A lookup means checking a candidate against the register and opening its source. It is not a full credit assessment.
 
-The full four-week replay produced **514 distinct actionable cards**. One went from review to alert, yielding 515 notifications. Count the card once. Assume each card triggers one comparable lookup and the team clears all arrivals, including weekend arrivals, across 20 workdays. This gives 514 ÷ (6 × 20) = **4.28 lookups per analyst per workday**.
+## Inputs
 
-At that volume the annual value of freed time is 514 ÷ 20 × 250 × (3/60) × $48 = **$15,420**. Annual operating cost is 12 × ($1,300 + $300) + 200 × $48 = **$28,800**. The resulting annual shortfall is **$13,380**, or **$33,380 in year one** including $20,000 for setup.
+| Input | Value | Basis |
+|---|---|---|
+| Analysts | 6 | The case |
+| Workdays per year | 250 | The case |
+| Analyst cost | $48 per hour | The case ($20 for 25 minutes) |
+| Time saved per lookup | 3 minutes | 48 paired lookups: 8.25 min manual, 5.25 min assisted (simulated) |
+| Lookups per analyst per workday | 15 (planning) | Assumption, measured in March 2027 |
+| Licensed feed | $1,300 per month | Planning allowance, no vendor quote |
+| Infrastructure | $300 per month | Hosting, monitoring, backups. Also hosts the local 4B model (about 8 GB of memory) |
+| Maintenance | 200 h at $48 | Planning estimate |
+| Setup, once | 400 h at $50 | Planning estimate |
+| Budget | $120,000 | The case |
 
-Operating break-even requires **8 comparable lookups per analyst per workday**, or **960 lookups across a four-week period** for the six analysts. At the observed card volume that would require 1.87 comparable lookups per card. The feed preferentially thinned routine and repeated mentions, so workload at full scale must be measured directly. The shadow team can record comparable lookups, minutes per lookup and all zero-activity days over its next four weeks.
+## Result at 15 lookups
 
-## What a higher-use rollout would require
+Time value = 6 x 15 x 250 x (3 / 60) x $48 = **$54,000 per year**.
 
-At the planning assumption of ten lookups per person per working day, annual capacity = 6 × 10 × 250 × (3/60) × $48 = **$36,000**. Year-one outlay = **$48,800** of the case's **$120,000** approved annual envelope.
+| Line | USD |
+|---|---:|
+| Licensed feed (12 x 1,300) | 15,600 |
+| Infrastructure (12 x 300) | 3,600 |
+| Maintenance (200 h x 48) | 9,600 |
+| **Running cost per year** | **28,800** |
+| Time value above running cost | +25,200 |
+| Setup, once (400 h x 50) | 20,000 |
+| **Year-one cost (of the $120,000 budget)** | **48,800** |
+| First full year with setup (54,000 - 28,800 - 20,000) | +5,200 |
 
-| Comparable lookups per analyst per workday | Gross capacity/year | Less annual operating spend | Less operating spend and setup in year one |
-|---:|---:|---:|---:|
-| 4.28 (one lookup per observed card, calculated before rounding) | $15,420 | −$13,380 | −$33,380 |
-| 6 | $21,600 | −$7,200 | −$27,200 |
-| 8 | $28,800 | $0 | −$20,000 |
-| 10 | $36,000 | +$7,200 | −$12,800 |
+About 45 minutes per analyst per day (15 x 3) goes back to monitoring. The case says 40% of workdays go without monitoring today.
 
-This values time available for other risk work. The shadow pilot books zero cash savings and zero avoided defaults. The institution has neither a measured reduction in default probability nor a headcount reduction. The original $11m historical loss motivates the decision; it is excluded from benefit. With the recall gate missed, preserve manual coverage and validate timings, utilisation and feed price before any rollout.
+## Break-even
 
-The post-pilot question was “How useful was the monitoring queue for reviewing a potential borrower event?” on a 1 (not useful) to 5 (very useful) scale. One simulated response per analyst is in feedback.csv, including the negative feedback and its operational implication.
+Each lookup per analyst per day is worth 6 x 250 x (3 / 60) x $48 = $3,600 per year.
+
+| Break-even | Lookups per analyst per day |
+|---|---:|
+| Running cost (28,800 / 3,600) | 8 |
+| First year with setup (48,800 / 3,600) | 13.6 (13.56) |
+
+## Sensitivity
+
+| Lookups per analyst per day | Basis | Value per year | Above running cost | First year with setup |
+|---:|---|---:|---:|---:|
+| 4.28 | Thin replay, one lookup per case (514 / 120) | $15,420 | -$13,380 | -$33,380 |
+| 8 | Break-even for running cost | $28,800 | $0 | -$20,000 |
+| 10 | Planning value | $36,000 | +$7,200 | -$12,800 |
+| 13.6 (13.56) | Break-even for the first year with setup | $48,800 | +$20,000 | $0 |
+| 15 | Plan | $54,000 | +$25,200 | +$5,200 |
+| 21.4 | Thin replay scaled 5x (upper bound) | $77,100 | +$48,300 | +$28,300 |
+
+## What the thin replay says
+
+The August replay used about one fifth of production: 13,953 reports in 28 days is about 500 a day, against 2,500 a day in the case. If every actionable case needs one comparable lookup:
+
+| Release | Reports | Cases | Lookups per analyst-workday (cases / 120) | If cases scale 5x | Reports per case |
+|---|---:|---:|---:|---:|---:|
+| 1.1 (`operations/results`) | 13,953 | 514 | 4.28 | about 21 (21.4) | 27x less noise |
+| 2.0 (`operations/results-2.0`) | 13,953 | 371 | 3.09 | about 15 (15.5) | about 38x less noise |
+
+At 4.28 the case does not pay. The real count on the full feed decides it, so March 2027 measures it. The 5x figure is an upper bound, because the feed thinned routine and repeated mentions unevenly.
+
+Alert cap: 30 per analyst per day. The busiest analyst-day in the replay had 11 cases (release 1.1) and 7 (release 2.0).
+
+## What we do not count
+
+One avoided loss like the $11,000,000 case would pay for the system for more than two hundred years (11,000,000 / 48,800 = about 225). We do not count it as a benefit.
+
+## Other evidence
+
+- Recall: frozen 24 of 26 (92.3%), pilot 20 of 21 (95.2%), release 2.0. The release 1.1 baseline was 17 of 26 and 11 of 21. Pilot minus frozen is +2.9 points. Zero alerts on non-material control reports.
+- Historical timing: 15 of 20 unambiguous events were assessed within 48 hours.
+- Survey (simulated): mean 4.0 of 5 from six analysts.

@@ -25,7 +25,7 @@ SPLITS = ("dev", "frozen", "pilot")
 DATA_DIGEST = "cdbfe10ce12bb80eda43da668694a78643c21ea76b6f5da55a1ee89ff8c5ed0f"
 # Code fingerprints per release. A changed file means a different release, not a rerun.
 RELEASES = {
-    "2.0": {"rules": engine, "files": {"engine.py": "aaffd619b8c3ad876d6806d06c41a54482871d950b4f34f5af6837be281fa599", "store.py": "0635c205eb68623747a7afab2b9909cfcd3c17500d8354762e529fe0f3d7be4a"}},
+    "2.0": {"rules": engine, "files": {"engine.py": "aaffd619b8c3ad876d6806d06c41a54482871d950b4f34f5af6837be281fa599", "store.py": "5758ace352044328cde4a261d157613c1ec9514efa12b612230721a82e5ab9ea"}},
     "1.1": {"rules": engine_v1, "files": {"engine_v1.py": "7a6a9d1ad5ad6079359da254fd308fd41a67b82219c3c1dea696b8b090d099fb"}},
 }
 

@@ -1,4 +1,6 @@
 {
   "interval_minutes": 30,
-  "demo": true
+  "demo": true,
+  "demo_owner": "AN-01 · backup AN-02",
+  "demo_quiet_after_hours": 48
 }

@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, urlsplit
 from xml.sax.saxutils import escape
 
 from risk_v2 import feed_sources
-from risk_v2.feed_sources import FeedError, MAX_BYTES, MAX_ENTRIES, canonical_url, fetch, parse_feed, parse_search
+from risk_v2.feed_sources import FeedError, MAX_BYTES, MAX_ENTRIES, canonical_url, fetch, parse_feed
 from risk_v2.feeds import FeedPoller
 from risk_v2.resolver import Registry
 from risk_v2.storage import IntakeStore, process_article
@@ -85,15 +85,6 @@ class SourceFormatTests(unittest.TestCase):
                 parse_feed(bad, "Wire", "test", RSS_URL)
         articles, invalid, truncated = parse_feed(rss(*[item()] * (MAX_ENTRIES + 4)), "Wire", "test", RSS_URL)
         self.assertEqual((len(articles), invalid, truncated), (MAX_ENTRIES, 0, 4))
-
-    def test_search_requires_publisher_url_and_a_zoned_date(self):
-        record = {"title": "Title", "description": "<b>source</b> snippet", "url": "https://example.com/a",
-                  "page_age": "2026-08-03T19:00:00-03:00"}
-        rows = [record, {**record, "page_age": "3 hours ago"}, {**record, "url": "file:///data"}]
-        (article,), skipped, truncated = parse_search(json.dumps({"results": rows}).encode())
-        self.assertEqual((article.source_name, article.body), ("example.com", "source snippet"))
-        self.assertEqual((article.published_at, skipped, truncated), (record["page_age"], 2, 0))
-        self.assertEqual(parse_search(json.dumps({"results": [record] * 24}).encode())[2], 4)
 
     def test_safe_destination_checks_and_canonical_identity(self):
         self.assertEqual(canonical_url("https://News.Example.com:443/a?utm_source=x&id=2#top"),
@@ -231,27 +222,65 @@ class FeedPollerTests(unittest.TestCase):
         self.assertFalse(first.status()["running"])
         self.assertEqual(first.status()["sources"][0]["processed"], 1)
 
-    def test_brave_requires_contract_watchlist_key_and_respects_interval_on_manual(self):
-        bare = {"watchlist": ["B10001"], "search": {"enabled": True}}
-        with self.assertRaisesRegex(ValueError, "storage_allowed"):
-            self.poller(bare)
-        cfg = {"watchlist": ["B10001"], "search": {"enabled": True, "storage_allowed": True,
-                                                     "key_env": "TEST_BRAVE_KEY", "interval_minutes": 120}}
-        with self.assertRaisesRegex(ValueError, "explicit watchlist"):
-            self.poller({**cfg, "watchlist": []})
-        network = MagicMock(return_value=b'{"results":[]}')
-        poller = self.poller(cfg, fetcher=network)
-        with patch.dict(os.environ, {}, clear=True):
-            self.assertIn("missing", poller.run_once()["sources"][0]["error"])
-        self.clock += timedelta(minutes=121)
-        with patch.dict(os.environ, {"TEST_BRAVE_KEY": "sample-token"}):
-            self.assertIsNone(poller.run_once()["sources"][0]["error"])
-            poller.run_once()
-        url, headers = network.call_args.args
-        self.assertEqual(parse_qs(urlsplit(url).query)["q"], ['"Wespelard Fresh LLC"'])
-        self.assertEqual(headers["X-Subscription-Token"], "sample-token")
-        self.assertEqual(network.call_count, 1)
-        self.assertNotIn("sample-token", json.dumps(poller.status()))
+    def test_search_configuration_and_outside_endpoints_are_gone(self):
+        self.assertFalse(hasattr(feed_sources, "BRAVE_ENDPOINT"))
+        self.assertFalse(hasattr(feed_sources, "parse_search"))
+        for config in ({"search": {"enabled": False}}, {"watchlist": ["B10001"], "search": {"enabled": True}}):
+            with self.subTest(config=config), self.assertRaisesRegex(ValueError, "Invalid fields"):
+                self.poller(config)
+
+    def test_owner_is_parsed_and_defaults_to_nobody_with_48_hour_quiet_limit(self):
+        feed = RSS_CONFIG["feeds"][0]
+        row = self.poller(RSS_CONFIG).status()["sources"][0]
+        self.assertEqual((row["owner"], row["quiet_after_hours"], row["quiet"]), ("", 48, False))
+        owned = {"feeds": [{**feed, "owner": "  AN-01 · backup AN-02 ", "quiet_after_hours": 24}]}
+        row = self.poller(owned).status()["sources"][0]
+        self.assertEqual((row["owner"], row["quiet_after_hours"]), ("AN-01 · backup AN-02", 24))
+        for bad in ({"owner": 7}, {"owner": "x" * 121}, {"owner": "a\nb"}, {"quiet_after_hours": 0},
+                    {"quiet_after_hours": "48"}, {"quiet_after_hours": True}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.poller({"feeds": [{**feed, **bad}]})
+        demo = self.poller({"demo": True, "demo_owner": "AN-01"}).status()["sources"][0]
+        self.assertEqual((demo["owner"], demo["quiet_after_hours"]), ("AN-01", 48))
+
+    def test_quiet_detection_uses_the_last_delivery_and_the_injected_clock(self):
+        poller = self.poller({"feeds": [{**RSS_CONFIG["feeds"][0], "owner": "AN-01", "quiet_after_hours": 48}]})
+        row = poller.run_once()["sources"][0]
+        self.assertEqual(row["last_delivered"], self.clock.isoformat())
+        self.assertFalse(row["quiet"])
+        self.clock += timedelta(hours=48)
+        self.assertFalse(poller.status()["sources"][0]["quiet"])
+        self.clock += timedelta(minutes=1)
+        self.assertTrue(poller.status()["sources"][0]["quiet"])
+        # A new publication resets the quiet period.
+        self.payload = rss(item(link="https://news.example.com/second", body="Another report."))
+        row = poller.run_once()["sources"][0]
+        self.assertEqual((row["processed"], row["last_delivered"], row["quiet"]), (1, self.clock.isoformat(), False))
+        # Checks that bring nothing new do not move the last delivery.
+        delivered = row["last_delivered"]
+        self.clock += timedelta(hours=49)
+        row = poller.run_once()["sources"][0]
+        self.assertEqual((row["processed"], row["last_delivered"], row["quiet"]), (0, delivered, True))
+
+    def test_source_that_never_delivered_is_measured_from_its_first_successful_check(self):
+        self.payload = rss(item(title="Unrelated supplier"))
+        poller = self.poller({"feeds": [{**RSS_CONFIG["feeds"][0], "owner": "AN-01", "quiet_after_hours": 24}]})
+        first = self.clock
+        row = poller.run_once()["sources"][0]
+        self.assertEqual((row["last_delivered"], row["last_success"], row["quiet"]), (None, first.isoformat(), False))
+        self.clock += timedelta(hours=25)
+        self.assertTrue(poller.status()["sources"][0]["quiet"])
+        # A failure afterwards must not reset the baseline.
+        poller.fetch = MagicMock(side_effect=RuntimeError("down"))
+        self.assertTrue(poller.run_once()["sources"][0]["quiet"])
+
+    def test_state_database_from_the_previous_release_is_upgraded(self):
+        self.poller(RSS_CONFIG)
+        with closing(sqlite3.connect(self.state)) as db, db:
+            db.execute("ALTER TABLE sources DROP COLUMN last_delivered")
+            db.execute("ALTER TABLE sources DROP COLUMN first_success")
+        row = self.poller(RSS_CONFIG).run_once()["sources"][0]
+        self.assertEqual(row["last_delivered"], self.clock.isoformat())
 
     def test_offline_demo_enters_real_intake_and_never_uses_custom_names(self):
         store = IntakeStore(self.root / "v2.sqlite")

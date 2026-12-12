@@ -1,23 +1,23 @@
 {
-  "model_version": "risk-rules/1.0.0",
+  "model_version": "risk-rules/2.0.0",
   "data_version": "faktoria-evidence-2026-12-02-v1",
-  "engine_sha256": "7a6a9d1ad5ad6079359da254fd308fd41a67b82219c3c1dea696b8b090d099fb",
+  "engine_sha256": "aaffd619b8c3ad876d6806d06c41a54482871d950b4f34f5af6837be281fa599",
   "frozen": {
     "period_start": "2026-06-01",
     "period_end": "2026-07-26",
     "mentions": 49,
     "material_events": 26,
-    "detected": 17,
-    "missed": 9,
-    "recall": 0.6538461538461539,
+    "detected": 24,
+    "missed": 2,
+    "recall": 0.9230769230769231,
     "threshold": 1.0,
     "target_met": false,
-    "alert_cases": 18,
-    "first_alerts_per_analyst_day_max_in_sample": 2,
+    "alert_cases": 25,
+    "first_alerts_per_analyst_day_max_in_sample": 3,
     "mentions_by_route": {
-      "alert": 18,
-      "dismiss": 22,
-      "review": 9
+      "alert": 26,
+      "dismiss": 19,
+      "review": 4
     },
     "nonmaterial_mentions": 20,
     "alerts_on_nonmaterial_mentions": 0
@@ -27,20 +27,78 @@
     "period_end": "2026-08-30",
     "mentions": 48,
     "material_events": 21,
-    "detected": 11,
-    "missed": 10,
-    "recall": 0.5238095238095238,
+    "detected": 20,
+    "missed": 1,
+    "recall": 0.9523809523809523,
     "threshold": 1.0,
     "target_met": false,
-    "alert_cases": 11,
-    "first_alerts_per_analyst_day_max_in_sample": 1,
+    "alert_cases": 22,
+    "first_alerts_per_analyst_day_max_in_sample": 2,
     "mentions_by_route": {
-      "dismiss": 25,
-      "review": 12,
-      "alert": 11
+      "alert": 23,
+      "dismiss": 19,
+      "review": 6
     },
     "nonmaterial_mentions": 22,
     "alerts_on_nonmaterial_mentions": 0
+  },
+  "release_1_1_baseline": {
+    "model_version": "risk-rules/1.0.0",
+    "engine_sha256": "7a6a9d1ad5ad6079359da254fd308fd41a67b82219c3c1dea696b8b090d099fb",
+    "frozen": {
+      "period_start": "2026-06-01",
+      "period_end": "2026-07-26",
+      "mentions": 49,
+      "material_events": 26,
+      "detected": 17,
+      "missed": 9,
+      "recall": 0.6538461538461539,
+      "threshold": 1.0,
+      "target_met": false,
+      "alert_cases": 18,
+      "first_alerts_per_analyst_day_max_in_sample": 2,
+      "mentions_by_route": {
+        "alert": 18,
+        "dismiss": 22,
+        "review": 9
+      },
+      "nonmaterial_mentions": 20,
+      "alerts_on_nonmaterial_mentions": 0
+    },
+    "pilot": {
+      "period_start": "2026-08-03",
+      "period_end": "2026-08-30",
+      "mentions": 48,
+      "material_events": 21,
+      "detected": 11,
+      "missed": 10,
+      "recall": 0.5238095238095238,
+      "threshold": 1.0,
+      "target_met": false,
+      "alert_cases": 11,
+      "first_alerts_per_analyst_day_max_in_sample": 1,
+      "mentions_by_route": {
+        "dismiss": 25,
+        "review": 12,
+        "alert": 11
+      },
+      "nonmaterial_mentions": 22,
+      "alerts_on_nonmaterial_mentions": 0
+    }
+  },
+  "recall_comparison": {
+    "frozen": {
+      "release_1_1": "17/26",
+      "release_2_0": "24/26",
+      "recall_2_0": 0.9230769230769231
+    },
+    "pilot": {
+      "release_1_1": "11/21",
+      "release_2_0": "20/21",
+      "recall_2_0": 0.9523809523809523
+    },
+    "pilot_minus_frozen_points_2_0": 2.9,
+    "pilot_minus_frozen_points_1_1": -13.0
   },
   "pilot_design": {
     "simulated": true,
@@ -86,35 +144,160 @@
       }
     ]
   },
+  "historical_timing": {
+    "material_events": 21,
+    "unambiguous_events": 20,
+    "assessed_within_48h": 15,
+    "share": 0.75,
+    "excluded": {
+      "conflicting historical materiality": 1
+    }
+  },
   "economics": {
     "timing_simulated": true,
     "lookups_timed": 48,
     "manual_mean_minutes": 8.25,
     "assisted_mean_minutes": 5.25,
     "minutes_saved": 3.0,
-    "annual_capacity_usd": 36000.0,
+    "planning_lookups_per_analyst_day": 15,
+    "planning_lookups_note": "Planning value, not measured. March 2027 counts real checks on the full feed.",
+    "march_2027_target_lookups_per_analyst_day": 8,
+    "annual_value_usd": 54000.0,
+    "annual_value_formula": "6 x 15 x 250 x (3/60) x $48",
+    "running_cost": {
+      "licensed_feed_usd": 15600,
+      "infrastructure_usd": 3600,
+      "maintenance_usd": 9600,
+      "total_usd": 28800
+    },
     "annual_run_usd": 28800,
     "setup_usd": 20000,
     "year1_cost_usd": 48800,
-    "annual_capacity_net_usd": 7200.0,
-    "year1_capacity_net_usd": -12800.0,
-    "break_even_lookups_per_analyst_day": 8.0,
-    "one_lookup_per_observed_card": {
-      "distinct_actionable_cards": 514,
-      "working_analyst_days": 120,
-      "assumed_comparable_lookups_per_card": 1,
-      "lookups_per_analyst_workday": 4.28,
-      "annual_capacity_usd": 15420.0,
-      "annual_capacity_less_run_usd": -13380.0,
-      "year1_capacity_less_run_and_setup_usd": -33380.0,
-      "break_even_comparable_lookups_in_pilot_window": 960.0,
-      "break_even_comparable_lookups_per_card": 1.87
+    "annual_budget_usd": 120000,
+    "annual_value_above_run_usd": 25200.0,
+    "year1_net_usd": 5200.0,
+    "minutes_returned_per_analyst_day": 45.0,
+    "break_even_lookups_per_analyst_day_running_cost": 8.0,
+    "break_even_lookups_per_analyst_day_year_one": 13.56,
+    "break_even_year_one_rounded": 13.6,
+    "cash_saving_usd": 0,
+    "avoided_losses_counted_usd": 0,
+    "headcount_change": 0,
+    "historical_loss_usd": 11000000,
+    "years_of_year_one_cost_one_such_loss_covers": 225,
+    "value_of_one_lookup_per_analyst_day_usd_per_year": 3600.0,
+    "thin_feed_one_lookup_per_case": {
+      "release_1_1": {
+        "model": "risk-rules/1.0.0",
+        "unique_reports": 13953,
+        "actionable_cases": 514,
+        "alert_cases": 45,
+        "review_cases": 469,
+        "notifications": 515,
+        "review_to_alert_promotions": 1,
+        "working_analyst_days": 120,
+        "calendar_analyst_days": 168,
+        "lookups_per_analyst_workday": 4.28,
+        "upper_bound_if_cases_scale": 21.4,
+        "noise_reduction_ratio": 27.1,
+        "economics": {
+          "lookups_per_analyst_day": 4.28,
+          "annual_value_usd": 15420.0,
+          "above_running_cost_usd": -13380.0,
+          "first_year_with_setup_usd": -33380.0
+        }
+      },
+      "release_2_0": {
+        "model": "risk-rules/2.0.0",
+        "unique_reports": 13953,
+        "actionable_cases": 371,
+        "alert_cases": 97,
+        "review_cases": 274,
+        "notifications": 371,
+        "review_to_alert_promotions": 0,
+        "working_analyst_days": 120,
+        "calendar_analyst_days": 168,
+        "lookups_per_analyst_workday": 3.09,
+        "upper_bound_if_cases_scale": 15.5,
+        "noise_reduction_ratio": 37.6,
+        "economics": {
+          "lookups_per_analyst_day": 3.09,
+          "annual_value_usd": 11130.0,
+          "above_running_cost_usd": -17670.0,
+          "first_year_with_setup_usd": -37670.0
+        }
+      }
+    },
+    "feed_scale": {
+      "production_mentions_per_day": 2500,
+      "replay_mentions_per_calendar_day": 498,
+      "replay_scale_to_production": 5
+    },
+    "sensitivity": [
+      {
+        "lookups_per_analyst_day": 4.283333333333333,
+        "annual_value_usd": 15420.0,
+        "above_running_cost_usd": -13380.0,
+        "first_year_with_setup_usd": -33380.0,
+        "basis": "thin replay, release 1.1, one lookup per case"
+      },
+      {
+        "lookups_per_analyst_day": 8,
+        "annual_value_usd": 28800.0,
+        "above_running_cost_usd": 0.0,
+        "first_year_with_setup_usd": -20000.0,
+        "basis": "planning value"
+      },
+      {
+        "lookups_per_analyst_day": 10,
+        "annual_value_usd": 36000.0,
+        "above_running_cost_usd": 7200.0,
+        "first_year_with_setup_usd": -12800.0,
+        "basis": "planning value"
+      },
+      {
+        "lookups_per_analyst_day": 13.555555555555555,
+        "annual_value_usd": 48800.0,
+        "above_running_cost_usd": 20000.0,
+        "first_year_with_setup_usd": 0.0,
+        "basis": "break-even, first year with setup"
+      },
+      {
+        "lookups_per_analyst_day": 15,
+        "annual_value_usd": 54000.0,
+        "above_running_cost_usd": 25200.0,
+        "first_year_with_setup_usd": 5200.0,
+        "basis": "planning value"
+      },
+      {
+        "lookups_per_analyst_day": 21.416666666666664,
+        "annual_value_usd": 77100.0,
+        "above_running_cost_usd": 48300.0,
+        "first_year_with_setup_usd": 28300.0,
+        "basis": "thin replay scaled 5x (upper bound)"
+      }
+    ],
+    "workload_vs_cap": {
+      "release_1_1": {
+        "model": "risk-rules/1.0.0",
+        "busiest_analyst_day_actionable": 11,
+        "busiest_analyst_day_alerts": 4,
+        "analyst_days_over_cap": 0,
+        "cap_per_analyst_day": 30
+      },
+      "release_2_0": {
+        "model": "risk-rules/2.0.0",
+        "busiest_analyst_day_actionable": 7,
+        "busiest_analyst_day_alerts": 5,
+        "analyst_days_over_cap": 0,
+        "cap_per_analyst_day": 30
+      }
     },
     "assumptions": {
       "currency": "USD",
       "analysts": 6,
       "workdays_per_year": 250,
-      "comparable_lookups_per_analyst_day": 10,
+      "comparable_lookups_per_analyst_day": 15,
       "analyst_hour_usd": 48,
       "licensed_feed_monthly_usd": 1300,
       "hosting_monitoring_backups_monthly_usd": 300,
@@ -122,7 +305,17 @@
       "maintenance_hour_usd": 48,
       "setup_hours": 400,
       "setup_hour_usd": 50,
-      "annual_budget_usd": 120000
+      "annual_budget_usd": 120000,
+      "production_mentions_per_day": 2500,
+      "replay_scale_to_production": 5,
+      "alert_cap_per_analyst_day": 30,
+      "historical_loss_usd": 11000000,
+      "march_2027_target_lookups_per_analyst_day": 8,
+      "sensitivity_lookups_per_analyst_day": [
+        8,
+        10,
+        15
+      ]
     }
   }
 }

@@ -1,4 +1,7 @@
-"""Check the submitted release from an extracted ZIP with a stock Python interpreter."""
+"""Check the submitted release from a fresh checkout with a stock Python interpreter.
+
+Regenerates every published table for release 2.0 and the release 1.1 baseline and compares them byte for byte.
+"""
 import os
 import subprocess
 import sys
@@ -32,26 +35,33 @@ def check_files(actual_dir, reference_dir, filenames):
 
 
 def main():
+    scored = ["scores.json", "frozen-mentions.csv", "frozen-events.csv", "pilot-mentions.csv", "pilot-events.csv"]
+    workload = ["summary.json", "historical-timing.csv", "daily-load.csv"]
+    traced = ["routing-breakdown.csv", "paired-historical.csv"]
     checks = [
-        ("evaluation/score.py", "results", ["scores.json", "frozen-mentions.csv", "frozen-events.csv",
-                                          "pilot-mentions.csv", "pilot-events.csv"]),
-        ("operations/replay.py", "operations/results", ["summary.json", "historical-timing.csv", "daily-load.csv"]),
-        ("evaluation/trace_outcomes.py", "results", ["routing-breakdown.csv", "paired-historical.csv"]),
+        (["evaluation/score.py", "--release", "2.0"], "results", scored),
+        (["evaluation/score.py", "--release", "1.1"], "results/release-1.1", scored),
+        (["operations/replay.py", "--release", "1.1"], "operations/results", workload),
+        (["operations/replay.py", "--release", "2.0"], "operations/results-2.0", workload),
+        (["evaluation/trace_outcomes.py", "--results", "results", "--operations", "operations/results-2.0"],
+         "results", traced),
+        (["evaluation/trace_outcomes.py", "--results", "results/release-1.1", "--operations", "operations/results"],
+         "results/release-1.1", traced),
     ]
     run("app.py", "--check")
-    print("PASS  Three demo packets, duplicate sources and a signed correction")
+    print("PASS  Three demo cases, duplicate sources and a signed recovery")
     run("-m", "unittest", "discover", "-s", "tests")
-    print("PASS  Follow-up evidence and repeat assessment regression suite")
+    print("PASS  Unit and regression suite")
     with tempfile.TemporaryDirectory() as working:
         base = Path(working)
-        for script, folder, filenames in checks:
-            out = base / Path(script).stem
-            run(script, "--out", out)
+        for index, (command, folder, filenames) in enumerate(checks):
+            out = base / f"check-{index}"
+            run(*command, "--out", out)
             check_files(out, ROOT / folder, filenames)
-            print(f"PASS  {script} reproduced {len(filenames)} published files")
+            print(f"PASS  {' '.join(command)} reproduced {len(filenames)} files in {folder}")
         run("business/calculate.py", "--out", base / "summary.json")
         check_files(base, ROOT / "evidence", ["summary.json"])
-        print("PASS  Presentation figures, simulated survey and both cost scenarios")
+        print("PASS  Presentation figures, simulated survey and cost model (evidence/summary.json)")
 
 
 if __name__ == "__main__":

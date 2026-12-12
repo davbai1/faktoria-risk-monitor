@@ -1,21 +1,48 @@
 # August replay and historical timing
 
-From the repository root, `python3 operations/replay.py --out /tmp/faktoria-operations` reproduces the three files under `operations/results/`. Python's standard library is sufficient. The replay verifies the code and input digests in `hashes.json` and uses the same SQLite intake, grouping and route escalation as the application. It runs only the August operational analysis.
+Python's standard library is enough. The replay verifies the code and input digests in `hashes.json` and uses the same SQLite intake, grouping and route escalation as the application. It runs only the August operational analysis. It covers 3 to 30 August 2026, 13,953 unique reports.
 
-## Work reaching the six analysts
+## Two replays
 
-From 3 to 30 August 2026 inclusive, the case feed included **13,953 unique dated mentions**. After routing and duplicate grouping, **45 cards reached alert** and **469 additional cards remained in review**. A total of 470 cards initially entered review, one of which subsequently reached alert. Counting one notification on first entry to review and one on first entry to alert gives **515 notifications across 514 distinct actionable cards**. A follow-up publication linked to an unchanged card creates no new notification. Here a notification means work appearing in a queue; email or push delivery was not measured.
+| Release | Command | Output |
+|---|---|---|
+| 1.1 (`risk-rules/1.0.0` baseline) | `python3 operations/replay.py --release 1.1 --out <dir>` | reproduces `operations/results/` |
+| 2.0 (`risk-rules/2.0.0`) | `python3 operations/replay.py --release 2.0 --out <dir>` | reproduces `operations/results-2.0/` |
+
+Each output has `summary.json`, `daily-load.csv` and `historical-timing.csv`.
+
+| Measure | Release 1.1 | Release 2.0 |
+|---|---:|---:|
+| Unique reports | 13,953 | 13,953 |
+| Actionable cases | 514 | 371 |
+| Alert cases | 45 | 97 |
+| Review cases | 469 | 274 |
+| Notifications | 515 | 371 |
+| Review-to-alert promotions | 1 | 0 |
+| Busiest analyst-day | 11 | 7 |
+| Analyst-days above the cap of 30 | 0 | 0 |
+| Calendar analyst-days / workdays | 168 / 120 | 168 / 120 |
+
+Release 1.1 is the workload figure on deck slide 11: 13,953 reports become 514 cases (45 alert + 469 review) and 515 notices, with one review-to-alert promotion. The busiest analyst-day had 11 cases, well under the cap of 30 per analyst per day. Release 2.0 gives 371 cases (97 alert + 274 review) and a busiest day of 7.
+
+Planning uses release 1.1 as the conservative upper bound, because release 2.0 routes fewer cases to analysts. The economics in `business/model.md` show both.
+
+## Work reaching the six analysts (release 1.1)
+
+A case that went from review to alert counts once. One notice is sent on first entry to review and one on first entry to alert, so 515 notices cover 514 cases. A follow-up publication linked to an unchanged card creates no new notice. A notice here means work appearing in a queue. Email or push delivery was not measured.
 
 | Work observed | Total | Mean per analyst per calendar day | Maximum for one analyst on one date | Analyst-days above 6 |
-|---|---:|---:|---:|---:|
+|---|---|---|---|---|
 | First automatic alert for a card | 45 | 0.27 | 4 | 0 |
 | First appearance in review | 470 | 2.80 | 10 | 5 |
 | First appearance in either queue | 514 | 3.06 | 11 | 10 |
 | Notifications, including review-to-alert promotion | 515 | 3.07 | 11 | 10 |
 
-The denominator is 168 calendar analyst-days, including zero-work days. On the 120 Monday-to-Friday analyst-days, mean notifications were 3.41. AN-03 had four new alerts on 25 August. AN-04 received 11 notifications on 24 August. At the mention level, the product assigned 51 alerts, 551 reviews and 13,351 dismissals. A final total of 11,211 cards were dismissed.
+The denominator is 168 calendar analyst-days, including zero-work days. On the 120 Monday-to-Friday analyst-days, mean notifications were 3.41. AN-03 had four new alerts on 25 August. AN-04 received 11 notifications on 24 August. At the mention level, release 1.1 assigned 51 alerts, 551 reviews and 13,351 dismissals. A final total of 11,211 cards were dismissed.
 
-The case specifies about 30 alerts per analyst per day and supplies a raw feed thinned to roughly one fifth of production. Its guidance equates this file to about 36 alert slots across six analysts, or 6 per analyst under an even allocation. Strict automatic alerts fit that reference on all 168 analyst-days. Counting review work as well exceeded 6 on 10 analyst-days. Every observed analyst-day was below 30. The source preferentially thinned routine traffic and repeats, so multiplying these card counts by five would not establish production compliance. Observations count arrivals when published, including weekends. The replay does not transfer weekend arrivals to the next shift or measure backlog clearance.
+Release 2.0 mention routes: 118 alerts, 317 reviews, 13,518 dismissals. Final cards: 97 alert, 274 review, 11,354 dismissed. The mean per analyst per calendar day is 2.21 for all new cases, and 4 analyst-days are above 6.
+
+The case sets the cap at about 30 alerts per analyst per day and supplies a raw feed thinned to roughly one fifth of production. Every observed analyst-day was below 30 in both releases. The feed thinned routine traffic and repeats unevenly, so multiplying these counts by five does not prove compliance at production volume. Observations count arrivals when published, including weekends. The replay does not move weekend arrivals to the next shift or measure backlog clearance.
 
 ## Input coverage and exceptions
 
