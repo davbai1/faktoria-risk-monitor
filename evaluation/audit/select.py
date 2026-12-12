@@ -38,10 +38,19 @@ def order(mention_id):
     return hashlib.sha256(f"{SEED}|{mention_id}".encode()).hexdigest()
 
 
+def check_release():
+    """The sample is defined by release 2.0's routing, so refuse to run on any other code."""
+    pins = json.loads((ROOT / "operations" / "hashes.json").read_text(encoding="utf-8"))
+    for name, sha in {**pins["inputs"], **pins["releases"]["2.0"]}.items():
+        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != sha:
+            raise SystemExit(f"{name} differs from release 2.0; the audit sample is defined by that release.")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("--out", type=Path, default=ROOT / "evidence" / "audit")
     args = cli.parse_args()
+    check_release()
     borrowers = store.registry()
     rows, _ = pilot_rows(borrowers)
     source = {r["mention_id"]: r for r in rows}

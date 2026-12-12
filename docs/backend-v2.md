@@ -1,9 +1,9 @@
 # V2 backend — intake, event observations and source comparison
 
 Baseline: `024232c7aa3ebc0c0fc3dcd91aaeab1d9d44b802`, model `risk-rules/1.0.0`.
-The V1 replay engine, datasets and published results are preserved. The workspace at / uses the V2 intake and evidence service.
+The Demo replay view (`/replay`, rules in `engine.py`, release 2.0; release 1 kept in `engine_v1.py`), datasets and published results are preserved. The workspace at / uses the V2 intake and evidence service. "V2" here names the workspace backend, not the release 2.0 rules.
 The `risk_v2` package is an opt-in, standard-library-only backend, release `risk-intake/2.1.0`.
-It does not replace V1 classification or create credit flags. Python 3.9+ remains the target.
+It does not replace the Demo replay classification or create credit flags. Python 3.9+ remains the target.
 The intake foundation was committed as `54f4cfc`; the event increment extends it without
 changing the historical results.
 
@@ -235,7 +235,7 @@ python3 evaluation/score.py --release 2.0 --model ollama   # needs a running loc
 python3 evaluation/score.py --release 2.0 --model cache    # replays the recorded proposals offline
 ```
 
-The V1 replay in the web app uses the model only when `FAKTORIA_LLM_PROVIDER=ollama` is set. The V2
+Demo replay in the web app uses the model only when `FAKTORIA_LLM_PROVIDER=ollama` is set. The V2
 workspace extractor (`risk_v2/llm.py`) uses the same local Ollama server and the same settings.
 
 Honest status. The scored release 2.0 results (24 of 26 on the frozen test, 20 of 21 on the pilot)

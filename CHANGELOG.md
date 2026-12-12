@@ -2,6 +2,13 @@
 
 Newest first. Every release keeps its predecessors reproducible: `python3 verify.py` regenerates the published tables of each one byte for byte.
 
+## Review package
+
+- `evaluation/intervals.py` writes Wilson intervals, labeller kappas and the exact McNemar test to `results/intervals.json`.
+- Claims ledger tags every number by kind; `verify.py` re-runs the audit selection and the intervals.
+- `evaluation/labelling/packet.py` rebuilds both labelling packets byte for byte.
+- README leads with the blind result, adds a glossary and the team's own weaker workload evidence; the rules' provenance table makes the in-sample fit visible.
+
 ## August audit of precision and the archive
 
 - `evaluation/audit/select.py` picks every release 2.0 alert case in the August replay and a fixed hash sample of archived reports, mixed so labellers cannot see the route. Selected and committed before labelling (`09f3d24`).
@@ -9,7 +16,7 @@ Newest first. Every release keeps its predecessors reproducible: `python3 verify
 
 ## Blind May holdout
 
-- 69 reports from 11–31 May 2026, a window no split had used, selected by a fixed rule (`b967162`), labelled blind to the rules by two independent labellers plus an adjudicator, and frozen by a pinned digest (`46bbb14`) before its single score (`c6b471c`).
+- 69 reports from 11–31 May 2026, a window no split had used, selected by a fixed rule (`b967162`), labelled blind to the rules by two language-model labellers and a language-model adjudicator, and frozen by a pinned digest (`46bbb14`) before its single score (`c6b471c`).
 - Release 2.0: 16 of 24 material events (66.7%, 95% CI 47–82%). Release 1.1: 13 of 24 (54.2%). [results/holdout](results/holdout/README.md)
 
 ## Release 2.0 · risk-rules/2.0.0 (`87ed14d`, review fixes `4dfcd3d`)

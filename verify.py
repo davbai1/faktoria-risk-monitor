@@ -56,7 +56,9 @@ def main():
         (["evaluation/trace_outcomes.py", "--results", "results/holdout/release-1.1", "--cohorts", "holdout"],
          "results/holdout/release-1.1", ["routing-breakdown.csv"]),
         (["evaluation/holdout/sensitivity.py", "--results", "results/holdout"], "results/holdout", ["sensitivity.json"]),
+        (["evaluation/audit/select.py"], "evidence/audit", ["mentions.csv", "strata.csv", "selection.json"]),
         (["evaluation/audit/score.py"], "results/audit", ["audit.json", "alerts.csv"]),
+        (["evaluation/intervals.py"], "results", ["intervals.json"]),
         (["evaluation/holdout/sensitivity.py", "--results", "results/holdout/release-1.1"], "results/holdout/release-1.1",
          ["sensitivity.json"]),
     ]

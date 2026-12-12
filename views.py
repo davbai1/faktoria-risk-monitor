@@ -92,7 +92,10 @@ def card_source(item, classified=False):
     fields += '<h3>' + h(item["headline"] or item["source_name"]) + '</h3><p>' + h(item["snippet"]) + '</p>'
     fields += f'<div class="source-ref">{h(item["source_name"])} · {h(item["mention_id"])}</div>'
     if classified:
-        fields += f'<div class="finding">{chip(item["route"])} <span>{h(item["identity"])} {h(item["reason"])}</span></div>'
+        # When the identity line already explains the namesakes, the reason would repeat it.
+        explained = "share this name" in item["identity"] and "share this name" in item["reason"]
+        text = item["identity"] if explained else f'{item["identity"]} {item["reason"]}'
+        fields += f'<div class="finding">{chip(item["route"])} <span>{h(text)}</span></div>'
     return '<article class="source-card">' + fields + '</article>'
 
 

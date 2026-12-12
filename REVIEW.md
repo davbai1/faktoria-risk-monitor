@@ -8,65 +8,68 @@ Risk Monitor links public reports about Faktoria Capital's roughly 900 borrowers
 python3 verify.py
 ```
 
-Standard library only, Python 3.9 or later, about ten seconds. It runs 17 checks and stops at the first difference:
+Standard library only, Python 3.9 or later, about ten seconds. It runs 19 checks and stops at the first difference:
 
 - the three Demo Day cases end to end, including duplicate sources and the signed recovery;
-- 194 unit and regression tests;
-- every published table, regenerated in a temporary folder and compared byte for byte: release 2.0 and the release 1.1 baseline on the frozen test and the pilot, both August workload replays, the blind May holdout with its pre-registered sensitivity run, and the August precision audit;
+- 202 unit and regression tests, including the evaluation code itself (one-to-one crediting, the inclusive 48-hour clock, intervals);
+- every published table, regenerated in a temporary folder and compared byte for byte: both releases on the frozen test and the August test set, both August workload replays, the blind May holdout with its pre-registered sensitivity run, the August audit sample and its scores, and the uncertainty file (`results/intervals.json`);
 - every presentation figure (`evidence/summary.json`);
-- the **claims ledger**: 58 numbers said on Demo Day, each recomputed from the file that produces it ([docs/claims.md](docs/claims.md)).
+- the **claims ledger**: 61 numbers from the talk, the deck and this repository, each recomputed from the file that produces it and tagged by kind (36 measured, 12 derived, 5 assumptions, 3 simulated, 2 checked in source text, 3 case facts) ([docs/claims.md](docs/claims.md)).
 
-The same checks run on GitHub Actions on Linux (Python 3.9, 3.12, 3.13) and Windows ([.github/workflows/verify.yml](.github/workflows/verify.yml)).
+The workflow in [.github/workflows/verify.yml](.github/workflows/verify.yml) runs the same checks on Linux (Python 3.9, 3.12, 3.13) and Windows once the branch is on GitHub.
 
 ## Five-minute tour
 
 | Minute | Look at | What it shows |
 |---|---|---|
-| 1 | [README](README.md), section Results | 92.3% and 95.2% on the frozen test and pilot, and why those two sets are not blind for release 2.0 |
-| 2 | [Blind May holdout](results/holdout/README.md) | 16 of 24 (66.7%) on data selected and labelled after the code was frozen; every miss explained |
+| 1 | [README](README.md), section Results | The blind result first (16 of 24, 66.7%), and why 92.3% and 95.2% are in-sample for release 2.0 |
+| 2 | [Blind May holdout](results/holdout/README.md) | How it was selected, labelled, frozen and scored once; every miss explained |
 | 3 | [August audit](results/audit/README.md) | 80 of 82 alerts are right (97.6%); what the archive hides |
-| 4 | [Claims ledger](docs/claims.md) | each number from the talk, its source file, and the value the code computes today |
-| 5 | `python3 app.py`, then **Demo replay** | the three demo cases exactly as presented, with the audit history |
+| 4 | [Where the rules came from](results/README.md#where-the-release-20-rules-came-from) and the [claims ledger](docs/claims.md) | Which miss each new rule was written from; each number from the talk and the value the code computes today |
+| 5 | `python3 app.py`, then **Demo replay** | The three demo cases exactly as presented, with the audit history |
 
 ## How we kept ourselves honest
 
-- **Frozen inputs.** Every evidence file is pinned by SHA-256 in `evidence/manifest.json`; the scorer refuses to run if one changes.
-- **The old result is kept, not overwritten.** Release 1.1 is byte-identical in `engine_v1.py` and still reproduces its published 17/26 and 11/21.
-- **Disclosure.** Release 2.0 was written after the release 1.1 error review named the missed events. The README and the protocol say so, and therefore do not call the frozen test blind for release 2.0.
-- **A real blind check, in the right order** (visible in `git log`): the selection rule was committed before labelling (`b967162`), the labels were frozen by a pinned digest before scoring (`46bbb14`), and the holdout was scored once (`c6b471c`). The rules were not changed afterwards. The defects it found are listed for the next release, to be measured on new data.
-- **Precision audit, same discipline:** selected (`09f3d24`), labels frozen (`b36594e`), then scored. Labellers never saw what the system did with a report.
-- **Two independent labellers per set** with an adjudicator: Cohen's kappa 0.91 (holdout) and 0.96 (audit). Every label and disagreement note is in the repository.
-- **Independent code review** of the release 2.0 change found real defects (identity without the borrower's name in the text, one claim counted twice by the repeat rule, model proposals able to raise alerts). They are fixed and covered by tests.
+- **Frozen inputs.** Every evidence file is pinned by SHA-256 in a manifest; the scorer refuses to run if one changes. The pins live in the scripts, so they catch accidental drift; deliberate edits would show in the git history of those constants (`DATA_DIGEST` unchanged since `d9360e6`, `HOLDOUT_DIGEST` since `46bbb14`).
+- **The old result is kept.** Release 1 is byte-identical in `engine_v1.py` and still reproduces its published 17/26 and 11/21; its tables match the files in tag `demo-day-v1.1.0`.
+- **The fit is visible.** Release 2.0 was written from the release 1 error review. The README calls the frozen and August scores in-sample, and [a table](results/README.md#where-the-release-20-rules-came-from) names the miss behind each new rule.
+- **A blind check, in order** (local commit order, by one author on 12 Dec 2026): selection rule committed before labelling (`b967162`), labels frozen with a pinned digest before scoring (`46bbb14`), scored once (`c6b471c`). `engine.py` and `store.py` have not changed since `4dfcd3d`, before the holdout. The defects it found are listed for the next release, to be measured on new data, not on this holdout.
+- **Precision audit:** sample committed before labelling (`09f3d24`), labels and manifest committed before any score was computed (`b36594e`), scored afterwards (`60f408b`). `verify.py` re-runs the selection from release 2.0's routing and compares the sample byte for byte. Labellers never saw what the system did with a report.
+- **Labelling.** Both sets were labelled from a written protocol by two language-model labellers working independently and a language-model adjudicator, none of which saw the code or the routes. Agreement on materiality: Cohen's kappa 0.91 (holdout) and 0.96 (audit). The protocol follows the committee's taxonomy, the same source the rules follow, so the labellers are blind to the code but not independent of the taxonomy. Every label, disagreement and the packet builder (`evaluation/labelling/packet.py`, which rebuilds both packets byte for byte) are in the repository.
+- **Independent code review** of the release 2.0 change found real defects (identity without the borrower's name in the text, one claim counted twice by the repeat rule, model proposals able to raise alerts). They were fixed and covered by tests before the holdout.
 
 ## Numbers at a glance
 
 | Measure | Value | Source |
 |---|---|---|
-| Recall, frozen test / pilot (not blind for 2.0) | 24/26 = 92.3% · 20/21 = 95.2% | `results/scores.json` |
-| Recall, blind May holdout | 16/24 = 66.7% (95% CI 47–82%) | `results/holdout/scores.json` |
-| Recall before release 2.0 (release 1.1): frozen / pilot / holdout | 65.4% · 52.4% · 54.2% | `results/release-1.1`, `results/holdout/release-1.1` |
+| Recall, blind May holdout | 16/24 = 66.7% (95% CI 47–82%); release 1: 13/24 | `results/holdout/`, `results/intervals.json` |
+| Recall, frozen test / August test set (in-sample for 2.0) | 24/26 = 92.3% · 20/21 = 95.2%; release 1: 65.4% · 52.4% | `results/scores.json`, `results/release-1.1/` |
 | Alert precision, August | 80/82 = 97.6% (92–99%) | `results/audit/audit.json` |
-| August workload: reports → cases | 13,953 → 514 (release 1.1) · 325 (release 2.0) | `operations/results*/summary.json` |
+| Material reports in the August archive | 2 of 60 sampled; scaled, about 450 of 13,554 (125–1,540) | `results/audit/audit.json` |
+| August workload: reports → cases | 13,953 → 514 (release 1) · 325 (release 2.0) | `operations/results*/summary.json` |
+| Checks per analyst-workday on the thin feed | 4.28 (release 1) · 2.71 (release 2.0); plan 15, break-even 8 / 13.6 | `evidence/summary.json` |
 | Economics at 15 checks/analyst/day | $54,000 time value · $28,800 running · $48,800 year one | `evidence/summary.json` |
 
 ## Limits we state openly
 
 - The data is the course's synthetic pack; samples are small (21–26 events per set), so intervals are wide.
-- Labels for the holdout and the audit were made by language-model labellers following a written protocol, not by people; a human spot check would strengthen them.
+- Holdout and audit labels come from language-model labellers following a written protocol, not from people; a human spot check would strengthen them.
 - The local model layer (Qwen3 4B via Ollama) is implemented and tested with a stand-in, but has not been run; all scores are the rules alone.
-- Timings and survey ratings are simulated; feed prices and engineering costs are planning assumptions.
-- The V2 workspace does intake, matching, source comparison and source health; the scored alerting and credit flags run in the replay view.
+- Our own replay supports fewer checks per day than the 15 we plan for; timings and survey ratings are simulated; feed prices and engineering costs are planning assumptions.
+- The workspace uses its own extractor (five risk types) and does not route by materiality; the scored rules run in Demo replay. Signing cannot yet move a case to a different namesake.
+- Known defects for the next release, not fixed so the holdout stays a fair test: a printed tax ID counts as foreign when the registry row has none; small-creditor bankruptcy petitions always alert; the bank rule fires on any mention of "bank"; match scores written as "99%" or on a 0–100 scale are misread.
+- The work is on branch `demo-day-v2`; until it is pushed, the CI badge and links to GitHub show the earlier main branch.
 
 ## Map of the repository
 
 | Path | Contents |
 |---|---|
-| `engine.py`, `engine_v1.py`, `store.py` | Rules (release 2.0 and the 1.1 baseline), intake, grouping, repeat rule, signed decisions |
-| `model_layer.py`, `risk_v2/` | Local model layer; V2 intake, matching, extraction, feeds |
-| `app.py`, `views.py`, `workspace*.py` | Web app: V2 workspace and the Demo replay view |
+| `engine.py`, `engine_v1.py`, `store.py` | Rules (release 2.0 and release 1), intake, grouping, repeat rule, signed decisions |
+| `model_layer.py`, `risk_v2/` | Local model layer; workspace intake, matching, extraction, feeds |
+| `app.py`, `views.py`, `workspace*.py` | Web app: the workspace and the Demo replay view |
 | `evidence/` | Frozen inputs and labels: dev, demo, frozen, pilot, `holdout/`, `audit/` |
-| `evaluation/` | Scorer, tracer, claims ledger, holdout and audit scripts, protocol |
+| `evaluation/` | Scorer, tracer, claims ledger, intervals, holdout, audit and labelling scripts, protocol |
 | `results/`, `operations/` | Published tables and workload replays |
 | `business/` | Cost model and its inputs |
-| `docs/` | Architecture, backend, research, claims ledger, screenshots |
-| `tests/` | 194 tests |
+| `docs/` | Architecture, backend, stand-ins, research (in Russian), claims ledger, screenshots |
+| `tests/` | 202 tests |

@@ -199,6 +199,7 @@
     "headcount_change": 0,
     "historical_loss_usd": 11000000,
     "years_of_year_one_cost_one_such_loss_covers": 225,
+    "years_of_running_cost_one_such_loss_covers": 382,
     "value_of_one_lookup_per_analyst_day_usd_per_year": 3600.0,
     "thin_feed_one_lookup_per_case": {
       "release_1_1": {
@@ -249,6 +250,13 @@
     },
     "sensitivity": [
       {
+        "lookups_per_analyst_day": 2.7083333333333335,
+        "annual_value_usd": 9750.0,
+        "above_running_cost_usd": -19050.0,
+        "first_year_with_setup_usd": -39050.0,
+        "basis": "thin replay, release 2.0: 325 cases / 120 analyst-workdays"
+      },
+      {
         "lookups_per_analyst_day": 4.283333333333333,
         "annual_value_usd": 15420.0,
         "above_running_cost_usd": -13380.0,
@@ -268,6 +276,13 @@
         "above_running_cost_usd": 7200.0,
         "first_year_with_setup_usd": -12800.0,
         "basis": "planning value"
+      },
+      {
+        "lookups_per_analyst_day": 13.541666666666668,
+        "annual_value_usd": 48750.0,
+        "above_running_cost_usd": 19950.0,
+        "first_year_with_setup_usd": -50.0,
+        "basis": "release 2.0 replay scaled 5x"
       },
       {
         "lookups_per_analyst_day": 13.555555555555555,

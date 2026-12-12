@@ -83,6 +83,7 @@ def report():
 
     t11, t20 = thin(ops_11), thin(ops_20)
     t11_per_day = ops_11["daily"]["new_actionable"]["total"] / ops_11["working_analyst_days"]
+    t20_per_day = ops_20["daily"]["new_actionable"]["total"] / ops_20["working_analyst_days"]
     replay_per_day = ops_11["input_quality"]["all_unique_replayed"] / (ops_11["analyst_days"] / analysts)
 
     def workload(ops):
@@ -146,6 +147,7 @@ def report():
             "cash_saving_usd": 0, "avoided_losses_counted_usd": 0, "headcount_change": 0,
             "historical_loss_usd": a["historical_loss_usd"],
             "years_of_year_one_cost_one_such_loss_covers": round(a["historical_loss_usd"] / year1_cost),
+            "years_of_running_cost_one_such_loss_covers": round(a["historical_loss_usd"] / run),
             "value_of_one_lookup_per_analyst_day_usd_per_year": value_per_lookup_per_day,
             "thin_feed_one_lookup_per_case": {"release_1_1": t11, "release_2_0": t20},
             "feed_scale": {"production_mentions_per_day": a["production_mentions_per_day"],
@@ -158,6 +160,10 @@ def report():
                 + [at(t11_per_day) | {"basis": f"thin replay, release 1.1: {t11['actionable_cases']} cases / "
                                                 f"{t11['working_analyst_days']} analyst-workdays"},
                    at(be_y1) | {"basis": "break-even, first year with setup"},
+                   at(t20_per_day) | {"basis": f"thin replay, release 2.0: {t20['actionable_cases']} cases / "
+                                                f"{t20['working_analyst_days']} analyst-workdays"},
+                   at(t20_per_day * a["replay_scale_to_production"])
+                   | {"basis": f"release 2.0 replay scaled {a['replay_scale_to_production']}x"},
                    at(t11_per_day * a["replay_scale_to_production"])
                    | {"basis": f"thin replay scaled {a['replay_scale_to_production']}x (upper bound)"}],
                 key=lambda row: row["lookups_per_analyst_day"]),

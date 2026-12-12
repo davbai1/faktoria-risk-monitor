@@ -1,15 +1,15 @@
 # Blind check on the May holdout
 
-**On 24 material events the rules had never seen, release 2.0 alerted the right borrower within 48 hours for 16 (66.7%). Release 1.1 alerted for 13 (54.2%).** The frozen test (92.3%) and the pilot (95.2%) overstate how release 2.0 does on new data, because it was written after their misses were known. This is the number to plan with until the March 2027 audit.
+**On 24 material events from dates no earlier split used, release 2.0 alerted the right borrower within 48 hours for 16 (66.7%). Release 1.1 alerted for 13 (54.2%).** The frozen test (92.3%) and the pilot (95.2%) overstate how release 2.0 does on new data, because it was written after their misses were known. This is the number to plan with until the March 2027 audit.
 
 | Release | All 69 reports, 24 events | Pre-registered sensitivity: 62 reports, 21 events | Alerts on non-material reports |
 |---|---:|---:|---:|
 | **risk-rules/2.0.0** | **16 / 24 = 66.7%** (95% CI 47–82%) | 16 / 21 = 76.2% (55–89%) | 1 of 42 |
 | risk-rules/1.0.0 (release 1.1) | 13 / 24 = 54.2% (35–72%) | 13 / 21 = 61.9% (41–79%) | 1 of 42 |
 
-For comparison, with the same interval method: frozen test 24/26 = 92.3% (76–98%), pilot 20/21 = 95.2% (77–99%). The intervals are wide because the samples are small. The holdout interval (47–82%) barely overlaps the frozen (76–98%) and pilot (77–99%) intervals, and release 2.0 still beats release 1.1 by 12.5 points on data neither saw.
+For comparison, with the same interval method: frozen test 24/26 = 92.3% (76–98%), pilot 20/21 = 95.2% (77–99%). The intervals are wide because the samples are small, and the frozen and August intervals describe sets release 2.0 was fitted to. On the holdout, release 2.0 caught three events release 1.1 missed (H010, H015, H024) and lost none; three events are too few to be conclusive (exact McNemar p = 0.25, `results/intervals.json`).
 
-How the holdout was built, labelled and frozen: [evidence/holdout](../../evidence/holdout/README.md). Per-report predictions: [holdout-mentions.csv](holdout-mentions.csv); per-event decisions: [holdout-events.csv](holdout-events.csv); best route per event: [routing-breakdown.csv](routing-breakdown.csv); sensitivity: [sensitivity.json](sensitivity.json). Release 1.1 tables: [release-1.1](release-1.1/).
+How the holdout was built, labelled and frozen: [evidence/holdout](../../evidence/holdout/README.md). Two corrections to that file, which is pinned by the holdout digest and therefore left unchanged: line 3 says the labelling was done "by people and tools", but all labellers and the adjudicator were language models, as its own labelling section states; and the record of files each labeller read is in the session log of the run, not in the repository. The packet the labellers received is rebuilt byte for byte by `evaluation/labelling/packet.py`. The HW4 manual-review exclusion used for the earlier splits could not be applied (its file is not in this checkout), so a few holdout reports may have been looked at during the course's earlier name-matching work; none was used to write release 2.0. Per-report predictions: [holdout-mentions.csv](holdout-mentions.csv); per-event decisions: [holdout-events.csv](holdout-events.csv); best route per event: [routing-breakdown.csv](routing-breakdown.csv); sensitivity: [sensitivity.json](sensitivity.json). Release 1.1 tables: [release-1.1](release-1.1/).
 
 ## Where the eight missed events went
 

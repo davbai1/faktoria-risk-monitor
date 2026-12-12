@@ -9,7 +9,7 @@
 | risk-rules/1.0.0 (release 1.1) · frozen test | 1 June – 26 July | 49 | 29 → 26 | 17 / 9 | 100% | 65.4% | 0/20 |
 | risk-rules/1.0.0 (release 1.1) · August pilot | 3–30 August | 48 | 26 → 21 | 11 / 10 | 100% | 52.4% | 0/22 |
 
-The pilot is 2.9 points above the frozen test. The samples differ (21 and 26 events), so this is not a trend. Both results are above 92%. The control groups are small: zero false alerts on 20 and 22 non-material reports cannot establish production precision.
+The pilot is 2.9 points above the frozen test. The samples differ (21 and 26 events), so this is not a trend. Both results are above 92%. Only 20 and 22 non-material reports were scored, so zero false alerts here cannot establish production precision; the [August audit](audit/README.md) measures it directly (80 of 82 alerts correct).
 
 Release, digests and counts: [scores.json](scores.json). Per-report predictions: [frozen-mentions.csv](frozen-mentions.csv), [pilot-mentions.csv](pilot-mentions.csv). Per-event decisions and hours to the credited alert: [frozen-events.csv](frozen-events.csv), [pilot-events.csv](pilot-events.csv). The first published score is kept unchanged in [release-1.1](release-1.1/).
 
@@ -59,6 +59,27 @@ On the 20 pilot events with an unambiguous historical decision (P003 is excluded
 Today 15 of these 20 events were assessed within 48 hours. Release 2.0 raised an alert within 48 hours for the five that were assessed late (P004, P010, P014, P015, P016). Whether an analyst actually signs sooner must be measured in the staffed pilot. [Paired events and the excluded record](paired-historical.csv)
 
 `python3 evaluation/trace_outcomes.py --results results --operations operations/results-2.0 --out reproduced/diagnostics` regenerates both tables from the published traces. It reads existing predictions and does no inference.
+
+## Where the release 2.0 rules came from
+
+Release 2.0 was written from the release 1.1 error review below. Most new wording and every new identity rule trace back to a specific missed report, so on these two sets release 2.0 is in-sample. The table makes that visible; the [blind holdout](holdout/README.md) measures what carries over (16 of 24).
+
+| New in `engine.py` | Written from |
+|---|---|
+| "loses its largest customer", "stops buying" | F004 |
+| "advance … had not arrived" | F012 |
+| "shorter working week", "built to serve" the contract | F014 |
+| "loses licence"; interim effect "days to sell … remaining stock" | F020 |
+| "control of … passes to", "little-known", "registered this year", "no track record" | F021 (and P017) |
+| "director … detained", "interim head" | P001 |
+| "owes wages to … employees", "refused to go out" | P002, P013 |
+| production "stopped after … inspection"; interim effects "only plant", "at least N weeks", "removing … from shelves" | P008 |
+| interim effect "customers already switching" | P010 |
+| "auditor resigns"; interim effects "working capital deficit", "overdue debts" | P018 |
+| exact registered legal name verifies identity | P005, F023 |
+| industry word separates namesakes ("bakery", "logistics company") | P021, F005 |
+| repeat rule: another docket from a different creditor within seven days | P007 |
+| "without a cent" (wage wording) | demo case 3 |
 
 ## How release 2.0 was developed
 

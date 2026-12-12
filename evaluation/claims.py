@@ -52,7 +52,7 @@ def namespace():
         "holdout": load("results/holdout/scores.json")["holdout"],
         "holdout_11": load("results/holdout/release-1.1/scores.json")["holdout"],
         "ops11": load("operations/results/summary.json"), "ops20": load("operations/results-2.0/summary.json"),
-        "audit": load("results/audit/audit.json"),
+        "audit": load("results/audit/audit.json"), "iv": load("results/intervals.json"),
         "s": summary, "e": economics, "a": economics["assumptions"], "demo": demo,
         "active_on": lambda day: sum(1 for r in registry if r["active_from"] <= day <= (r["active_to"] or "9999")),
         "analysts": len({r["analyst_id"] for r in registry}),
@@ -80,21 +80,29 @@ CLAIMS = [
     ("Slide 5, Speaker 3", "Pilot recall", "95.2%", "pct(scores['pilot']['recall'])", "results/scores.json"),
     ("Slide 5", "Pilot above frozen test", "+2.9 pts",
      "f\"+{s['recall_comparison']['pilot_minus_frozen_points_2_0']} pts\"", "evidence/summary.json"),
-    ("Slide 5, Speaker 3", "Pilot borrowers", "37", "str(s['pilot_design']['borrowers'])", "evidence/pilot/mentions.csv"),
+    ("Slide 5, Speaker 3", "Pilot borrowers", "37", "str(s['pilot_design']['borrowers'])", "evidence/summary.json (from evidence/pilot/mentions.csv)"),
     ("Slide 5, Speaker 3", "Analyst portfolios in the pilot", "6", "str(s['pilot_design']['analysts'])", "evidence/summary.json"),
     ("Q&A", "Recall before release 2.0 (pilot)", "52.4%", "pct(base['pilot']['recall'])", "results/release-1.1/scores.json"),
     ("Q&A", "False alerts on non-material reports (test, pilot)", "0, 0",
      "f\"{scores['frozen']['alerts_on_nonmaterial_mentions']}, {scores['pilot']['alerts_on_nonmaterial_mentions']}\"",
      "results/scores.json"),
-    ("Blind check (repo)", "May holdout events caught, release 2.0", "16/24", "frac(holdout)", "results/holdout/scores.json"),
-    ("Blind check (repo)", "May holdout recall, release 2.0", "66.7%", "pct(holdout['recall'])", "results/holdout/scores.json"),
-    ("Blind check (repo)", "May holdout recall, release 1.1", "54.2%", "pct(holdout_11['recall'])",
+    ("Repo only", "May holdout events caught, release 2.0", "16/24", "frac(holdout)", "results/holdout/scores.json"),
+    ("Repo only", "May holdout recall, release 2.0", "66.7%", "pct(holdout['recall'])", "results/holdout/scores.json"),
+    ("Repo only", "May holdout recall, release 1.1", "54.2%", "pct(holdout_11['recall'])",
      "results/holdout/release-1.1/scores.json"),
-    ("Audit (repo)", "Release 2.0 alert cases that are material", "80/82",
+    ("Repo only", "Release 2.0 alert cases that are material", "80/82",
      "f\"{audit['alert_precision']['material']}/{audit['alert_precision']['alert_cases']}\"", "results/audit/audit.json"),
-    ("Audit (repo)", "Alert precision, release 2.0", "97.6%", "pct(audit['alert_precision']['precision'])", "results/audit/audit.json"),
-    ("Audit (repo)", "Material reports in an archive sample of 60", "2/60",
+    ("Repo only", "Alert precision, release 2.0", "97.6%", "pct(audit['alert_precision']['precision'])", "results/audit/audit.json"),
+    ("Repo only", "Material reports in an archive sample of 60", "2/60",
      "f\"{audit['archive_sample']['material']}/{audit['archive_sample']['sampled']}\"", "results/audit/audit.json"),
+    ("Repo only", "95% interval, May holdout recall", "47-82%",
+     "f\"{iv['recall']['holdout_2_0']['ci95'][0]*100:.0f}-{iv['recall']['holdout_2_0']['ci95'][1]*100:.0f}%\"", "results/intervals.json"),
+    ("Repo only", "Labeller agreement on materiality, holdout / audit (Cohen's kappa)", "0.91 / 0.96",
+     "f\"{iv['labeller_agreement_on_materiality']['holdout']['kappa']:.2f} / {iv['labeller_agreement_on_materiality']['audit']['kappa']:.2f}\"",
+     "results/intervals.json"),
+    ("Repo only", "Holdout events caught by release 2.0 only / 1.1 only; exact McNemar p", "3 / 0; p = 0.25",
+     "f\"{iv['holdout_release_2_0_vs_1_1']['only_release_2_0']} / {iv['holdout_release_2_0_vs_1_1']['only_release_1_1']}; p = {iv['holdout_release_2_0_vs_1_1']['p_value']:g}\"",
+     "results/intervals.json"),
     ("Slide 6, Speaker 4", "Reports in the August replay", "13,953",
      "num(ops11['input_quality']['all_unique_replayed'])", "operations/results/summary.json"),
     ("Slide 11, Speaker 4", "Cases in the August replay (release 1.1)", "514",
@@ -106,7 +114,7 @@ CLAIMS = [
     ("Slide 11", "Notices across the cases", "515", "str(ops11['daily']['notifications']['total'])", "operations/results/summary.json"),
     ("Slide 11", "Cases moved from review to alert", "1", "str(ops11['review_cards_promoted_to_alert'])", "operations/results/summary.json"),
     ("Slide 11, Q&A", "Notices on the busiest analyst-day", "11", "str(ops11['daily']['notifications']['peak'])", "operations/results/summary.json"),
-    ("Repo", "Cases in the August replay (release 2.0)", "325", "str(ops20['daily']['new_actionable']['total'])",
+    ("Repo only", "Cases in the August replay (release 2.0)", "325", "str(ops20['daily']['new_actionable']['total'])",
      "operations/results-2.0/summary.json"),
     ("Q&A", "Reports a day in the replay (one fifth of 2,500)", "498", "str(e['feed_scale']['replay_mentions_per_calendar_day'])",
      "evidence/summary.json"),
@@ -136,21 +144,40 @@ CLAIMS = [
      "f\"{e['break_even_lookups_per_analyst_day_running_cost']:g}\"", "evidence/summary.json"),
     ("Slide 10, Q&A", "Break-even, first year with setup (checks/day)", "13.6", "str(e['break_even_year_one_rounded'])",
      "evidence/summary.json"),
-    ("Q&A", "Years one $11M loss would pay for", "more than 200 (225)",
-     "f\"more than 200 ({e['years_of_year_one_cost_one_such_loss_covers']})\"", "evidence/summary.json"),
+    ("Q&A", "Years of running cost one $11M loss would pay for", "more than 200 (382)",
+     "f\"more than 200 ({e['years_of_running_cost_one_such_loss_covers']})\"", "evidence/summary.json"),
     ("Q&A", "Seconds per article at 2,500 a day", "more than 30 (34)",
      "f\"more than 30 ({86400 // a['production_mentions_per_day']})\"", "arithmetic: 86,400 s / 2,500"),
     ("Slide 7, Speaker 4", "Usefulness rating, six simulated analysts", "4.0/5", "f\"{s['survey']['mean']:.1f}/5\"",
      "business/feedback.csv"),
     ("Slide 9, Q&A", "Historical cases assessed within 48 hours", "15/20",
      "f\"{s['historical_timing']['assessed_within_48h']}/{s['historical_timing']['unambiguous_events']}\"",
-     "operations/results/summary.json"),
+     "evidence/summary.json (from operations/results/summary.json)"),
     ("Slide 8, Speaker 5", "Alert cap per analyst per workday", "30", "str(a['alert_cap_per_analyst_day'])", "business/assumptions.json"),
     ("Speaker 2, case 1", "Claim amount in the bank case", "$369",
      "'$369' if '$369' in demo['M3844402']['snippet'] else 'missing'", "evidence/demo/mentions.csv"),
     ("Speaker 2, case 2", "Customer's share of shipments", "48%",
      "'48%' if '48%' in demo['M9521623']['snippet'] else 'missing'", "evidence/demo/mentions.csv"),
 ]
+
+
+ASSUMPTION = ("Raw mentions a day in production", "Loss on one borrower", "Planned checks per analyst per workday",
+              "Annual budget", "Alert cap per analyst per workday")
+SIMULATED = ("Minutes saved per check", "Minutes per lookup, manual / with the tool", "Usefulness rating, six simulated analysts")
+DERIVED = ("Minutes back per analyst per day", "Analyst time freed per year", "Running cost per year",
+           "Licensed feed / infrastructure / maintenance", "Freed above running cost", "Setup, once", "Year-one cost",
+           "First full year with setup", "Break-even, running cost (checks/day)", "Break-even, first year with setup (checks/day)",
+           "Years of running cost one $11M loss would pay for", "Seconds per article at 2,500 a day")
+SOURCE_TEXT = ("Claim amount in the bank case", "Customer's share of shipments")
+
+
+def kind_of(what, expr):
+    if expr is None:
+        return "case fact"
+    for kind, names in (("assumption", ASSUMPTION), ("simulated", SIMULATED), ("derived", DERIVED), ("source text", SOURCE_TEXT)):
+        if what in names:
+            return kind
+    return "measured"
 
 
 def evaluate():
@@ -160,24 +187,28 @@ def evaluate():
         computed = eval(expr, {"__builtins__": {"str": str, "round": round}, **ns}) if expr else None  # noqa: S307
         status = "case fact" if expr is None else ("match" if computed == said else "MISMATCH")
         results.append({"where": where, "claim": what, "said": said, "computed": computed, "status": status,
-                        "source": source})
+                        "kind": kind_of(what, expr), "source": source})
     return results
 
 
 def markdown(results):
+    kinds = {}
+    for r in results:
+        kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
     lines = ["# Claims ledger", "",
-             "Every number said on Demo Day, the file that produces it, and the value our code computes today. "
-             "`python3 evaluation/claims.py --check` recomputes the table and fails on any difference; "
-             "`python3 verify.py` runs it with every other check. Case facts come from the course casebook, not from our code.", "",
-             f"{sum(r['status'] == 'match' for r in results)} claims computed and matching, "
-             f"{sum(r['status'] == 'case fact' for r in results)} case facts, "
+             "Every number from the Demo Day talk and the deck, plus the repository's own extra results (marked *Repo only*), "
+             "with the file that produces it and the value the code computes today. "
+             "`python3 evaluation/claims.py --check` recomputes the table and fails on any difference; `python3 verify.py` runs it with every other check.", "",
+             "Kinds: *measured* comes from scoring or replaying data; *derived* is arithmetic on assumptions and measurements; "
+             "*assumption* is a planning input; *simulated* comes from the course's simulated timings or survey; "
+             "*source text* is checked in the demo reports; *case fact* comes from the course casebook and is not computed.", "",
+             f"{len(results)} rows: " + ", ".join(f"{n} {k}" for k, n in sorted(kinds.items())) + ". "
              f"{sum(r['status'] == 'MISMATCH' for r in results)} mismatches.", "",
-             "| Where | Claim | Said | Computed | Status | Source |", "|---|---|---|---|---|---|"]
+             "| Where | Claim | Said | Computed | Kind | Status | Source |", "|---|---|---|---|---|---|---|"]
     for r in results:
         computed = "—" if r["computed"] is None else r["computed"]
-        lines.append(f"| {r['where']} | {r['claim']} | {r['said']} | {computed} | {r['status']} | `{r['source']}` |"
-                     if r["source"].startswith(("evidence", "results", "operations", "business"))
-                     else f"| {r['where']} | {r['claim']} | {r['said']} | {computed} | {r['status']} | {r['source']} |")
+        source = f"`{r['source']}`" if r["source"].startswith(("evidence", "results", "operations", "business")) else r["source"]
+        lines.append(f"| {r['where']} | {r['claim']} | {r['said']} | {computed} | {r['kind']} | {r['status']} | {source} |")
     return "\n".join(lines) + "\n"
 
 
@@ -193,8 +224,10 @@ def main():
     bad = [r for r in results if r["status"] == "MISMATCH"]
     for r in bad:
         print(f"MISMATCH {r['where']}: {r['claim']}: said {r['said']}, computed {r['computed']}")
-    print(f"{len(results) - len(bad)} of {len(results)} claims hold "
-          f"({sum(r['status'] == 'case fact' for r in results)} are case facts).")
+    kinds = {}
+    for r in results:
+        kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
+    print(f"{len(results) - len(bad)} of {len(results)} claims hold; " + ", ".join(f"{n} {k}" for k, n in sorted(kinds.items())))
     if args.check and bad:
         sys.exit(1)
 

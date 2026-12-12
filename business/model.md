@@ -56,9 +56,11 @@ Each lookup per analyst per day is worth 6 x 250 x (3 / 60) x $48 = $3,600 per y
 
 | Lookups per analyst per day | Basis | Value per year | Above running cost | First year with setup |
 |---:|---|---:|---:|---:|
-| 4.28 | Thin replay, one lookup per case (514 / 120) | $15,420 | -$13,380 | -$33,380 |
+| 2.71 | Thin replay, release 2.0, one lookup per case (325 / 120) | $9,750 | -$19,050 | -$39,050 |
+| 4.28 | Thin replay, release 1, one lookup per case (514 / 120) | $15,420 | -$13,380 | -$33,380 |
+| 13.5 | Release 2.0 replay scaled 5x | $48,750 | +$19,950 | -$50 |
 | 8 | Break-even for running cost | $28,800 | $0 | -$20,000 |
-| 10 | Planning value | $36,000 | +$7,200 | -$12,800 |
+| 10 | Sensitivity point | $36,000 | +$7,200 | -$12,800 |
 | 13.6 (13.56) | Break-even for the first year with setup | $48,800 | +$20,000 | $0 |
 | 15 | Plan | $54,000 | +$25,200 | +$5,200 |
 | 21.4 | Thin replay scaled 5x (upper bound) | $77,100 | +$48,300 | +$28,300 |
@@ -78,10 +80,10 @@ Alert cap: 30 per analyst per day. The busiest analyst-day in the replay had 11 
 
 ## What we do not count
 
-One avoided loss like the $11,000,000 case would pay for the system for more than two hundred years (11,000,000 / 48,800 = about 225). We do not count it as a benefit.
+One avoided loss like the $11,000,000 case would cover the running cost for more than two hundred years (11,000,000 / 28,800 = about 382). We do not count it as a benefit.
 
 ## Other evidence
 
-- Recall: frozen 24 of 26 (92.3%), pilot 20 of 21 (95.2%), release 2.0. On the blind May holdout, 16 of 24 (66.7%). Time saved per check does not depend on recall, but the case for rollout does, so March 2027 decides it. The release 1.1 baseline was 17 of 26 and 11 of 21. Pilot minus frozen is +2.9 points. Zero alerts on non-material control reports.
+- Recall: blind May holdout 16 of 24 (66.7%); frozen 24 of 26 and August 20 of 21 are in-sample for release 2.0. Release 1 had 17 of 26 and 11 of 21. Precision: 80 of 82 August alerts are material (97.6%); 1 false alert in 42 non-material holdout reports. The economics count time saved per check, which does not depend on recall; whether to roll out does, so March 2027 decides it.
 - Historical timing: 15 of 20 unambiguous events were assessed within 48 hours.
 - Survey (simulated): mean 4.0 of 5 from six analysts.
