@@ -201,7 +201,8 @@ class FeedPoller:
         sources = []
         for s in self.sources:
             row = rows[s.id]
-            quiet = is_quiet(row["newest_item"], row.pop("first_success"), s.quiet_after_hours, now)
+            # The fictional example source replays fixed August reports, so silence means nothing there.
+            quiet = s.kind != "demo" and is_quiet(row["newest_item"], row.pop("first_success"), s.quiet_after_hours, now)
             sources.append({**row, "name": s.name, "kind": s.kind, "interval_minutes": s.interval,
                             "owner": s.owner, "quiet_after_hours": s.quiet_after_hours, "quiet": quiet})
         return {"enabled": bool(sources), "running": self._gate.locked() or lease_active, "interval_minutes": self.interval_minutes,

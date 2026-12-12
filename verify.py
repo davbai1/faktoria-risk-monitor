@@ -56,6 +56,7 @@ def main():
         (["evaluation/trace_outcomes.py", "--results", "results/holdout/release-1.1", "--cohorts", "holdout"],
          "results/holdout/release-1.1", ["routing-breakdown.csv"]),
         (["evaluation/holdout/sensitivity.py", "--results", "results/holdout"], "results/holdout", ["sensitivity.json"]),
+        (["evaluation/audit/score.py"], "results/audit", ["audit.json", "alerts.csv"]),
         (["evaluation/holdout/sensitivity.py", "--results", "results/holdout/release-1.1"], "results/holdout/release-1.1",
          ["sensitivity.json"]),
     ]
@@ -73,6 +74,9 @@ def main():
         run("business/calculate.py", "--out", base / "summary.json")
         check_files(base, ROOT / "evidence", ["summary.json"])
         print("PASS  Presentation figures, simulated survey and cost model (evidence/summary.json)")
+        run("evaluation/claims.py", "--check", "--markdown", base / "claims.md")
+        check_files(base, ROOT / "docs", ["claims.md"])
+        print("PASS  Claims ledger: every Demo Day number matches the file that produces it (docs/claims.md)")
 
 
 if __name__ == "__main__":

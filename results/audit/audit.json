@@ -1,0 +1,42 @@
+{
+  "release": "risk-rules/2.0.0",
+  "window": [
+    "2026-08-03",
+    "2026-08-30"
+  ],
+  "alert_precision": {
+    "alert_cases": 82,
+    "material": 80,
+    "precision": 0.975609756097561,
+    "ci95": [
+      0.9154,
+      0.9933
+    ],
+    "not_material_by_identity": {
+      "yes": 2
+    },
+    "not_material_reports": [
+      "M4180066",
+      "M8138819"
+    ]
+  },
+  "archive_sample": {
+    "archived_reports_with_text": 13554,
+    "sampled": 60,
+    "material": 2,
+    "rate": 0.03333333333333333,
+    "ci95": [
+      0.0092,
+      0.1136
+    ],
+    "estimated_material_reports_in_archive": 452,
+    "estimated_range": [
+      125,
+      1540
+    ],
+    "material_reports": [
+      "M7166727",
+      "M9117940"
+    ]
+  }
+}

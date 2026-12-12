@@ -144,7 +144,9 @@ def audit(rows):
 def case_detail(c, rows, logs, b, s, token, error="", flag=None):
     step = c["route"] if c["state"] == "open" else c["state"]
     name = b.get("name", c["borrower_id"])
-    body = '<a class="back" href="/replay">← Demo replay</a>' + title(name, f'Case {c["id"]:04d} · {EVENT_LABELS[c["event_type"]]}')
+    body = '<a class="back" href="/replay">← Demo replay</a>' + title(name, f'Case {c["id"]:04d} · {EVENT_LABELS[c["event_type"]]}'
+                 + (" · identity not confirmed" if c["state"] != "assessed" and c["route"] == "dismiss"
+                    and any("share this name" in r["identity"] for r in rows) else ""))
     signed = c["state"] == "assessed"
     status = h(ACTIONS.get(c["action"], "")) if signed else {
         "alert": "Check the evidence and sign an assessment.", "review": "Verify this signal before taking credit action.",

@@ -4,6 +4,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -232,7 +233,7 @@ class IngestTest(unittest.TestCase):
             store.initialize(path)
             model, _ = reviewer(reply("delayed_wages", QUOTE))
             ids = store.ingest_batch(path, [MENTION], self.borrowers, model=model)
-            with sqlite3.connect(path) as db:
+            with closing(sqlite3.connect(path)) as db:
                 self.assertEqual(db.execute("SELECT event_type FROM cases WHERE id=?", (ids[0],)).fetchone()[0],
                                  "delayed_wages")
 

@@ -1,10 +1,32 @@
 # Faktoria Risk Monitor
 
+[![verify](https://github.com/davbai1/faktoria-risk-monitor/actions/workflows/verify.yml/badge.svg)](https://github.com/davbai1/faktoria-risk-monitor/actions/workflows/verify.yml)
+
 Case 03 · Team 3 · Product Development · Demo Day
+
+**Reviewing this project?** Start with [REVIEW.md](REVIEW.md): a five-minute tour, one command that reproduces every number, and the [claims ledger](docs/claims.md) that ties each figure from the talk to the file that produces it.
 
 Risk Monitor is a workspace for Faktoria Capital's credit analysts. The risk committee wants every serious event about a borrower checked within 48 hours. Risk Monitor links each public report to the right borrower and helps the analyst make a decision on time. An optional local language model, Qwen3 4B running through Ollama, reads articles for events the rules might miss. It only adds what the source text supports: a proposal needs a word-for-word quote from the source and then goes to review. An analyst still signs every decision.
 
 The story in one line: rules find the event, the registry confirms the borrower, the local model looks for what the rules missed, the analyst decides, and the log proves it.
+
+```mermaid
+flowchart LR
+    A[Court registry, news,<br/>industry channels] --> B[Event extractor<br/>who is the defendant,<br/>debtor, contract party]
+    R[(Borrower registry<br/>tax ID, legal name,<br/>city, industry)] --> C
+    B --> C{Borrower matching<br/>tax ID, exact legal name,<br/>namesakes kept apart}
+    C -- not this borrower<br/>or namesakes --> Z[Searchable archive]
+    C -- identity open --> V[Review queue]
+    C -- identified --> M{Materiality<br/>committee rules,<br/>repeat rule,<br/>interim test}
+    L[Local model, optional<br/>Qwen3 4B via Ollama<br/>quote must be in source] -. only where rules<br/>found nothing .-> V
+    M -- material --> AL[Alert, 48-hour clock]
+    M -- unsure --> V
+    M -- not material --> Z
+    AL --> S[Analyst signs<br/>watch or escalate]
+    V --> S
+    Z -. recovery .-> S
+    S --> J[(Audit journal:<br/>who, when, why)]
+```
 
 ## The problem
 
@@ -33,6 +55,8 @@ The inputs and labels are frozen and unchanged: the scorer checks every evidence
 
 **Blind check.** After release 2.0 was committed, we selected every assessment-backed report from 11–31 May 2026 (dates no split had used), had it labelled by two independent labellers who never saw the rules, froze the labels by hash, and scored it once. On those 24 material events release 2.0 alerted for **16 (66.7%, 95% CI 47–82%)** and release 1.1 for 13 (54.2%). So release 2.0 is better on new data, but 92–95% does not carry over yet: two misses needed borrower history the sample lacks, three used risk wording the rules do not know, one was a registry record without a tax ID. This is why the March 2027 audit has a zero-miss target before any rollout. [Blind check](results/holdout/README.md)
 
+**Precision and the archive.** A second blind audit labelled all 82 alert cases release 2.0 raises in August, mixed with 60 archived reports, without showing the labellers the route. **80 of 82 alerts are material events about the right borrower (97.6%, 95% CI 92–99%).** In the archive sample, 2 of 60 reports are material; one of them is a real miss ("banned from supplying schools and hospitals"). So when the system alerts, it is almost always right; what it misses sits in the archive, which is why the March audit samples it. [August audit](results/audit/README.md)
+
 [Results, misses and the change log](results/README.md) · [Evaluation protocol](evaluation/protocol.md) · [Evidence and sampling](evidence/README.md)
 
 ## Live demo: three cases, one workflow
@@ -42,6 +66,10 @@ Start the app (see below), open http://127.0.0.1:8765 and select **Demo replay**
 1. **Bank claim (typical).** Under *Source replay*, open *A bank sues a monitored borrower* and select **Process 1 source**; the case opens. Quilpel Trade Bank sued our borrower, Quilkestpra Meat LLC. The defendant's tax ID matches the registry, so it is the right company. The claim is only $369, but a bank in court is always a signal, so the case is an alert. Choose **Place on watch**, type a note, tick *I verified the borrower's identity* and **Sign assessment**. The audit history shows who, when and why.
 2. **Contract loss (hard).** Back in **Demo replay**, open *Two publications, one contract loss* and select **Process 2 sources**. Two articles say Oktava Market, Mirprakor's biggest customer with about 48% of its shipments, will not renew. There is no tax ID: the system finds Mirprakor Harvest JSC by its short name and its city, Novbalico. The second article is a reprint, so both reports go into one case.
 3. **Unpaid wages (recovery).** Open *Two bakeries share a name*, process the anonymous post, then go back to **Demo replay** → **Intake archive** (the search box finds it by borrower, event or source text). A worker says a bakery called Express does not pay wages. Two bakeries in our registry share that name, and the post names no site or tax ID, so the system does not guess: it keeps the post in the searchable archive, and the case page says *Identity not confirmed* and lists both bakeries. Select **Open inspector follow-up**: the labour inspector names the Gribalenz bakery, Express LLC, TIN 5170233933; the reply is already in the assessment note. Tick the identity box, choose **Delayed wages** and **Escalate to committee**, and **Sign assessment**. The analyst reopens it in one step, nothing is lost, and the audit history keeps the full record.
+
+| Case 1 signed: tax ID matched, watch decision in the audit history | Case 3 archived: two bakeries share the name, identity not confirmed |
+|---|---|
+| ![Bank claim case after signing](docs/img/case-bank-claim-signed.png) | ![Recovery case in the archive](docs/img/case-recovery-archived.png) |
 
 The exact input IDs, order and notes are in [the demonstration packet](evidence/demo/scenarios.json). `python3 app.py --check` replays all three cases, duplicate handling and the signed recovery in a temporary database.
 
@@ -86,7 +114,11 @@ Use Python 3.9 or later with its standard SQLite module. No account, internet co
 python3 app.py
 ```
 
-Open http://127.0.0.1:8765. The workspace has **Risk Queue**, **Article Intake**, **Borrowers** and **Monitoring**, and **Demo replay** at the bottom of the left menu. On Windows use `py -3 app.py`. Stop the server with Ctrl+C.
+Open http://127.0.0.1:8765. The workspace has **Risk Queue**, **Article Intake**, **Borrowers** and **Monitoring**, and **Demo replay** at the bottom of the left menu.
+
+| Risk Queue (slide 1) | Two sources side by side (slide 3) | Monitoring with source owners |
+|---|---|---|
+| ![Risk Queue](docs/img/risk-queue.png) | ![Compare sources](docs/img/evidence-compare.png) | ![Monitoring](docs/img/monitoring.png) | On Windows use `py -3 app.py`. Stop the server with Ctrl+C.
 
 - The queue starts empty. In **Article Intake**, load and process the two fictional example reports, then open either observation to compare the sources side by side and record a review.
 - For a fresh rehearsal use a new database filename: `python3 app.py --db rehearsal-02.sqlite3`. `--v2-db` selects the workspace database; see the [V2 backend guide](docs/backend-v2.md) for migrations. If the port is busy, add `--port 8766`.
