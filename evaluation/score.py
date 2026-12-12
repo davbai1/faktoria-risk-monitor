@@ -21,7 +21,10 @@ import engine_v1
 import store
 
 TARGET = 1.0
-SPLITS = ("dev", "frozen", "pilot")
+SPLITS = ("dev", "frozen", "pilot", "holdout")
+# The May holdout was selected and labelled after release 2.0 was committed, blind to the rules,
+# and frozen by this digest before it was scored for the first time.
+HOLDOUT_DIGEST = "8dcf0621d461aff0343acd51028b144c15a895f0d18af9cbf99b9a44bbd236ee"
 DATA_DIGEST = "cdbfe10ce12bb80eda43da668694a78643c21ea76b6f5da55a1ee89ff8c5ed0f"
 # Code fingerprints per release. A changed file means a different release, not a rerun.
 RELEASES = {
@@ -46,6 +49,17 @@ def verified_manifest(release):
     for name, spec in manifest["files"].items():
         if digest(path.parent / name) != spec["sha256"]:
             raise ValueError(f"Evidence file changed: {name}")
+    return manifest
+
+
+def verified_holdout():
+    path = ROOT / "evidence" / "holdout" / "manifest.json"
+    if digest(path) != HOLDOUT_DIGEST:
+        raise ValueError("Holdout fingerprint mismatch: evidence/holdout/manifest.json changed.")
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    for name, spec in manifest["files"].items():
+        if digest(path.parent / name) != spec["sha256"]:
+            raise ValueError(f"Holdout file changed: {name}")
     return manifest
 
 
@@ -160,7 +174,8 @@ def main():
     stats = {"model_version": spec["rules"].MODEL_VERSION, "data_version": manifest["version"],
              "engine_sha256": hashlib.sha256((ROOT / engine_file).read_bytes()).hexdigest()}
     for split in (["frozen", "pilot"] if args.split == "both" else [args.split]):
-        stats[split] = evaluate(split, args.out, manifest["cohorts"][split], spec["rules"], model)
+        window = verified_holdout()["cohort"] if split == "holdout" else manifest["cohorts"][split]
+        stats[split] = evaluate(split, args.out, window, spec["rules"], model)
         result = stats[split]
         print(f"{split}: {result['detected']}/{result['material_events']} = {result['recall']:.1%} (target {TARGET:.0%})")
     if model is not None:

@@ -1,0 +1,12 @@
+{
+  "rule": "Pre-registered before the first score: a sensitivity run drops the items the adjudicator flagged as uncertain. The primary result uses all 69 items.",
+  "excluded_mentions": {
+    "M7181271": "Text cannot settle whether this registry case and an earlier news lawsuit are one claim; material label depends on it.",
+    "M1817983": "Paired with M7181271 (same open question).",
+    "M5779243": "Borderline call on an undefined event type; labellers split.",
+    "M6296897": "Hedged channel post; labellers split.",
+    "M5008452": "Only one labeller labelled it.",
+    "M8637330": "Registry record has no tax ID and no exposure; materiality rests on the second-claim rule alone.",
+    "M1595881": "Generic exact legal name; labelled unclear, which exposes a gap in the protocol."
+  }
+}

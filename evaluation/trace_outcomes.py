@@ -101,18 +101,21 @@ def main():
                         help="Scored tables to trace (results for release 2.0, results/release-1.1 for 1.1)")
     parser.add_argument("--operations", type=Path, default=REPO / "operations" / "results-2.0",
                         help="Folder with historical-timing.csv from operations/replay.py")
+    parser.add_argument("--cohorts", default="frozen,pilot",
+                        help="Comma-separated cohorts to trace; the historical comparison needs 'pilot'")
     args = parser.parse_args()
     destination = args.out
     destination.mkdir(parents=True, exist_ok=True)
     breakdown = []
-    routes = {cohort: trace_routes(cohort, args.results) for cohort in ("frozen", "pilot")}
+    routes = {cohort: trace_routes(cohort, args.results) for cohort in args.cohorts.split(",")}
     for cohort, assignments in routes.items():
         for route in ROUTES:
             ids = sorted(event for event, assigned in assignments.items() if assigned == route)
             breakdown.append({"cohort": cohort, "best_route_within_48h": route, "events": len(ids),
                               "known_material_events": len(assignments), "event_ids": " ".join(ids)})
     write_csv(destination / "routing-breakdown.csv", breakdown)
-    write_csv(destination / "paired-historical.csv", compare_history(routes["pilot"], args.operations))
+    if "pilot" in routes:
+        write_csv(destination / "paired-historical.csv", compare_history(routes["pilot"], args.operations))
 
 
 if __name__ == "__main__":
