@@ -1,0 +1,17 @@
+{
+  "window": [
+    "2026-05-11",
+    "2026-05-31"
+  ],
+  "rule": "- Window: mentions first visible from 11 to 31 May 2026, local time. No earlier split uses these dates\n  (dev ends 10 May, frozen starts 1 June); only the demo's authored or unchanged records fall inside\n  and are excluded by ID.\n- Take every assessment-log entry whose mention is in the raw feed and inside the window, where the\n  logged borrower equals the feed's matched borrower and that borrower is active on the publication day.\n- No hand-picking and no sampling: every eligible entry enters the holdout once.\n- Exclude mention IDs already used by the dev, demo, frozen or pilot splits.",
+  "selected_mentions": 69,
+  "counts": {
+    "excluded_used_by_earlier_split": 1,
+    "log_entries_in_window": 70
+  },
+  "upstream": {
+    "mentions.csv.gz": "7f3c44ec95185c3cee9113a01f044ddff259a33a9545d86df3fb665a534bdef0",
+    "assessments.csv": "9bf337db4a05d50f64a50978bc90dc731c905db7be2bf471a217786e92b76b86"
+  },
+  "hw4_manual_review_exclusion": "not applied: data-03-bairamkulov.csv is not in this checkout; none of its items were used to write release 2.0"
+}
