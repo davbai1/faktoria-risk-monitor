@@ -1,0 +1,31 @@
+{
+  "version": "faktoria-audit-2026-08-v1",
+  "algorithm": "SHA-256",
+  "frozen_before_evaluation": true,
+  "files": {
+    "mentions.csv": {
+      "bytes": 44974,
+      "sha256": "8aa6025cd96f1f97602773e536fae2a12f4bb1d4c0d57af884c1ea4929a9fae6"
+    },
+    "strata.csv": {
+      "bytes": 2758,
+      "sha256": "d8cc4abab392135f598d6c44cb9b39fa4f2448c2f9137aab7a8733fc433fa1df"
+    },
+    "selection.json": {
+      "bytes": 220,
+      "sha256": "0e2aa622632e14cbafa1b9de966143706cbfe9960e42efe3e495bf3061ffff7d"
+    },
+    "gold.csv": {
+      "bytes": 26377,
+      "sha256": "fac19c8929852cc3846bac57f1695487ce0c4360ad255b1077c7758e84bdf951"
+    },
+    "labels-independent.csv": {
+      "bytes": 8482,
+      "sha256": "2d669663ceea285bcce5d336bd73148ac55cc3c3f56eb8069d716021a607efc6"
+    },
+    "labelling-protocol.md": {
+      "bytes": 4043,
+      "sha256": "49820c06a4a92542a157024ea4c00ae1601156a12c6f087267bc337f17d668fc"
+    }
+  }
+}
