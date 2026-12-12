@@ -16,7 +16,7 @@ Standard library only, Python 3.9 or later, about ten seconds. It runs 19 checks
 - every presentation figure (`evidence/summary.json`);
 - the **claims ledger**: 61 numbers from the talk, the deck and this repository, each recomputed from the file that produces it and tagged by kind (36 measured, 12 derived, 5 assumptions, 3 simulated, 2 checked in source text, 3 case facts) ([docs/claims.md](docs/claims.md)).
 
-The workflow in [.github/workflows/verify.yml](.github/workflows/verify.yml) runs the same checks on Linux (Python 3.9, 3.12, 3.13) and Windows once the branch is on GitHub.
+The workflow in [.github/workflows/verify.yml](.github/workflows/verify.yml) runs the same checks on Linux (Python 3.9, 3.12, 3.13) and Windows.
 
 ## Five-minute tour
 
@@ -58,7 +58,7 @@ The workflow in [.github/workflows/verify.yml](.github/workflows/verify.yml) run
 - Our own replay supports fewer checks per day than the 15 we plan for; timings and survey ratings are simulated; feed prices and engineering costs are planning assumptions.
 - The workspace uses its own extractor (five risk types) and does not route by materiality; the scored rules run in Demo replay. Signing cannot yet move a case to a different namesake.
 - Known defects for the next release, not fixed so the holdout stays a fair test: a printed tax ID counts as foreign when the registry row has none; small-creditor bankruptcy petitions always alert; the bank rule fires on any mention of "bank"; match scores written as "99%" or on a 0–100 scale are misread.
-- The work is on branch `demo-day-v2`; until it is pushed, the CI badge and links to GitHub show the earlier main branch.
+- This work arrives as pull request #2 (branch `demo-day-v2`); until it is merged, the main branch and the CI badge on GitHub show the earlier version.
 
 ## Map of the repository
 
